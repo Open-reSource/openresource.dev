@@ -1,0 +1,164 @@
+---
+title: 'The xz Backdoor, Two Years Later: Five Things Every Maintainer Should Have Changed'
+description: 'How the xz backdoor was planted, what changed in the registries and distributions since March 2024, and five things a small project can do to make it harder.'
+date: 2026-10-04
+lastUpdated: 2026-10-04
+related:
+  - guide/maintaining/security-for-maintainers
+  - guide/maintaining/burnout-succession-and-the-end
+excerpt: '**In March 2024, a Microsoft engineer noticed that SSH logins were 500 ms slower and found a backdoor in xz, a compression library in most Linux systems.** It had taken more than two years, one exhausted maintainer and a handful of fake accounts to plant. Since then, npm, PyPI, GitHub and the Linux distributions have changed how releases are built and published. The project that was attacked is still, as of October 2026, mostly one person.
+<br><br>
+**This article tells the story with its dates, lists what changed, and gives five things a small project can do.** None of them would have made the attack impossible. Together, they would have made it slower, more visible and more expensive.'
+authors: julien
+cover: /covers/xz-backdoor-two-years-later.svg
+tags:
+  - Community
+  - Security
+---
+
+import ContentImage from '../../components/ContentImage.astro';
+import Timeline from '../../components/Timeline.astro';
+import Related from '../../components/Related.astro';
+import RelatedChapter from '../../components/RelatedChapter.astro';
+
+<RelatedChapter />
+
+{/* prettier-ignore */}
+<p class="lead">In March 2024, a Microsoft engineer noticed that SSH logins were 500 ms slower and found a backdoor that had taken more than two years, one exhausted maintainer and a fake community to plant. Two years on, package registries and distributions have changed how releases are built and published, and the project that was attacked is still mostly one person. Here is what changed, and the five things a small project can do that would have made the attack harder, though not impossible.</p>
+
+## The attack took two years and a tired maintainer
+
+xz is a compression library and command-line tool, maintained by Lasse Collin, mostly alone and unpaid. On October 29, 2021, someone calling themselves Jia Tan sent a first patch to its mailing list: an `.editorconfig` file. More patches followed, all of them good.
+
+In April 2022, an account named "Jigar Kumar" started complaining on the list that patches took too long to land. On June 8, 2022, Lasse Collin [answered](https://www.mail-archive.com/xz-devel@tukaani.org/msg00567.html) that he hadn't lost interest, but that his ability to care had been limited "mostly due to longterm mental health issues", and that Jia Tan might "have a bigger role in the future". Two weeks later, a second account, "Dennis Ens", was asking for a new maintainer. By November 30, 2022, the README named Jia Tan as co-maintainer, and on March 18, 2023, Jia Tan tagged and built a first release.
+
+On February 23, 2024, Jia Tan committed two binary test files that carried the payload. The next day, xz 5.6.0 shipped with a build script, `build-to-host.m4`, that was "solely in the distributed tarballs", as Andres Freund [wrote](https://www.openwall.com/lists/oss-security/2024/03/29/4) when he found it: the script read the test files, decoded them, and patched liblzma at build time. Through a patch some distributions apply to OpenSSH, the backdoored library was loaded into the SSH server. It had reached pre-release versions of some Linux distributions, Debian's unstable branch among them, when Freund, a PostgreSQL developer, traced slow logins and Valgrind errors back to it. The vulnerability got [CVE-2024-3094](https://nvd.nist.gov/vuln/detail/CVE-2024-3094) and a CVSS score of 10.0, the maximum.
+
+<Timeline
+	label="The xz backdoor, 2021 to 2024"
+	entries={[
+		{
+			year: '2021',
+			title: 'Jia Tan sends a first patch to xz-devel',
+			detail: 'October 29: an .editorconfig file',
+		},
+		{
+			year: '2022',
+			title: '“Jigar Kumar” and “Dennis Ens” press for a new maintainer',
+			detail: 'April to June. On June 8, Lasse Collin says his ability to care has been limited',
+		},
+		{
+			year: '2022',
+			title: 'The README names Jia Tan as co-maintainer',
+			detail: 'November 30, thirteen months after the first patch',
+		},
+		{
+			year: '2023',
+			title: 'Jia Tan tags and builds a first release, 5.4.2',
+			detail: 'March 18',
+		},
+		{
+			year: '2024',
+			title: 'The payload lands in two test files; 5.6.0 ships with a script found only in the tarball',
+			detail: 'February 23 and 24, then 5.6.1 on March 9',
+		},
+		{
+			year: '2024',
+			title: 'Andres Freund publishes the backdoor on oss-security',
+			detail: 'March 29: ssh logins went from 0.299 s to 0.807 s',
+			accent: true,
+		},
+		{
+			year: '2024',
+			title: 'Clean xz releases, and a review of every commit by Jia Tan',
+			detail: 'May 29',
+		},
+	]}
+/>
+
+The full day-by-day story is Russ Cox's [timeline](https://research.swtch.com/xz-timeline); Lasse Collin's own account is on [tukaani.org](https://tukaani.org/xz-backdoor/).
+
+## The registries moved; xz didn't
+
+Most of what changed since then is about where a release comes from: built in CI, from a tag, with a record anyone can check.
+
+| Date              | What changed                                                                                                                                                                                                                                                                                                                |
+| :---------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| March 28, 2024    | Arch Linux [builds its xz package](https://gitlab.archlinux.org/archlinux/packaging/packages/xz/-/commits/main) from the signed Git tag instead of the release tarball, and still does as of October 2026                                                                                                                   |
+| April 15, 2024    | OpenSSF and OpenJS [warn](https://openssf.org/blog/2024/04/15/open-source-security-openssf-and-openjs-foundations-issue-alert-for-social-engineering-takeovers-of-open-source-projects/) that the same "make me a maintainer" emails reached JavaScript projects. Their red flags include binary artifacts in pull requests |
+| June 25, 2024     | GitHub [artifact attestations](https://github.blog/changelog/2024-06-25-artifact-attestations-is-generally-available/): a signed record of which workflow built a file                                                                                                                                                      |
+| November 14, 2024 | PyPI [attestations](https://blog.pypi.org/posts/2024-11-14-pypi-now-supports-digital-attestations/), automatic with trusted publishing                                                                                                                                                                                      |
+| July 31, 2025     | npm [trusted publishing](https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/): CI publishes without a long-lived token                                                                                                                                                        |
+| October 28, 2025  | GitHub [immutable releases](https://github.blog/changelog/2025-10-28-immutable-releases-are-now-generally-available/): assets can't change after publishing, and the tag can't move                                                                                                                                         |
+| December 9, 2025  | npm [revokes every classic token](https://github.blog/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available/): publishing needs 2FA or trusted publishing                                                                                                               |
+| February 9, 2026  | Debian's [tag2upload](https://lists.debian.org/debian-devel-announce/2026/02/msg00002.html): a packager uploads by pushing a signed Git tag. Not a response to xz, but the same move to Git as the source of truth                                                                                                          |
+| May 22, 2026      | npm [staged publishing](https://github.blog/changelog/2026-05-22-staged-publishing-and-new-install-time-controls-for-npm/): a version waits for a human with 2FA, even when CI published it                                                                                                                                 |
+
+Money moved too: Alpha-Omega, the Linux Foundation project that funds security work, gave nearly $4.5 million in grants in 2024 ([its annual report](https://alpha-omega.dev/wp-content/uploads/sites/22/2025/01/Alpha-Omega-Annual-Report-2024_012925.pdf)).
+
+**xz itself is still mostly one person.** Between October 1, 2025 and October 1, 2026, Lasse Collin authored 177 of the 189 commits in [tukaani-project/xz](https://github.com/tukaani-project/xz). Its releases, the latest being 5.8.4 on September 9, 2026, are tarballs with detached signatures. That's not a failure of his: it's what most small projects look like, and why the five things below are written for one or two people.
+
+## Five things, none of them a wall
+
+Each of them raises the cost of an attack like this one. None of them stops a patient attacker on its own. Four are covered in depth in the guide, so they get a paragraph and a link here. The third gets the most room, because no chapter covers it yet.
+
+### 1. Two people can publish, and you know exactly who
+
+A single maintainer who burns out hands everything over at once, publish rights included. Two people who can publish make a handover gradual, and a second pair of eyes sees every release. Then check that the list is what you think it is: old collaborators and CI workflows count too.
+
+```sh
+# npm: who owns the package, and which CI workflows may publish it
+npm owner ls <package>
+npm trust list <package>   # needs write access and npm 11.15+
+
+# crates.io
+cargo owner --list <crate>
+
+# GitHub: admins and maintainers of the repository (needs push access)
+gh api repos/<owner>/<repo>/collaborators \
+  --jq '.[] | select(.permissions.admin or .permissions.maintain) | .login'
+```
+
+PyPI has no command for it: the project's **Manage** › **Collaborators** page lists the roles. If your CI publishes when a tag is pushed, everyone who can push a tag can publish: protect your release tags with a ruleset. [Burnout, Succession and the End of a Project](/guide/maintaining/burnout-succession-and-the-end/#find-a-co-maintainer-before-you-need-one) covers finding the second person.
+
+### 2. The tarball is built in CI, from the tag
+
+The part of the backdoor that turned the test files into code was in the release tarball and nowhere in Git. Autotools projects like xz build that tarball with `make dist` on someone's machine, and it legitimately contains generated files that aren't in the repository, which is what made the extra one easy to hide. A release built by public CI from a tagged commit, with an attestation, leaves no room for a file that only exists on the maintainer's laptop. [Security for Maintainers](/guide/maintaining/security-for-maintainers/#your-ci-is-part-of-your-release) has the workflow settings and the provenance options.
+
+### 3. A binary test file comes with the script that made it
+
+This is the part of xz that is still easy to repeat, because binary test files are normal. xz's own [`tests/files/README`](https://github.com/tukaani-project/xz/blob/master/tests/files/README) says many of them were "created by hand with a hex editor, thus there is no better 'source code' than the files themselves". A decoder needs broken input to test against. "No binary fixtures" is the wrong rule.
+
+The commit that carried the payload added five binary files and 19 lines to that README:
+
+<ContentImage
+	src="/images/xz-backdoor-two-years-later-1.png"
+	alt="GitHub commit cf44e4b by JiaT75, February 23, 2024, 'Tests: Add a few test files.': 6 files changed, +19 lines."
+	width="720"
+	height="130"
+/>
+
+Each file got a plausible description. `bad-3-corrupt_lzma2.xz` "has three Streams in it", and `good-large_compressed.lzma` "was created with a mix of repeated characters and random data". On the commit page, each of the five files says "Binary file not shown." The only lines a reviewer could read were the descriptions, and **a description is a claim, not evidence.** What would have been:
+
+- **A generator in the repository.** When a fixture can be produced by a script, commit the script, with a fixed seed if it needs "random data", and have CI regenerate the file and compare it byte for byte. A file that doesn't match is a finding.
+- **Hand-made files stay small, and a second maintainer reviews them.** A few hundred bytes made in a hex editor are the exception the README has to justify. 34.6 KB of "random data" should have come from a script.
+- **Nothing outside the test runner reads the test directory.** The build, the install and the packaging never open `tests/`. In xz, a build script did: that's where to look first in your own project.
+
+Treat a pull request that adds or changes a binary file like one that changes the build: who sent it, what it's for, and how it was made. OpenSSF Scorecard has a [Binary-Artifacts check](https://github.com/ossf/scorecard/blob/main/docs/checks.md#binary-artifacts), but it targets executables and compiled code. Don't count on it to flag a compressed data file.
+
+### 4. Release rights come last, and time alone isn't enough
+
+Our [`GOVERNANCE.md` template](/guide/maintaining/governance/#a-governancemd-answers-five-questions) makes someone a committer after three months of merged work, and a maintainer after six. Jia Tan would have passed both: thirteen months between the first patch and the README, nearly seventeen before the first release. **Time-based trust raises the cost of an attack; it doesn't stop a patient one.** What it does well is give the steps an order. Triage first, then write access, then release rights, last and only with the first two points in place: a second publisher who sees every release, and releases nobody can build alone.
+
+### 5. Say you're tired, and say what happens next
+
+Lasse Collin said it in public, and the pressure accounts used it: "Dennis Ens" answered that he was sorry about the mental health issues, but that it was important to be aware of one's limits. Saying you're burned out is still the right call; on its own, it reads as a vacancy. Say it with the plan: the project is in maintenance mode, reviews will be slow, and new maintainers come through the steps in your `GOVERNANCE.md`, at the pace you set. [Burnout looks like dread, not tiredness](/guide/maintaining/burnout-succession-and-the-end/#burnout-looks-like-dread-not-tiredness) covers recognizing it, and turning the volume down before it gets there.
+
+## Go further
+
+- [Timeline of the xz open source attack](https://research.swtch.com/xz-timeline), by Russ Cox: every email and commit, with links.
+- [Andres Freund's report on oss-security](https://www.openwall.com/lists/oss-security/2024/03/29/4): the original analysis, from the slow login to the payload.
+- [XZ Utils backdoor](https://tukaani.org/xz-backdoor/), by Lasse Collin: the maintainer's account, and the review of every commit by Jia Tan.
+- [Security for Maintainers](/guide/maintaining/security-for-maintainers/): the settings that close the CI and publishing gaps, in one afternoon.
+
+<Related />
