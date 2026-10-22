@@ -90,7 +90,7 @@ Two attacks, a year apart, went through the build rather than the code.
 
 **tj-actions/changed-files, March 2025.** Attackers rewrote the version tags of a GitHub Action used by more than 23,000 repositories so that they pointed to a malicious commit. Every workflow that referenced a [tag](/guide/glossary/#tag), like `@v45`, ran it and printed its secrets into the build logs, public on public repositories ([CISA's alert](https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction)). Workflows that pinned the action to a full commit SHA kept running the old code.
 
-**xz, March 2024.** Part of the backdoor was "solely in the distributed tarballs", as Andres Freund [wrote](https://www.openwall.com/lists/oss-security/2024/03/29/4): not in the Git repository anyone could review. A release built in public CI from the tagged source, with a provenance attestation, leaves no room for a file that exists only in the tarball. [The xz Backdoor, Two Years Later](/articles/xz-backdoor-two-years-later/) tells the whole attack, and what changed since.
+**xz, March 2024.** Part of the backdoor was "solely in the distributed tarballs", as Andres Freund [wrote](https://www.openwall.com/lists/oss-security/2024/03/29/4): not in the Git repository anyone could review. A release built in public CI from the tagged source, with a provenance attestation, leaves no room for a file that exists only in the tarball. [The xz Backdoor, Two Years Later](/articles/xz-backdoor-two-years-later/) has the dates, and what changed since.
 
 The settings that would have helped, and cost an afternoon:
 
