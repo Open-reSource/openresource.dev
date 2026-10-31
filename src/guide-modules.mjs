@@ -126,7 +126,7 @@ export const modules = [
 	{
 		label: 'Open Source & AI',
 		dir: 'ai',
-		pages: ['contribution-policy', 'contributing-with-ai-tools'],
+		pages: ['contribution-policy', 'contributing-with-ai-tools', 'open-source-ai'],
 	},
 ];
 
