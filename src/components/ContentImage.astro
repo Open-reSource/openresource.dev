@@ -3,7 +3,8 @@
 // The picture is a button that opens the original, in its own colours, in a dialog nearly the whole window.
 // The print needs the theme the capture was taken in: for a file in public/, it is read here from the picture's mean
 // brightness (most of the guide's captures are GitHub in its dark theme, the articles' mostly light). A remote picture
-// (a badge, a sponsors image) keeps its colours.
+// keeps its colours; a remote vector (a badge, a sponsors image) isn't a screenshot at all and is shown as itself. `width` is the size the capture is shown at: the plate narrows to it
+// and centres, so a small capture is never blown up to the column's 880 px.
 import path from 'node:path';
 import sharp from 'sharp';
 import Figure from '@deramond.dev/astro/components/Figure.astro';
@@ -18,20 +19,33 @@ interface Props {
 const { src, alt, width, height } = Astro.props;
 const local = src.startsWith('/');
 let source: 'light' | 'dark' = 'light';
+let maxWidth = width;
 if (local) {
-	const { channels } = await sharp(path.join(process.cwd(), 'public', src)).stats();
+	const file = sharp(path.join(process.cwd(), 'public', src));
+	const { width: natural } = await file.metadata();
+	// Never wider than the file itself: a `width` above it would only blur the picture.
+	if (natural && (!maxWidth || maxWidth > natural)) maxWidth = natural;
+	const { channels } = await file.stats();
 	const mean = channels.slice(0, 3).reduce((sum, channel) => sum + channel.mean, 0) / 3;
 	source = mean < 128 ? 'dark' : 'light';
 }
+const vector = !local && /\.svg(\?|$)/.test(src);
 ---
 
-<Figure
-	src={src}
-	alt={alt}
-	width={width}
-	height={height}
-	screenshot
-	source={source}
-	print={local}
-	class="content-image"
-/>
+{vector ? (
+	<p class="content-image content-image--vector">
+		<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+	</p>
+) : (
+	<Figure
+		src={src}
+		alt={alt}
+		width={width}
+		height={height}
+		screenshot
+		source={source}
+		print={local}
+		maxWidth={maxWidth}
+		class="content-image"
+	/>
+)}
