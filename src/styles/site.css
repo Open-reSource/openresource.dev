@@ -353,7 +353,7 @@ main .path-next + :is(.d-pdocs__pager, .pn) {
 
 /* Lists the site draws itself (a timeline, a funnel, a map, the related pages, the glossary's letters) carry their own
    marks: the prose's dash or number, and its indent, stay off them. */
-:root :is(.timeline, .funnel__stages, .category-map__list, .related ul, .letters) > li {
+:root :is(.timeline, .funnel__stages, .related ul, .letters) > li {
 	padding-left: 0;
 }
 
@@ -369,4 +369,65 @@ main .path-next + :is(.d-pdocs__pager, .pn) {
 /* A repository or profile card on its own in a text: room above and below, like a figure. */
 :root :is(.d-prose, .d-reading__col) > .entry {
 	margin-block: var(--space-5);
+}
+
+/* A table in a text takes the full column, like a figure or a listing, and its heads wrap between words: a wide table
+   then fits on a desktop, and scrolls less on a phone. */
+:root :is(.d-prose, .d-reading__col) > .d-table {
+	max-width: var(--paper-measure-column);
+	margin-inline: 0;
+}
+
+:root .d-table th {
+	white-space: normal;
+}
+
+/* Room round a conversation and a profile widget, like round a figure: the last bubble never sits on the next line of
+   text, and two exchanges in a row keep a gap. */
+:root :is(.d-prose, .d-reading__col) > .chat + :not(.chat) {
+	margin-top: var(--space-5);
+}
+
+:root :is(.d-prose, .d-reading__col) > :not(.chat) + .chat {
+	margin-top: var(--space-5);
+}
+
+:root :is(.d-prose, .d-reading__col) > .chat + .chat {
+	margin-top: var(--space-2);
+}
+
+:root :is(.d-prose, .d-reading__col) > .bsky-container {
+	margin-block: var(--space-5);
+}
+
+/* A picture link written straight in a text (a contributors image, a starter pack's card) starts on the text's edge. */
+:root :is(.d-prose, .d-reading__col) > a {
+	display: block;
+	box-sizing: border-box;
+	max-width: var(--d-paper-text);
+	margin-inline: var(--d-paper-inset);
+}
+
+/* A Markdown page's text follows its title block as a reading page's does: the hero's hairline is the break. */
+:root .page-body {
+	margin-top: var(--space-10);
+}
+
+/* A Markdown list split by a block (code, a picture) restarts as <ol start="3">: number its items from there, not 01. */
+:root :is(.d-prose, .d-reading__col) ol[start] > li::before {
+	content: counter(list-item, decimal-leading-zero);
+}
+
+/* Past the first column (names, kept whole above), code in a table cell wraps at its spaces: a long command no longer
+   pushes the last column out of the frame. The package keeps every cell's code on one line. */
+:root .d-table td:not(:first-child) code {
+	white-space: normal;
+}
+
+/* Stacked on a phone, every cell has the screen's width: its code wraps, a first column's command included. */
+@media (max-width: 760px) {
+	:root .d-table--stack td code {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
 }
