@@ -305,11 +305,12 @@ main .path-next + :is(.d-pdocs__pager, .pn) {
 	}
 }
 
-/* In a docs page's hero, the reading bar sits under the title and the hero's own hairline closes it: no second rule. */
+/* In a docs page's hero, the reading bar is one quiet button under the title, with no rule of its own: the hero's
+   hairline closes it. A path's name and progress, when there is one, sit on the same line as the buttons. */
 .d-pdocs__hero .reading-bar {
-	margin: var(--space-5) 0 0;
-	padding-bottom: 0;
-	border-bottom: 0;
+	margin: var(--space-4) 0 0;
+	padding-block: 0;
+	border-block: 0;
 }
 
 /* The texts set a Markdown rule (---) before most sections. A section head already opens on its own strong rule, so the
@@ -430,4 +431,45 @@ main .path-next + :is(.d-pdocs__pager, .pn) {
 		white-space: normal;
 		overflow-wrap: anywhere;
 	}
+}
+
+/* Inline code: Roboto Mono has a taller x-height than Courier Prime, so at the text's size it reads larger and heavier,
+   and opens its line. A step down, on the text's own line height. */
+:root :not(pre) > code {
+	font-size: 0.92em;
+	line-height: 1;
+}
+
+/* The footer's accounts and meta on a phone: a wrapped line ended on its "·". The dot goes before each item instead, and
+   the one that would open a line is cut off at the list's left edge. */
+@media (max-width: 760px) {
+	:root .d-pfoot__meta {
+		gap: 6px 0;
+		margin-left: -1.2em;
+		/* Cuts the strip where a line's first dot sits; the links' focus rings keep their room. */
+		clip-path: inset(-8px -8px -8px 0.85em);
+	}
+
+	:root .d-pfoot__meta li:not(:last-child)::after {
+		content: none;
+	}
+
+	:root .d-pfoot__meta li::before {
+		content: '·' / '';
+		display: inline-block;
+		width: 1.2em;
+		text-align: center;
+	}
+}
+
+/* A listing wider than its cut fades out on its right edge until it is scrolled to the end, so a reader on a phone
+   sees there is more (src/scroll-cue-client.ts sets the attribute). The fade is a mask: no colour of its own. */
+pre[data-scrolls='more'] {
+	mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+/* An emoji in the text (src/emoji-client.ts) prints in gray: structure is ink or gray, and the yellow is the
+   highlighter's alone. */
+.emoji {
+	filter: grayscale(1);
 }
