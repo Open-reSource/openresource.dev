@@ -6,6 +6,9 @@ import { getCollection } from 'astro:content';
 const categories = (await getCollection('tool-categories')).map(({ id, data }) => ({ id, title: data.title }));
 const tools = (await getCollection('tools')).map(({ data }) => data);
 
+// A description's `code` spans, as alternating text and code parts (the names already show theirs as code).
+const parts = (text: string) => text.split('`').map((value, i) => ({ value, code: i % 2 === 1 }));
+
 const sections = categories.map((category) => ({
 	...category,
 	tools: tools.filter((tool) => tool.category === category.id),
@@ -37,7 +40,7 @@ const sections = categories.map((category) => ({
 								by <a href={by.url}>{by.name}</a>
 							</>
 						)}{' '}
-						– {description}
+						– {parts(description).map(({ value, code }) => (code ? <code>{value}</code> : value))}
 						{article && (
 							<>
 								{' '}

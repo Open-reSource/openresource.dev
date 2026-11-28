@@ -58,6 +58,11 @@ const { author, thinking, type } = Astro.props;
 		box-shadow: var(--paper-shadow-plate);
 	}
 
+	/* The bubble's padding is its only room: no paragraph margin under the last line. */
+	.chat-bubble > :global(:last-child) {
+		margin-bottom: 0;
+	}
+
 	.chat-thinking .chat-bubble {
 		border-color: var(--paper-color-line-control);
 		border-style: dashed;
