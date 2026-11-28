@@ -12,7 +12,13 @@ const { href, name, picture, description } = Astro.props;
 ---
 
 <a class="entry island not-content" href={href}>
-	{picture && <img src={picture} alt="" width="48" height="48" loading="lazy" />}
+	{picture ? (
+		<img src={picture} alt="" width="48" height="48" loading="lazy" />
+	) : (
+		<span class="placeholder" aria-hidden="true">
+			↗
+		</span>
+	)}
 	<span class="text">
 		<span class="name" set:html={name} />
 		<span class="description" set:html={description} />
@@ -47,6 +53,19 @@ const { href, name, picture, description } = Astro.props;
 		border-radius: 0;
 	}
 
+	/* A link with no avatar (a GitLab address): a small window cut into the card, an arrow in it, so the names of every
+	   card start on one edge. */
+	.placeholder {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		box-shadow: var(--paper-shadow-groove);
+		font: var(--paper-type-tile);
+		color: var(--paper-color-ink);
+	}
+
 	.text {
 		display: grid;
 		gap: var(--space-1);
@@ -55,11 +74,13 @@ const { href, name, picture, description } = Astro.props;
 
 	.name {
 		font: var(--paper-type-tile);
-		font-size: 19px;
+		font-size: 17px;
 		letter-spacing: var(--paper-type-tile-letter-spacing);
 		text-transform: uppercase;
 		color: var(--paper-color-ink);
-		overflow-wrap: anywhere;
+		/* Breaks between words and after a slash first; mid-word only when one word is wider than the card. */
+		overflow-wrap: break-word;
+		hyphens: auto;
 	}
 
 	.description {

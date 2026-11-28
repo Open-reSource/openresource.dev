@@ -34,7 +34,7 @@ function escapeHtml(value: string) {
 ---
 
 <ShowcaseEntry
-	name={`<span class="owner">${env}/</span><br/>${repo}`}
+	name={`<span class="owner">${env}/</span><br/>${repo.replace(/([a-z])([A-Z])/g, '$1<wbr>$2').replace(/([-_.])/g, '$1<wbr>')}`}
 	picture={picture}
 	href={`https://github.com/${env}/${repo}`}
 	description={text}
