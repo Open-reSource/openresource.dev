@@ -80,6 +80,12 @@ const { stages, label, caption } = Astro.props;
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* Under the highlighter the words take its colour (on-yellow on dark). */
+	.hl .funnel__value,
+	.hl .funnel__label {
+		color: inherit;
+	}
+
 	.funnel__label {
 		color: var(--paper-color-ink);
 		font-weight: var(--paper-font-weight-bold);

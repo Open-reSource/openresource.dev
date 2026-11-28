@@ -329,3 +329,44 @@ main .path-next + :is(.d-pdocs__pager, .pn) {
 	text-align: left;
 	color: var(--paper-color-ink);
 }
+
+/* The site's own blocks inside an article or a chapter keep the text's measure and left edge, like a paragraph: the
+   package gives that to the prose's own elements only. :root lifts these over each component's scoped margin. */
+:root
+	:is(.d-prose, .d-reading__col)
+	> :is(
+		.related-chapter,
+		.related,
+		.timeline,
+		.funnel,
+		.chat,
+		.checklist,
+		.project-stats,
+		.entry,
+		.bsky-container,
+		details
+	) {
+	box-sizing: border-box;
+	max-width: var(--d-paper-text);
+	margin-inline: var(--d-paper-inset);
+}
+
+/* Lists the site draws itself (a timeline, a funnel, a map, the related pages, the glossary's letters) carry their own
+   marks: the prose's dash or number, and its indent, stay off them. */
+:root :is(.timeline, .funnel__stages, .category-map__list, .related ul, .letters) > li {
+	padding-left: 0;
+}
+
+:root :is(.timeline, .funnel__stages, .category-map__list, .related ul, .letters) > li::before {
+	content: none;
+}
+
+/* A task list's checkbox is its mark: no dash beside it. */
+:root .task-list-item::before {
+	content: none;
+}
+
+/* A repository or profile card on its own in a text: room above and below, like a figure. */
+:root :is(.d-prose, .d-reading__col) > .entry {
+	margin-block: var(--space-5);
+}

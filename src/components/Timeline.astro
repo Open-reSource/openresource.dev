@@ -22,7 +22,7 @@ const { entries, label } = Astro.props;
 			<span class="timeline__year">{year}</span>
 			<span class="timeline__rail" aria-hidden="true" />
 			<span class="timeline__body">
-				<span class:list={['timeline__title', { hl: accent }]}>{title}</span>
+				<span class="timeline__title">{accent ? <span class="hl">{title}</span> : title}</span>
 				{detail && <span class="timeline__detail">{detail}</span>}
 			</span>
 		</li>
