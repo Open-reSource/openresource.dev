@@ -3,8 +3,9 @@
 // The picture is a button that opens the original, in its own colours, in a dialog nearly the whole window.
 // The print needs the theme the capture was taken in: for a file in public/, it is read here from the picture's mean
 // brightness (most of the guide's captures are GitHub in its dark theme, the articles' mostly light). A remote picture
-// keeps its colours; a remote vector (a badge, a sponsors image) isn't a screenshot at all and is shown as itself. `width` is the size the capture is shown at: the plate narrows to it
-// and centres, so a small capture is never blown up to the column's 880 px.
+// keeps its colours, and its caption says so, "In colour ·", with the alt text as its sentence. A remote vector (a
+// badge, a sponsors image) isn't a screenshot at all and is shown as itself. `width` is the size the capture is shown
+// at: the plate narrows to it and centres, so a small capture is never blown up to the column's 880 px.
 import path from 'node:path';
 import sharp from 'sharp';
 import Figure from '@deramond.dev/astro/components/Figure.astro';
@@ -45,6 +46,7 @@ const vector = !local && /\.svg(\?|$)/.test(src);
 		screenshot
 		source={source}
 		print={local}
+		caption={local ? undefined : alt}
 		maxWidth={maxWidth}
 		class="content-image"
 	/>
