@@ -177,7 +177,7 @@ export function follow(paths: LearningPath[], readable: string[] = []) {
 		}
 		nav.append(link);
 
-		const pager = main.querySelector('nav.d-pdocs__pager, nav.pn');
+		const pager = main.querySelector('nav.d-ppost__pn, nav.pn');
 		if (pager) pager.before(nav);
 		else main.append(nav);
 		render();
@@ -222,12 +222,10 @@ export function follow(paths: LearningPath[], readable: string[] = []) {
 	}
 
 	function sidebarMarks() {
-		const links = [...document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Documentation"] a[href]')].flatMap(
-			(link) => {
-				const key = chapterKey(new URL(link.href, location.href).pathname);
-				return key && known.has(key) ? [{ link, key }] : [];
-			}
-		);
+		const links = [...document.querySelectorAll<HTMLAnchorElement>('.module-nav a[href]')].flatMap((link) => {
+			const key = chapterKey(new URL(link.href, location.href).pathname);
+			return key && known.has(key) ? [{ link, key }] : [];
+		});
 		renders.push(() => {
 			for (const { link, key } of links) {
 				const mark = link.querySelector('.read-mark');

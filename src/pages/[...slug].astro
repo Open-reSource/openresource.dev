@@ -1,0 +1,133 @@
+---
+// The guide and the resources (the docs collection), in the reading layout of the articles (src/layouts/Reading.astro)
+// instead of the theme's docs shell. With this file, the theme adds no docs route of its own; the paths, the sidebar
+// order, previous and next, the edit and report links and the social cards stay the theme's (`@deramond.dev/astro/docs`).
+import { execFileSync } from 'node:child_process';
+import { getCollection, render } from 'astro:content';
+import config from 'virtual:deramond/config';
+import Prose from '@deramond.dev/astro/components/Prose.astro';
+import { readingTime } from '@deramond.dev/astro/blog';
+import { buildSidebar, editedOn, neighbors, pathOf, reportUrl, slugOf } from '@deramond.dev/astro/docs';
+import Reading from '../layouts/Reading.astro';
+import { formatMinutes } from '../reading-time.mjs';
+
+export const prerender = true;
+
+type Entry = { id: string; data: any; body?: string; filePath?: string };
+
+type Docs = NonNullable<typeof config.docs> & { route: string };
+
+export async function getStaticPaths() {
+	const d = config.docs as Docs;
+	const entries = ((await getCollection('docs')) as Entry[]).filter((e) => !(import.meta.env.PROD && e.data.draft));
+	const sidebar = buildSidebar(entries, { base: config.base, route: d.route, group: d.group, sidebar: d.sidebar });
+	return entries.map((entry) => ({ params: { slug: slugOf(entry.id) }, props: { entry, sidebar } }));
+}
+
+const { entry, sidebar } = Astro.props as { entry: Entry; sidebar: ReturnType<typeof buildSidebar> };
+const d = config.docs as Docs;
+const { Content, headings } = await render(entry as never);
+const data = entry.data;
+const { prev, next } = neighbors(sidebar, entry.id, data);
+const group = sidebar.find((g) => g.items.some((i) => i.id === entry.id));
+const file = entry.filePath;
+
+// The last commit of the file, when the frontmatter has no `lastUpdated`.
+const fromGit = () => {
+	if (!file) return undefined;
+	try {
+		const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', file], {
+			cwd: config.root,
+			encoding: 'utf8',
+			stdio: ['ignore', 'pipe', 'ignore'],
+		});
+		return out.trim() || undefined;
+	} catch {
+		return undefined;
+	}
+};
+const updated = d.lastUpdated ? editedOn(data.lastUpdated, fromGit) : undefined;
+const edit =
+	data.editUrl === false || !d.edit || !file
+		? undefined
+		: (data.editUrl ??
+			`https://github.com/${d.edit.repo}/edit/${d.edit.branch ?? 'main'}/${d.edit.dir ? `${d.edit.dir.replace(/\/$/, '')}/` : ''}${file}`);
+const report = d.report
+	? reportUrl(d.report, { url: new URL(Astro.url.pathname, Astro.site ?? Astro.url).href, title: data.title, updated })
+	: undefined;
+const card = pathOf(d.route, entry.id);
+const image = config.og
+	? `${config.base}${config.og.route}/${!card ? 'index' : slugOf(entry.id) ? card : `${card}/index`}.png`
+	: undefined;
+
+// The top bar's item this page is under (Guide, Resources), with its number when the nav is numbered.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const first = (h: string) => h.split('/')[1];
+const tabs = config.nav as { label: string; href: string }[];
+const tab = tabs.find((t) => first(t.href) === first(path));
+const tabNum = tab && config.numbered ? String(tabs.indexOf(tab) + 1).padStart(2, '0') : undefined;
+
+// The page's group in the sidebar: a module of the guide, the guide's own pages, the resources.
+const items = (group?.items ?? []).map((i) => ({ label: i.label, href: i.href, current: i.id === entry.id }));
+const index = items.findIndex((i) => i.current);
+// A module's first item is its overview page: the chapters are the items after it.
+const isModule = Boolean(group?.num) && tab?.label === 'Guide';
+const overview = isModule ? items[0] : undefined;
+const chapters = isModule ? items.slice(1) : items;
+const chapterIndex = chapters.findIndex((i) => i.current);
+const kind = isModule ? 'Chapter' : 'Page';
+const position = chapterIndex >= 0 ? `${kind} ${chapterIndex + 1} of ${chapters.length}` : undefined;
+const module = group
+	? {
+			num: isModule ? group.num : undefined,
+			label: group.label,
+			href: overview && !overview.current ? overview.href : undefined,
+			// A module's overview lists its chapters itself.
+			items: isModule && index === 0 ? [] : chapters,
+		}
+	: undefined;
+
+const eyebrow = tab
+	? {
+			num: tabNum,
+			label: tab.label,
+			series: overview && !overview.current ? { label: group!.label, href: overview.href } : undefined,
+			part: isModule && position ? position : undefined,
+		}
+	: undefined;
+
+const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : undefined;
+// A chapter's reading time, as the articles have theirs; not on the overviews and lists.
+const minutes = isModule && index > 0 && entry.body ? readingTime(entry.body) : 0;
+const details = [
+	...(date ? [{ label: 'Published', value: date }] : []),
+	...(updated && updated !== date ? [{ label: 'Updated', value: updated }] : []),
+	...(minutes ? [{ label: 'Reading time', value: formatMinutes(minutes) }] : []),
+];
+
+// What search shows under a result's title ("Guide › Contributing"); a comma ends a Pagefind value.
+const meta = (key: string, value?: string) => (value ? `${key}:${value.replace(/,/g, '')}` : undefined);
+---
+
+<Reading
+	title={data.title}
+	description={data.description}
+	image={image}
+	headings={headings}
+	toc={data.toc ?? true}
+	sectionNumbers={data.sectionNumbers ?? d.sectionNumbers}
+	eyebrow={eyebrow}
+	details={details}
+	module={module}
+	position={position}
+	prev={prev}
+	next={next}
+	editUrl={edit}
+	reportUrl={report}
+	section={meta('section', tab?.label)}
+	moduleMeta={meta('module', group?.label)}
+>
+	<Prose>
+		<Content />
+	</Prose>
+</Reading>

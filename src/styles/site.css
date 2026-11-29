@@ -279,7 +279,7 @@ pre[data-language='md'] {
 }
 
 /* The previous/next links follow, closer: the path link is the one step above them. */
-main .path-next + :is(.d-pdocs__pager, .pn) {
+main .path-next + :is(.d-ppost__pn, .pn) {
 	margin-top: var(--space-4);
 }
 
@@ -305,9 +305,9 @@ main .path-next + :is(.d-pdocs__pager, .pn) {
 	}
 }
 
-/* In a docs page's hero, the reading bar is one quiet button under the title, with no rule of its own: the hero's
+/* In a guide page's hero, the reading bar is one quiet button under the title, with no rule of its own: the hero's
    hairline closes it. A path's name and progress, when there is one, sit on the same line as the buttons. */
-.d-pdocs__hero .reading-bar {
+.d-phero .reading-bar {
 	margin: var(--space-4) 0 0;
 	padding-block: 0;
 	border-block: 0;
@@ -472,4 +472,139 @@ pre[data-scrolls='more'] {
    highlighter's alone. */
 .emoji {
 	filter: grayscale(1);
+}
+
+/* A guide or resources page (src/layouts/Reading.astro). Under the rail's progress: the module and the page's place
+   in it, then previous and next, in the rail's small type. */
+.rail-module {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+}
+
+.rail-module a,
+.rail-module b {
+	font-weight: var(--paper-font-weight-bold);
+	color: var(--paper-color-ink);
+}
+
+.rail-pn {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin: 0;
+}
+
+.rail-pn a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5ch;
+	min-height: 24px;
+	color: var(--paper-color-muted);
+}
+
+.rail-pn a:hover {
+	color: var(--paper-color-ink);
+}
+
+.rail-pn a:only-child:not(:first-child),
+.rail-pn a + a {
+	margin-left: auto;
+}
+
+/* The edit and report links at the page's end, in the end note's line. */
+.reading__meta {
+	align-items: center;
+}
+
+/* The end of a guide or resources page: the pages of its module, numbered, the current one in ink with the rail's
+   2 px rule. */
+.module-nav {
+	margin-top: var(--space-12);
+}
+
+.module-nav__head {
+	margin: 0;
+	padding-bottom: var(--space-3);
+	border-bottom: 1px solid var(--paper-color-line-strong);
+	font: var(--paper-type-label);
+	letter-spacing: var(--paper-type-label-letter-spacing);
+	text-transform: uppercase;
+	color: var(--paper-color-muted);
+}
+
+.module-nav__head i {
+	margin-right: 0.9em;
+	font-style: normal;
+}
+
+.module-nav__head a {
+	color: var(--paper-color-ink);
+}
+
+:root .module-nav ol {
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+:root .module-nav li {
+	margin: 0;
+	padding: 0;
+}
+
+:root .module-nav li::before {
+	content: none;
+}
+
+.module-nav ol a {
+	display: flex;
+	gap: var(--space-3);
+	padding: 8px 0 8px 14px;
+	border-left: 1px solid var(--paper-color-hairline);
+	font: var(--paper-type-rail);
+	letter-spacing: var(--paper-type-rail-letter-spacing);
+	color: var(--paper-color-muted);
+	text-decoration: none;
+}
+
+.module-nav ol a:hover {
+	border-left-color: var(--paper-color-line-strong);
+	color: var(--paper-color-ink);
+}
+
+.module-nav ol a[aria-current] {
+	padding-left: 13px;
+	border-left: 2px solid var(--paper-color-ink);
+	color: var(--paper-color-ink);
+}
+
+.module-nav ol i {
+	flex: none;
+	font-style: normal;
+}
+
+/* On a guide or resources page the rail's list scrolls alone when the rail is taller than the window, so the reading
+   progress and the module block under it always stay in view (src/layouts/Reading.astro keeps the current section
+   seen in the list). The list's inline padding keeps a link's focus ring clear of its scroll box. */
+@media (min-width: 901px) {
+	:root .reading .d-rail {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	:root .reading .d-rail > * {
+		flex: none;
+	}
+
+	:root .reading .d-rail > ol {
+		flex: 0 1 auto;
+		min-height: 0;
+		margin: 2px -6px 0;
+		padding: 4px 6px;
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
 }

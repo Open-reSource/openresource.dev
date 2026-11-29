@@ -1,0 +1,171 @@
+---
+import Hero from '@deramond.dev/astro/components/Hero.astro';
+import Toc from '@deramond.dev/astro/components/Toc.astro';
+import DocsMeta from '@deramond.dev/astro/components/DocsMeta.astro';
+import SiteLayout from '@deramond.dev/astro/layouts/SiteLayout.astro';
+import { sectionHeads } from '../section-heads';
+
+// A guide or resources page, laid out like an article: the text hero, the reading column, and beside it from 901 px
+// the contents rail (this page's sections and the reading progress), with a short block under it: the module the page
+// belongs to, its place in it, and the previous and next pages. The end of the page has the edit and report links,
+// previous and next on two plates, then the module's chapters, the current one marked. Under 901 px the rail goes, as
+// on an article, and the end of the page keeps the way around.
+
+interface Link {
+	label: string;
+	href: string;
+}
+interface Props {
+	title: string;
+	description?: string;
+	image?: string;
+	headings: { depth: number; slug: string; text: string }[];
+	toc: boolean;
+	sectionNumbers?: boolean;
+	eyebrow?: { num?: string; label: string; series?: Link; part?: string };
+	details: { label: string; value: string }[];
+	module?: { num?: string; label: string; href?: string; items: (Link & { current: boolean })[] };
+	/** "Chapter 2 of 7", in the rail's module block. */
+	position?: string;
+	prev?: Link;
+	next?: Link;
+	editUrl?: string;
+	reportUrl?: string;
+	/** Pagefind's `section` and `module` metadata. */
+	section?: string;
+	moduleMeta?: string;
+}
+
+const {
+	title,
+	description,
+	image,
+	headings,
+	toc,
+	sectionNumbers = true,
+	eyebrow,
+	details,
+	module,
+	position,
+	prev,
+	next,
+	editUrl,
+	reportUrl,
+	section,
+	moduleMeta,
+} = Astro.props;
+
+const text = await Astro.slots.render('default');
+// Numbered as the rail numbers them: its h2s only, so an h2 inside a component (a box's own title) stays out.
+const ids = headings.filter((h) => h.depth === 2).map((h) => h.slug);
+const body = sectionNumbers ? sectionHeads(text, ids) : text;
+const hasRail = toc && ids.length > 0;
+const others = module && module.items.length > 1;
+---
+
+<SiteLayout title={title} description={description} image={image}>
+	<article class="reading" data-pagefind-body data-pagefind-meta={section}>
+		{moduleMeta && <span hidden data-pagefind-meta={moduleMeta} />}
+		<Hero variant="read" eyebrow={eyebrow} title={title} details={details} />
+
+		<div class="d-reading">
+			<div class="d-reading__col">
+				<Fragment set:html={body} />
+
+				<footer class="d-ppost__end d-wide" data-pagefind-ignore>
+					<hr class="score" />
+					{(editUrl || reportUrl) && (
+						<p class="d-ppost__note reading__meta">
+							<DocsMeta editUrl={editUrl} reportUrl={reportUrl} />
+						</p>
+					)}
+					{(prev || next) && (
+						<nav class="d-ppost__pn" aria-label="Previous and next page">
+							{prev ? (
+								<a class="plate" href={prev.href}>
+									<span>
+										<span aria-hidden="true">← </span>Previous
+									</span>
+									<b>{prev.label}</b>
+								</a>
+							) : (
+								<span />
+							)}
+							{next && (
+								<a class="plate d-ppost__next" href={next.href}>
+									<span>
+										Next<span aria-hidden="true"> →</span>
+									</span>
+									<b>{next.label}</b>
+								</a>
+							)}
+						</nav>
+					)}
+					{others && (
+						<nav class="module-nav" aria-labelledby="module-nav-title">
+							<p class="module-nav__head" id="module-nav-title">
+								{module.num && <i>{module.num}</i>}
+								{module.href ? <a href={module.href}>{module.label}</a> : module.label}
+								<span> · {module.items.length} pages</span>
+							</p>
+							<ol>
+								{module.items.map((item, n) => (
+									<li>
+										<a href={item.href} aria-current={item.current ? 'page' : undefined}>
+											<i>{String(n + 1).padStart(2, '0')}</i>
+											<span>{item.label}</span>
+										</a>
+									</li>
+								))}
+							</ol>
+						</nav>
+					)}
+				</footer>
+			</div>
+			{hasRail && (
+				<Toc headings={headings}>
+					{module && (
+						<p class="rail-module">
+							<span>
+								{module.num ? `${module.num} · ` : ''}
+								{position ?? 'In'}
+							</span>
+							{module.href ? <a href={module.href}>{module.label}</a> : <b>{module.label}</b>}
+						</p>
+					)}
+					{(prev || next) && (
+						<p class="rail-pn">
+							{prev && (
+								<a href={prev.href} title={prev.label}>
+									<span aria-hidden="true">← </span>Previous<span class="d-visually-hidden">: {prev.label}</span>
+								</a>
+							)}
+							{next && (
+								<a href={next.href} title={next.label}>
+									Next<span class="d-visually-hidden">: {next.label}</span>
+									<span aria-hidden="true"> →</span>
+								</a>
+							)}
+						</p>
+					)}
+				</Toc>
+			)}
+		</div>
+	</article>
+</SiteLayout>
+
+<script>
+	// The rail's list scrolls alone (src/styles/site.css): keep the current section in view in it, at once.
+	for (const list of document.querySelectorAll<HTMLElement>('.reading .d-rail > ol')) {
+		const reveal = () => {
+			const current = list.querySelector<HTMLElement>('[aria-current]');
+			if (!current || list.scrollHeight <= list.clientHeight) return;
+			const r = current.getBoundingClientRect();
+			const box = list.getBoundingClientRect();
+			if (r.top < box.top + 24) list.scrollTop += r.top - box.top - 24;
+			else if (r.bottom > box.bottom - 24) list.scrollTop += r.bottom - box.bottom + 24;
+		};
+		new MutationObserver(reveal).observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+		reveal();
+	}
+</script>
