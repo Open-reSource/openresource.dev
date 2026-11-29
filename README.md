@@ -15,12 +15,12 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Open-reSource/openresource.dev?style=flat&labelColor=16181E&color=2D7579" alt="Code licence: MIT"></a>
-  <a href="LICENSE-CONTENT"><img src="https://img.shields.io/badge/content-CC%20BY--SA%204.0-2D7579?style=flat&labelColor=16181E" alt="Content licence: CC BY-SA 4.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Open-reSource/openresource.dev?style=flat&labelColor=141416&color=424448" alt="Code licence: MIT"></a>
+  <a href="LICENSE-CONTENT"><img src="https://img.shields.io/badge/content-CC%20BY--SA%204.0-424448?style=flat&labelColor=141416" alt="Content licence: CC BY-SA 4.0"></a>
 </p>
 
 <p align="center">
-  <a href="https://openresource.dev"><img src="public/images/readme-home-1.png" alt="The openresource.dev home page, dark: the headline Open source, {re}explained, with links to the guide, the articles and GitHub." width="100%"></a>
+  <a href="https://openresource.dev"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme-home-dark.webp"><source media="(prefers-color-scheme: light)" srcset=".github/readme-home-light.webp"><img src=".github/readme-home-light.webp" alt="The openresource.dev home page on grained paper: the {re} mark pressed into the page, the headline Open source, {re}explained with a yellow highlighter under {re}explained, and links to the guide, the articles and GitHub." width="100%"></picture></a>
 </p>
 
 ## What's in This Repository
@@ -131,7 +131,7 @@ Content (including images) released under [CC BY-SA 4.0](https://creativecommons
 
 Screenshots of other people's interfaces and content (GitHub, Codeberg, pull requests by other authors, in `public/images`) are not covered: they keep their owners' rights.
 
-The Open {re}Source mark, favicons and artwork (`src/brand`, `src/assets/resources` and `public/covers` directories, `.github/logo-title-*`) are not covered by these licenses: all rights reserved.
+The Open {re}Source mark, favicons and artwork (`src/brand` and `public/covers` directories, `.github/logo-title-*`) are not covered by these licenses: all rights reserved.
 
 ## Thanks
 
