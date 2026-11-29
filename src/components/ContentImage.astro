@@ -1,97 +1,56 @@
 ---
-import { Image } from 'astro:assets';
+// A screenshot in the text: the package's screenshot figure, printed in ink on a plate with 14 px of paper round it.
+// The picture is a button that opens the original, in its own colours, in a dialog nearly the whole window.
+// The print needs the theme the capture was taken in: for a file in public/, it is read here from the picture's mean
+// brightness (most of the guide's captures are GitHub in its dark theme, the articles' mostly light). A remote capture
+// can't be read at build time: it is printed as a light one unless `source="dark"` says otherwise. A remote vector (a
+// badge, a sponsors image) isn't a screenshot at all and is shown as itself, unless `capture` says it is the picture of
+// a card (Repobeats): then it is printed like a capture, from its light version on a white ground. `width` is the size the capture is shown
+// at: the plate narrows to it and centres, so a small capture is never blown up to the column's 880 px.
+import path from 'node:path';
+import sharp from 'sharp';
+import Figure from '@deramond.dev/astro/components/Figure.astro';
 
-const { src, alt, width, height } = Astro.props;
-const fullSize = typeof src === 'string' ? src : src.src;
+interface Props {
+	src: string;
+	alt: string;
+	width?: number;
+	height?: number;
+	/** A remote capture's theme, which the build can't read from the file. Default 'light'. */
+	source?: 'light' | 'dark';
+	/** A remote SVG that pictures a card or a page, printed like a capture instead of shown as itself. */
+	capture?: boolean;
+}
+
+const { src, alt, width, height, source: remoteSource = 'light', capture = false } = Astro.props;
+const local = src.startsWith('/');
+let source = remoteSource;
+let maxWidth = width;
+if (local) {
+	const file = sharp(path.join(process.cwd(), 'public', src));
+	const { width: natural } = await file.metadata();
+	// Never wider than the file itself: a `width` above it would only blur the picture.
+	if (natural && (!maxWidth || maxWidth > natural)) maxWidth = natural;
+	const { channels } = await file.stats();
+	const mean = channels.slice(0, 3).reduce((sum, channel) => sum + channel.mean, 0) / 3;
+	source = mean < 128 ? 'dark' : 'light';
+}
+const vector = !local && !capture && /\.svg(\?|$)/.test(src);
 ---
 
-<div class="content-image">
-	<a href={fullSize} aria-haspopup="dialog">
-		<Image src={src} alt={alt} width={width} height={height} />
-		<span class="d-visually-hidden">(full size)</span>
-	</a>
-	<dialog aria-label={alt}>
-		<form method="dialog">
-			<button class="d-mono">Close</button>
-		</form>
-		<img data-src={fullSize} alt={alt} width={width} height={height} />
-	</dialog>
-</div>
-
-<script>
-	// The link opens the original file without JavaScript. With it, the image opens in a dialog on the page:
-	// Escape, the Close button or a click anywhere closes it, and focus goes back to the link.
-	for (const root of document.querySelectorAll<HTMLElement>('.content-image')) {
-		const dialog = root.querySelector('dialog')!;
-		const full = dialog.querySelector('img')!;
-		root.querySelector('a')!.addEventListener('click', (e) => {
-			if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-			e.preventDefault();
-			// Loaded on first open only: most readers never open most images.
-			full.src ||= full.dataset.src!;
-			dialog.showModal();
-		});
-		dialog.addEventListener('click', () => dialog.close());
-	}
-</script>
-
-<style>
-	/* Block elements in prose are spaced by their bottom margin only: same as tables and code frames.
-	   Same measure and left edge as the paragraphs around it, like a Markdown image. */
-	.content-image {
-		max-width: calc(var(--layout-measure) * 1em);
-		margin: 0 0 1.25em;
-	}
-
-	a {
-		display: block;
-		cursor: zoom-in;
-	}
-
-	img {
-		border: var(--stroke-hairline) solid var(--color-line);
-	}
-
-	dialog {
-		max-width: calc(100vw - 32px);
-		max-height: calc(100dvh - 32px);
-		padding: 0;
-		overflow: visible;
-		background: transparent;
-		border: 0;
-		cursor: zoom-out;
-	}
-
-	dialog::backdrop {
-		background: color-mix(in srgb, var(--color-bg) 90%, transparent);
-	}
-
-	dialog img {
-		display: block;
-		max-width: calc(100vw - 32px);
-		max-height: calc(100dvh - 80px);
-		width: auto;
-		height: auto;
-		background: var(--color-panel);
-	}
-
-	form {
-		display: flex;
-		justify-content: flex-end;
-		margin-bottom: var(--space-2);
-	}
-
-	button {
-		background: var(--color-panel);
-		color: var(--color-fg);
-		border: var(--stroke-hairline) solid var(--color-line);
-		border-radius: var(--radius-sm);
-		padding: 4px 10px;
-		font-size: var(--font-size-xs);
-		cursor: pointer;
-	}
-
-	button:hover {
-		border-color: var(--color-muted);
-	}
-</style>
+{vector ? (
+	<p class="content-image content-image--vector">
+		<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+	</p>
+) : (
+	<Figure
+		src={src}
+		alt={alt}
+		width={width}
+		height={height}
+		screenshot
+		source={source}
+		maxWidth={maxWidth}
+		class:list={['content-image', { 'content-image--card': capture }]}
+	/>
+)}

@@ -1,0 +1,87 @@
+---
+import Dialog from '@deramond.dev/astro/components/Dialog.astro';
+
+// The whole guide in a dialog, opened from any "Guide contents" button (GuideMapButton) on a guide page: the guide's own
+// pages, then the modules, numbered, each with its overview and its chapters. The module of the page is open, the
+// others folded to their name and count; the page is marked "You are here". Chapters the reader marked as read get
+// their tick (src/learning-paths-client.ts). Without JavaScript the buttons do nothing and the guide's homepage, which
+// lists the modules, stays one link away in the top bar.
+
+interface Item {
+	label: string;
+	href: string;
+	current: boolean;
+}
+interface Props {
+	pages: Item[];
+	modules: { num: string; label: string; current: boolean; overview: Item; chapters: Item[] }[];
+	chapterCount: number;
+}
+
+const { pages, modules, chapterCount } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Dialog id="guide-map" title="Guide contents" size="lg" class="guide-map">
+	<p class="guide-map__intro">
+		{modules.length} modules, {chapterCount} chapters. Each module stands on its own.
+	</p>
+	<ul class="guide-map__pages">
+		{pages.map((p) => (
+			<li>
+				<a href={p.href} aria-current={p.current ? 'page' : undefined}>
+					{p.label}
+				</a>
+			</li>
+		))}
+	</ul>
+	<ol class="guide-map__modules">
+		{modules.map((m) => (
+			<li>
+				<details open={m.current}>
+					<summary>
+						<i>{m.num}</i>
+						<span class="guide-map__name">{m.label}</span>
+						<span class="guide-map__count">{m.chapters.length} chapters</span>
+					</summary>
+					<ol>
+						<li>
+							<a href={m.overview.href} aria-current={m.overview.current ? 'page' : undefined}>
+								<i>00</i>
+								<span>
+									Overview
+									{m.overview.current && <span class="guide-map__here">You are here</span>}
+								</span>
+							</a>
+						</li>
+						{m.chapters.map((c, n) => (
+							<li>
+								<a href={c.href} aria-current={c.current ? 'page' : undefined}>
+									<i>{pad(n + 1)}</i>
+									<span>
+										{c.label}
+										{c.current && <span class="guide-map__here">You are here</span>}
+									</span>
+								</a>
+							</li>
+						))}
+					</ol>
+				</details>
+			</li>
+		))}
+	</ol>
+</Dialog>
+
+<script>
+	// On opening, the page's own entry is in view, at once.
+	const map = document.getElementById('guide-map');
+	map?.addEventListener('toggle', () => {
+		if (!(map instanceof HTMLDialogElement) || !map.open) return;
+		// Only the body scrolls (the dialog's head stays): the page's entry goes to the middle of it.
+		const body = map.querySelector<HTMLElement>('.d-pdialog__body');
+		const here = map.querySelector<HTMLElement>('[aria-current="page"]');
+		if (!body || !here) return;
+		const offset = here.getBoundingClientRect().top - body.getBoundingClientRect().top;
+		body.scrollTop += offset - (body.clientHeight - here.offsetHeight) / 2;
+	});
+</script>

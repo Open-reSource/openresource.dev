@@ -45,19 +45,7 @@ const items = pages
 )}
 
 <style>
-	.related {
-		margin-top: var(--space-6);
-		padding-top: var(--space-3);
-		border-top: 1px solid var(--color-line);
-	}
-
-	.related h2 {
-		margin: 0 0 var(--space-2);
-		font: var(--type-eyebrow);
-		letter-spacing: var(--type-eyebrow-letter-spacing);
-		text-transform: uppercase;
-		color: var(--color-muted);
-	}
+	/* The page's last section: its "Related" title is a section head like the others (the package numbers it). */
 
 	.related ul {
 		list-style: none;
@@ -68,21 +56,21 @@ const items = pages
 	.related li {
 		margin: 0;
 		padding: var(--space-1) 0;
-		font: var(--type-small);
+		font: var(--paper-type-small);
 	}
 
 	.related__meta {
 		margin-left: var(--space-2);
-		color: var(--color-muted);
+		color: var(--paper-color-muted);
 	}
 
 	.related p {
 		display: inline;
 		margin: 0;
-		color: var(--color-muted);
+		color: var(--paper-color-muted);
 	}
 
 	.related p::before {
-		content: '— ';
+		content: '\00a0— ';
 	}
 </style>

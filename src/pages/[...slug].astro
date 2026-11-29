@@ -1,0 +1,235 @@
+---
+// The guide and the resources (the docs collection), in the reading layout of the articles (src/layouts/Reading.astro)
+// instead of the theme's docs shell. With this file, the theme adds no docs route of its own; the paths, the sidebar
+// order, previous and next, the edit and report links and the social cards stay the theme's (`@deramond.dev/astro/docs`).
+import { execFileSync } from 'node:child_process';
+import { getCollection, render } from 'astro:content';
+import config from 'virtual:deramond/config';
+import Prose from '@deramond.dev/astro/components/Prose.astro';
+import { readingTime } from '@deramond.dev/astro/blog';
+import { buildSidebar, editedOn, neighbors, pathOf, reportUrl, slugOf } from '@deramond.dev/astro/docs';
+import Reading from '../layouts/Reading.astro';
+import { formatMinutes } from '../reading-time.mjs';
+
+export const prerender = true;
+
+type Entry = { id: string; data: any; body?: string; filePath?: string };
+
+type Docs = NonNullable<typeof config.docs> & { route: string };
+
+export async function getStaticPaths() {
+	const d = config.docs as Docs;
+	const entries = ((await getCollection('docs')) as Entry[]).filter((e) => !(import.meta.env.PROD && e.data.draft));
+	const sidebar = buildSidebar(entries, { base: config.base, route: d.route, group: d.group, sidebar: d.sidebar });
+	return entries.map((entry) => ({ params: { slug: slugOf(entry.id) }, props: { entry, sidebar } }));
+}
+
+const { entry, sidebar } = Astro.props as { entry: Entry; sidebar: ReturnType<typeof buildSidebar> };
+const d = config.docs as Docs;
+const { Content, headings } = await render(entry as never);
+const data = entry.data;
+const { prev, next } = neighbors(sidebar, entry.id, data);
+const group = sidebar.find((g) => g.items.some((i) => i.id === entry.id));
+const file = entry.filePath;
+
+// The last commit of the file, when the frontmatter has no `lastUpdated`.
+const fromGit = () => {
+	if (!file) return undefined;
+	try {
+		const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', file], {
+			cwd: config.root,
+			encoding: 'utf8',
+			stdio: ['ignore', 'pipe', 'ignore'],
+		});
+		return out.trim() || undefined;
+	} catch {
+		return undefined;
+	}
+};
+const updated = d.lastUpdated ? editedOn(data.lastUpdated, fromGit) : undefined;
+const edit =
+	data.editUrl === false || !d.edit || !file
+		? undefined
+		: (data.editUrl ??
+			`https://github.com/${d.edit.repo}/edit/${d.edit.branch ?? 'main'}/${d.edit.dir ? `${d.edit.dir.replace(/\/$/, '')}/` : ''}${file}`);
+const report = d.report
+	? reportUrl(d.report, { url: new URL(Astro.url.pathname, Astro.site ?? Astro.url).href, title: data.title, updated })
+	: undefined;
+const card = pathOf(d.route, entry.id);
+const image = config.og
+	? `${config.base}${config.og.route}/${!card ? 'index' : slugOf(entry.id) ? card : `${card}/index`}.png`
+	: undefined;
+
+// The top bar's item this page is under (Guide, Resources).
+const path = Astro.url.pathname.replace(/\/$/, '');
+const first = (h: string) => h.split('/')[1];
+const tabs = config.nav as { label: string; href: string }[];
+const tab = tabs.find((t) => first(t.href) === first(path));
+
+// The page's group in the sidebar: a module of the guide, the guide's own pages, the resources.
+const items = (group?.items ?? []).map((i) => ({ label: i.label, href: i.href, current: i.id === entry.id }));
+const index = items.findIndex((i) => i.current);
+// A module's first item is its overview page: the chapters are the items after it.
+const isModule = Boolean(group?.num) && tab?.label === 'Guide';
+const overview = isModule ? items[0] : undefined;
+const chapters = isModule ? items.slice(1) : items;
+const chapterIndex = chapters.findIndex((i) => i.current);
+const module = group
+	? {
+			num: isModule ? group.num : undefined,
+			label: group.label,
+			href: overview && !overview.current ? overview.href : undefined,
+			// A module's overview lists its chapters itself.
+			items: isModule && index === 0 ? [] : chapters,
+		}
+	: undefined;
+
+// The whole guide, for the strip under the title and the guide map: its own pages (Introduction, Start here,
+// Checklists, Templates, Glossary) and its modules, each with its overview and chapters.
+type Group = (typeof sidebar)[number];
+const inGuide = tab?.label === 'Guide';
+const underGuide = (g: Group) => g.items.length > 0 && g.items.every((i) => i.href.startsWith('/guide/'));
+const guideModules = inGuide ? sidebar.filter((g) => Boolean(g.num) && underGuide(g)) : [];
+const link = (i: Group['items'][number]) => ({ label: i.label, href: i.href, current: i.id === entry.id });
+const guidePages = inGuide ? sidebar.filter((g) => !g.num && underGuide(g)).flatMap((g) => g.items.map(link)) : [];
+const guideMap = inGuide
+	? {
+			pages: guidePages,
+			modules: guideModules.map((g) => ({
+				num: g.num,
+				label: g.label,
+				current: g === group,
+				overview: link(g.items[0]),
+				chapters: g.items.slice(1).map(link),
+			})),
+			chapterCount: guideModules.reduce((n, g) => n + g.items.length - 1, 0),
+		}
+	: undefined;
+
+// Where the page is, said once, under the title: a chapter's place in its module and the module's in the guide, or a
+// module's place in the guide, in words a visitor arriving from a shared link can follow ("Chapter 1 of 2 in Promoting,
+// module 7 of 10 in a free guide to open source"). Numbers as words below ten would read oddly next to "of 10": digits.
+const moduleNum = group?.num ? Number(group.num) : undefined;
+const here =
+	isModule && group && moduleNum
+		? index === 0
+			? { module: group.label, num: moduleNum, of: guideModules.length }
+			: {
+					module: group.label,
+					num: moduleNum,
+					of: guideModules.length,
+					chapter: chapterIndex + 1,
+					chapters: chapters.length,
+				}
+		: undefined;
+
+// The breadcrumb over the title: the top bar's section and the module, each a link up (the site is the top bar's lockup,
+// one step up); the page itself is the title under it. Search engines get the trail from the site, ending with the page
+// (BreadcrumbList).
+// The section is left out on its own homepage (Guide), and isn't a link on the page it opens on (Resources, on Books).
+const atTab = tab && tab.href.replace(/\/$/, '') === path;
+const crumbs: { label: string; href: string; here?: boolean }[] = [
+	...(tab && !(atTab && tab.label === data.title) ? [{ label: tab.label, href: tab.href, here: atTab }] : []),
+	...(isModule && group && overview && !overview.current ? [{ label: group.label, href: overview.href }] : []),
+];
+const origin = Astro.site ?? Astro.url;
+const breadcrumbs = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ label: config.site.name, href: '/' },
+		...crumbs,
+		{ label: data.title, href: Astro.url.pathname },
+	].map((c, i) => ({
+		'@type': 'ListItem',
+		position: i + 1,
+		name: c.label,
+		item: new URL(c.href, origin).href,
+	})),
+};
+
+// The rail beside the text (src/components/GuideRail.astro): the module's place, the page's group and its pages, this one opened
+// onto its sections. A module lists its overview and its chapters, numbered as in the guide map; the guide's own pages
+// and the resources are listed as they are.
+const pad = (n: number) => String(n).padStart(2, '0');
+const railItems = isModule
+	? [{ ...items[0], label: 'Overview', num: '00' }, ...chapters.map((c, n) => ({ ...c, num: pad(n + 1) }))]
+	: inGuide
+		? guidePages
+		: items;
+const rail = group
+	? {
+			kicker: isModule && moduleNum ? `Module ${pad(moduleNum)} of ${pad(guideModules.length)}` : undefined,
+			group: isModule
+				? { label: group.label, href: overview && !overview.current ? overview.href : undefined }
+				: { label: tab?.label ?? group.label, href: tab && !atTab ? tab.href : undefined },
+			items: railItems,
+		}
+	: undefined;
+
+// A row of the section's pages under the title: the six resources (the top bar's Resources opens on Books, so the
+// others are seen at once), and the guide's own pages.
+const siblings = inGuide
+	? isModule
+		? undefined
+		: { label: 'Guide', items: guidePages }
+	: group && tab && group.label === tab.label && items.length > 1
+		? { label: group.label, items }
+		: undefined;
+
+// Previous and next say what crossing a boundary means: "Next module" over the module's name rather than its
+// overview's "Introduction", "Previous · in Maintaining" over a chapter of another module.
+const groupOf = (href: string) => sidebar.find((g) => g.items.some((i) => i.href === href));
+const adjacent = (to: { label: string; href: string } | undefined, dir: 'Previous' | 'Next') => {
+	if (!to) return undefined;
+	const g = groupOf(to.href);
+	if (!inGuide || !g || !g.num || !underGuide(g)) return { ...to, eyebrow: dir };
+	const opens = g.items[0].href === to.href;
+	if (g === group)
+		return opens ? { label: g.label, href: to.href, eyebrow: 'Module overview' } : { ...to, eyebrow: `${dir} chapter` };
+	return opens
+		? { label: g.label, href: to.href, eyebrow: `${dir} module` }
+		: { ...to, eyebrow: `${dir} · in ${g.label}` };
+};
+const before = adjacent(prev, 'Previous');
+const after = adjacent(next, 'Next');
+
+const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : undefined;
+// A chapter's reading time, as the articles have theirs; not on the overviews and lists.
+const minutes = isModule && index > 0 && entry.body ? readingTime(entry.body) : 0;
+const details = [
+	...(date ? [{ label: 'Published', value: date }] : []),
+	...(updated && updated !== date ? [{ label: 'Updated', value: updated }] : []),
+	...(minutes ? [{ label: 'Reading time', value: formatMinutes(minutes) }] : []),
+];
+
+// What search shows under a result's title ("Guide › Contributing"); a comma ends a Pagefind value.
+const meta = (key: string, value?: string) => (value ? `${key}:${value.replace(/,/g, '')}` : undefined);
+---
+
+<Reading
+	title={data.title}
+	description={data.description}
+	image={image}
+	headings={headings}
+	toc={data.toc ?? true}
+	sectionNumbers={data.sectionNumbers ?? d.sectionNumbers}
+	crumbs={crumbs}
+	rail={rail}
+	breadcrumbs={breadcrumbs}
+	here={here}
+	details={details}
+	module={module}
+	siblings={siblings}
+	guideMap={guideMap}
+	prev={before}
+	next={after}
+	editUrl={edit}
+	reportUrl={report}
+	section={meta('section', tab?.label)}
+	moduleMeta={meta('module', group?.label)}
+>
+	<Prose>
+		<Content />
+	</Prose>
+</Reading>

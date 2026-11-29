@@ -23,39 +23,49 @@ function shuffleLinks(links: ShowcaseLink[]): ShowcaseLink[] {
 
 	return links;
 }
+
+// A repository's description is written for GitHub, in Markdown: the card shows its words only, as plain text.
+function plain(markdown = ''): string {
+	const text = markdown
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/(\*\*|__|\*|_|`)(\S(?:.*?\S)?)\1/g, '$2')
+		.replace(/(^|\s)>\s/gm, '$1')
+		.replace(/\s+/g, ' ')
+		.trim();
+	return text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+}
+
+// A link's address as the card's name, free to wrap after each slash.
+const address = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\//g, '/<wbr>');
 ---
 
-<div class="grid">
+<div class="grid cut">
 	{allShowcaseLinks.map((link: ShowcaseLink) => {
 		if (link.type === 'github_repo') {
 			return (
 				<ShowcaseGitHubRepo
 					env={link.owner}
 					repo={link.name}
-					description={link.description}
+					description={plain(link.description)}
 					img={link.avatarUrl}
 					live={false}
 				/>
 			);
 		}
 		const host = link.type === 'github' ? 'GitHub' : 'GitLab';
-		return (
-			<ShowcaseEntry
-				href={link.url}
-				name={link.url.replace(/^https?:\/\/(www\.)?/, '')}
-				description={`Visit this ${host} link`}
-			/>
-		);
+		return <ShowcaseEntry href={link.url} name={address(link.url)} description={`Visit this ${host} link`} />;
 	})}
 </div>
 
 <ShowcaseBanner />
 
 <style>
+	/* A tray cut into the page, the entries standing in it. */
 	.grid {
 		display: grid;
-		gap: var(--space-4);
+		gap: 14px;
 		margin-block: var(--space-7);
+		padding: 14px;
 	}
 
 	@media (min-width: 768px) {

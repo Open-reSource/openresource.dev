@@ -1,8 +1,8 @@
 ---
-// One template: its text in a scrollable preview, with a "Copy" button. Without JS, the text is still there to select.
+// One template: its text in a scrollable preview; the listing's own Copy button (the package's) copies it. Without JS,
+// the text is still there to select.
 // The sources are the files in src/templates/, listed in src/templates.mjs. `<Template name="README.md" />` embeds one in
 // the chapter that explains it; the gallery passes `chapter` to get a heading and a link back to that chapter instead.
-import Button from '@deramond.dev/astro/components/Button.astro';
 import { templateId, templates } from '../templates.mjs';
 
 interface Props {
@@ -22,7 +22,7 @@ const text = sources[`../templates/${file}`].trimEnd();
 const id = templateId(file);
 ---
 
-<open-template class="template" data-text={text}>
+<div class="template">
 	{chapter ? (
 		<>
 			<h2 id={id}>
@@ -39,13 +39,7 @@ const id = templateId(file);
 		</p>
 	)}
 	<pre tabindex="0"><code>{text}</code></pre>
-	<div class="template__actions" hidden>
-		<Button variant="quiet" size="sm" type="button" data-copy aria-label={`Copy ${file}`}>
-			Copy
-		</Button>
-		<span class="template__status" role="status"></span>
-	</div>
-</open-template>
+</div>
 
 <style>
 	.template {
@@ -54,47 +48,18 @@ const id = templateId(file);
 	}
 
 	.template__meta {
-		color: var(--color-muted);
+		color: var(--paper-color-muted);
 	}
 
 	.template pre {
 		max-height: 24rem;
 		overflow: auto;
+		/* The templates are prose (Markdown, YAML comments): wrap rather than scroll sideways. */
+		white-space: pre-wrap;
 	}
 
-	.template__actions {
-		display: flex;
-		gap: var(--space-3);
-		align-items: center;
-	}
-
-	.template__actions[hidden] {
-		display: none;
-	}
-
-	.template__status {
-		font: var(--type-mono);
-		color: var(--color-muted);
+	/* A file name keeps its case in the gallery's titles. */
+	.template h2 code {
+		text-transform: none;
 	}
 </style>
-
-<script>
-	class OpenTemplate extends HTMLElement {
-		connectedCallback() {
-			const actions = this.querySelector<HTMLElement>('.template__actions')!;
-			const status = this.querySelector<HTMLElement>('.template__status')!;
-			actions.hidden = !navigator.clipboard;
-			this.querySelector('[data-copy]')!.addEventListener('click', async () => {
-				try {
-					await navigator.clipboard.writeText(this.dataset.text!);
-					status.textContent = 'Copied';
-				} catch {
-					status.textContent = 'Copy failed';
-				}
-				setTimeout(() => (status.textContent = ''), 2000);
-			});
-		}
-	}
-
-	customElements.define('open-template', OpenTemplate);
-</script>

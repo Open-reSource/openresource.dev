@@ -1,21 +1,66 @@
 /*
- * Open {re}Source's own rules, on top of @deramond.dev/astro (loaded after it on every page).
- * Brand values come from the tokens; nothing here is a colour or a size of its own.
+ * Open {re}Source's own rules, on top of @deramond.dev/astro (look: 'paper', loaded after it on every page, in the
+ * light and the dark theme). Values come from the paper tokens; the few sizes typed here are layout, not colour.
  */
+
+/* Every page keeps the scrollbar's place, scrolling or not, so the top bar sits at the same pixels on a short page (a
+   404) as on a long one. */
+html {
+	scrollbar-gutter: stable;
+}
 
 /* The opening paragraph of a page or an article. */
 .lead {
-	font: var(--type-lead);
-	color: var(--color-fg);
+	font: var(--paper-type-lead);
+	letter-spacing: var(--paper-type-lead-letter-spacing);
+	color: var(--paper-color-ink);
 }
 
+@media (max-width: 760px) {
+	.lead {
+		font: var(--paper-type-lead-phone);
+	}
+}
+
+/* The author's photo on /about-author/: flat and in colour, in a round frame, like the package's avatars. */
 .author-picture img {
 	display: block;
 	width: var(--space-18);
 	height: auto;
 	aspect-ratio: 1;
-	border-radius: var(--radius-pill);
-	border: var(--stroke-ui) solid var(--color-primary-dim);
+	border-radius: 50%;
+}
+
+/* "In short" holds the chapter's own list (3 to 5 points), not paragraphs: the prose's dash list at the box's size. */
+.in-short ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.in-short li {
+	position: relative;
+	margin: 0;
+	padding-left: 24px;
+}
+
+.in-short li + li {
+	margin-top: 0.55em;
+}
+
+.in-short li::before {
+	content: '';
+	position: absolute;
+	top: calc(0.8em - 1px);
+	left: 2px;
+	width: 10px;
+	height: 2px;
+	background: var(--paper-color-muted);
+}
+
+.in-short > p:last-child,
+.in-short li > p {
+	margin: 0;
 }
 
 .author-actions {
@@ -48,15 +93,15 @@ pre[data-language='md'] {
 	padding-left: 1.25em;
 }
 
-/* A link to a glossary entry: a term, not a chapter. Dotted underline, so it reads apart from a link that takes you to a
-   page, and the same colour as the other links. The underline stays when it sits in a list item or a heading. */
+/* A link to a glossary entry: a term, not a chapter. Dotted underline in the control line, so it reads apart from a link
+   that takes you to a page, and the same ink as the other links. The underline stays when it sits in a list item or a heading. */
 /* :root raises the specificity above the theme's list-item and table-cell link rule, which would otherwise win. */
 :root a[href^='/guide/glossary/#'] {
 	text-decoration-line: underline;
 	text-decoration-style: dotted;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 3px;
-	text-decoration-color: var(--color-primary-dim);
+	text-decoration-color: var(--paper-color-line-control);
 }
 
 :root a[href^='/guide/glossary/#']:hover {
@@ -64,20 +109,20 @@ pre[data-language='md'] {
 }
 
 /* The bar under a chapter's title (src/learning-paths-client.ts): the learning path the reader follows, where this
-   chapter sits in it and how far they are, then the "Mark as read" and "Leave path" buttons. Added by script, outside
+   chapter sits in it and how far they are, then the "Leave path" button. Added by script, outside
    the theme's scoped styles, so the theme's 760px column width is repeated here.
 
-   One unit between two hairlines, like the theme's previous/next links and the "Related chapter" chip, on a fixed grid
+   One unit between two hairlines, like the "Related chapter" line, on a fixed grid
    rather than a wrapping row, so no line depends on where its text happens to break. In a narrow column (a phone) its
    three parts stack, flush left: the path, the position and progress, the buttons. From 30rem of column, the buttons
    move up beside the path, on the column's right edge like the theme's "Next" link, and the position and progress get
-   the whole width below. A chapter outside any path has the buttons only. */
+   the whole width below. A chapter outside any path has no bar. */
 .reading-bar {
 	container: reading-bar / inline-size;
 	max-width: 760px;
 	margin: 0 0 var(--space-6);
 	padding-block: var(--space-3);
-	border-block: var(--stroke-hairline) solid var(--color-line);
+	border-block: 1px solid var(--paper-color-hairline);
 }
 
 .reading-bar__grid {
@@ -118,19 +163,19 @@ pre[data-language='md'] {
 	display: flex;
 	align-items: baseline;
 	gap: var(--space-3);
-	font: var(--type-small);
+	font: var(--paper-type-small);
 }
 
 .reading-bar__label,
 .path-next__label {
-	font: var(--type-eyebrow);
-	letter-spacing: var(--type-eyebrow-letter-spacing);
+	font: var(--paper-type-label);
+	letter-spacing: var(--paper-type-label-letter-spacing);
 	text-transform: uppercase;
-	color: var(--color-muted);
+	color: var(--paper-color-muted);
 }
 
 .reading-bar__name {
-	font-weight: var(--font-weight-medium);
+	font-weight: var(--paper-font-weight-bold);
 }
 
 /* Numbers are data: the position in the main text colour, the progress muted. In a narrow column they are two lines,
@@ -138,13 +183,13 @@ pre[data-language='md'] {
    middle dot (decorative, with an empty alternative text so screen readers skip it). */
 .reading-bar__status {
 	grid-area: status;
-	font: var(--type-mono);
-	color: var(--color-fg);
+	font: var(--paper-type-small);
+	color: var(--paper-color-ink);
 }
 
 .reading-bar__progress {
 	display: block;
-	color: var(--color-muted);
+	color: var(--paper-color-muted);
 }
 
 @container reading-bar (min-width: 30rem) {
@@ -165,64 +210,55 @@ pre[data-language='md'] {
 	gap: var(--space-2);
 }
 
-/* Both buttons have the look of the theme's quiet small button: Chakra Petch, uppercase, a hairline border, the
-   controls' 6px radius, 32px tall (above the 24px of WCAG 2.2's target size). Pressed, "Mark as read" turns to the
-   cyan of an active state, and its text says "Read ✓", so the state is never in the colour alone. */
+/* "Leave path" is a quiet button and "Mark as read", at the end of the text, a raised paper button (d-pbtn d-pbtn--sm,
+   set by the script) with a box before its label that gets a tick once the chapter is read: the state is in the box
+   and in the words ("Read"). It keeps its width when it changes. Both are at least 32 px tall (above WCAG 2.2's 24 px
+   target). */
 .reading-bar__button {
-	display: inline-flex;
-	align-items: center;
 	min-height: var(--space-8);
-	padding: 0 var(--space-3);
-	border: var(--stroke-hairline) solid var(--color-line);
-	border-radius: var(--radius-md);
-	background: transparent;
-	font: var(--type-button);
-	font-size: var(--font-size-xs);
-	line-height: 1;
-	letter-spacing: var(--type-button-letter-spacing);
-	text-transform: uppercase;
-	white-space: nowrap;
-	color: var(--color-fg);
-	cursor: pointer;
-	transition:
-		background-color var(--motion-duration-feedback) var(--motion-easing-precise),
-		color var(--motion-duration-feedback) var(--motion-easing-precise),
-		border-color var(--motion-duration-feedback) var(--motion-easing-precise);
 }
 
-/* "Mark as read" keeps its width when it turns to "Read ✓", so "Leave path" next to it doesn't move. */
-.reading-bar__button[aria-pressed] {
-	justify-content: center;
+.mark-read {
+	gap: var(--space-2);
 	min-width: 11em;
 }
 
-.reading-bar__button:hover {
-	border-color: var(--color-muted);
+.mark-read__box {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 14px;
+	height: 14px;
+	border: 1.5px solid currentColor;
+	font: 700 12px/1 var(--paper-font-family-read);
 }
 
-.reading-bar__button[aria-pressed='true'] {
-	border-color: var(--color-primary);
-	background: var(--color-tint);
-	color: var(--color-primary);
+/* At the end of a chapter, after its text: the question and the button, on the text's left edge. */
+.mark-read-end {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3) var(--space-5);
+	margin: var(--space-10) 0 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.reading-bar__button:active {
-		transform: translateY(1px);
-	}
+.mark-read-end__text {
+	margin: 0;
+	font: var(--paper-type-small);
+	color: var(--paper-color-muted);
 }
 
 /* The check after a chapter's label in the sidebar. It sits inline after the label, so a long label still wraps. */
 .read-mark {
 	margin-left: var(--space-1);
-	color: var(--color-primary);
+	color: var(--paper-color-ink);
 }
 
 /* The end of /guide/start/: what is stored, and the reset. */
 .progress-reset {
 	margin-block: var(--space-6);
-	font: var(--type-small);
-	color: var(--color-muted);
+	font: var(--paper-type-small);
+	color: var(--paper-color-muted);
 }
 
 .progress-reset__note,
@@ -236,43 +272,46 @@ pre[data-language='md'] {
 	border: 0;
 	background: none;
 	font: inherit;
-	color: var(--color-fg);
+	color: var(--paper-color-ink);
 	text-decoration: underline;
 	cursor: pointer;
 }
 
-/* "Next in path" (src/learning-paths-client.ts) has the look of the theme's previous/next links, with a cyan border for
-   the path. */
+/* "Next in path" (src/learning-paths-client.ts): a plate pressed into the page over the previous/next links, its label
+   in muted, the chapter's title in Chakra; the title's underline answers the hover. */
 .path-next {
 	max-width: 760px;
 	margin-top: var(--space-12);
 }
 
-.path-next__link {
+:root .path-next__link {
 	display: block;
-	padding: var(--space-3) var(--space-4);
-	border: var(--stroke-hairline) solid var(--color-primary-dim);
-	color: var(--color-fg);
-}
-
-:root .path-next__link:hover {
-	border-color: var(--color-primary);
-	color: var(--color-fg);
+	padding: 18px 22px 20px;
+	background: var(--paper-relief-plate-wash);
+	box-shadow: var(--paper-shadow-plate);
+	color: var(--paper-color-ink);
+	text-decoration: none;
 }
 
 .path-next__label {
 	display: block;
-	margin-bottom: var(--space-1);
+	margin-bottom: var(--space-2);
 }
 
 .path-next__link b {
-	font-family: var(--font-family-display);
+	font: var(--paper-type-h3);
+	letter-spacing: var(--paper-type-h3-letter-spacing);
 	text-transform: uppercase;
-	font-size: var(--font-size-md);
 }
 
-/* The theme's previous/next links follow, closer: the path link is the one step above them. */
-main .path-next + .pn {
+:root .path-next__link:hover b {
+	text-decoration: underline;
+	text-decoration-thickness: var(--paper-stroke-link-hover);
+	text-underline-offset: var(--paper-stroke-link-offset);
+}
+
+/* The previous/next links follow, closer: the path link is the one step above them. */
+main .path-next + :is(.d-ppost__pn, .pn) {
 	margin-top: var(--space-4);
 }
 
@@ -296,4 +335,557 @@ main .path-next + .pn {
 	.chapter-feedback a {
 		min-height: 24px;
 	}
+}
+
+/* In a guide page's hero, the reading bar is one quiet button under the title, with no rule of its own: the hero's
+   hairline closes it. A path's name and progress, when there is one, sit on the same line as the buttons. */
+.d-phero .reading-bar {
+	margin: var(--space-4) 0 0;
+	padding-block: 0;
+	border-block: 0;
+}
+
+/* The texts set a Markdown rule (---) before most sections. A section head already opens on its own strong rule, so the
+   score before it would make a double line: the head's rule divides alone. */
+.d-prose hr:has(+ .d-phead) {
+	display: none;
+}
+
+/* A row's header (<th> in the body: an event's name, a license's identifier) reads like the row's other cells, in ink:
+   the package sets every <th> as a column's head, uppercase over a strong line. */
+:root .d-prose tbody th {
+	padding: 12px 24px 12px 0;
+	border-bottom: 1px solid var(--paper-color-hairline);
+	font: var(--paper-type-table);
+	letter-spacing: var(--paper-type-table-letter-spacing);
+	text-transform: none;
+	text-align: left;
+	color: var(--paper-color-ink);
+}
+
+/* The site's own blocks inside an article or a chapter keep the text's measure and left edge, like a paragraph: the
+   package gives that to the prose's own elements only (a figure takes the 880 px column: the category map, a <figure>
+   of boxes rather than a picture, keeps the text's edge too). :root lifts these over each component's scoped margin. */
+:root
+	:is(.d-prose, .d-reading__col)
+	> :is(
+		.related-chapter,
+		.related,
+		.timeline,
+		.funnel,
+		.category-map,
+		.chat,
+		.checklist,
+		.project-stats,
+		.entry,
+		.bsky-container,
+		.chapters,
+		.template,
+		.paths,
+		.progress-reset,
+		open-tools,
+		nav,
+		section,
+		details
+	) {
+	box-sizing: border-box;
+	max-width: var(--d-paper-text);
+	margin-inline: var(--d-paper-inset);
+}
+
+/* Lists the site draws itself (a timeline, a funnel, a map, the related pages, the glossary's letters) carry their own
+   marks: the prose's dash or number, and its indent, stay off them. */
+:root :is(.timeline, .funnel__stages, .related ul, .letters) > li {
+	padding-left: 0;
+}
+
+:root :is(.timeline, .funnel__stages, .category-map__list, .related ul, .letters) > li::before {
+	content: none;
+}
+
+/* A task list's checkbox is its mark: no dash beside it. */
+:root .task-list-item::before {
+	content: none;
+}
+
+/* The tools directory is a custom element, inline unless told: a block, so it takes the text's edge like the rest. */
+open-tools {
+	display: block;
+}
+
+/* A repository or profile card on its own in a text: room above and below, like a figure. */
+:root :is(.d-prose, .d-reading__col) > .entry {
+	margin-block: var(--space-5);
+}
+
+/* A table in a text takes the full column, like a figure or a listing, and its heads wrap between words: a wide table
+   then fits on a desktop, and scrolls less on a phone. */
+:root :is(.d-prose, .d-reading__col) > .d-table {
+	max-width: var(--paper-measure-column);
+	margin-inline: 0;
+}
+
+:root .d-table th {
+	white-space: normal;
+}
+
+/* Room round a conversation and a profile widget, like round a figure: the last bubble never sits on the next line of
+   text, and two exchanges in a row keep a gap. */
+:root :is(.d-prose, .d-reading__col) > .chat + :not(.chat) {
+	margin-top: var(--space-5);
+}
+
+:root :is(.d-prose, .d-reading__col) > :not(.chat) + .chat {
+	margin-top: var(--space-5);
+}
+
+:root :is(.d-prose, .d-reading__col) > .chat + .chat {
+	margin-top: var(--space-2);
+}
+
+:root :is(.d-prose, .d-reading__col) > .bsky-container {
+	margin-block: var(--space-5);
+}
+
+/* A picture link written straight in a text (a contributors image, a starter pack's card) starts on the text's edge.
+   A showcase card keeps its own row (ShowcaseEntry). */
+:root :is(.d-prose, .d-reading__col) > a:not(.entry) {
+	display: block;
+	box-sizing: border-box;
+	max-width: var(--d-paper-text);
+	margin-inline: var(--d-paper-inset);
+}
+
+/* A Markdown page's text follows its title block as a reading page's does: the hero's hairline is the break. */
+:root .page-body {
+	margin-top: var(--space-10);
+}
+
+/* A Markdown list split by a block (code, a picture) restarts as <ol start="3">: number its items from there, not 01. */
+:root :is(.d-prose, .d-reading__col) ol[start] > li::before {
+	content: counter(list-item, decimal-leading-zero);
+}
+
+/* Past the first column (names, kept whole above), code in a table cell wraps at its spaces: a long command no longer
+   pushes the last column out of the frame. The package keeps every cell's code on one line. */
+:root .d-table td:not(:first-child) code {
+	white-space: normal;
+}
+
+/* Stacked on a phone, every cell has the screen's width: its code wraps, a first column's command included. */
+@media (max-width: 760px) {
+	:root .d-table--stack td code {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+}
+
+/* The footer's accounts and meta on a phone: a wrapped line ended on its "·". The dot goes before each item instead, and
+   the one that would open a line is cut off at the list's left edge. */
+@media (max-width: 760px) {
+	:root .d-pfoot__meta {
+		gap: 6px 0;
+		margin-left: -1.2em;
+		/* Cuts the strip where a line's first dot sits; the links' focus rings keep their room. */
+		clip-path: inset(-8px -8px -8px 0.85em);
+	}
+
+	:root .d-pfoot__meta li:not(:last-child)::after {
+		content: none;
+	}
+
+	:root .d-pfoot__meta li::before {
+		content: '·' / '';
+		display: inline-block;
+		width: 1.2em;
+		text-align: center;
+	}
+}
+
+/* A listing wider than its cut fades out on its right edge until it is scrolled to the end, so a reader on a phone
+   sees there is more (src/scroll-cue-client.ts sets the attribute). The fade is a mask: no colour of its own. */
+pre[data-scrolls='more'] {
+	mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+/* An emoji in the text (src/emoji-client.ts) prints in gray: structure is ink or gray, and the yellow is the
+   highlighter's alone. */
+.emoji {
+	filter: grayscale(1);
+}
+
+/* The edit and report links at the page's end, in the end note's line. */
+.reading__meta {
+	align-items: center;
+}
+
+/* The end of a guide or resources page: the pages of its module, numbered, the current one in ink with the rail's
+   2 px rule. From 901 px the rail lists them already, so the list is for narrower screens only. */
+.module-nav {
+	margin-top: var(--space-12);
+}
+
+@media (min-width: 901px) {
+	.d-reading:has(.guide-rail) .module-nav {
+		display: none;
+	}
+}
+
+.module-nav__head {
+	margin: 0;
+	padding-bottom: var(--space-3);
+	border-bottom: 1px solid var(--paper-color-line-strong);
+	font: var(--paper-type-label);
+	letter-spacing: var(--paper-type-label-letter-spacing);
+	text-transform: uppercase;
+	color: var(--paper-color-muted);
+}
+
+.module-nav__head i {
+	margin-right: 0.9em;
+	font-style: normal;
+}
+
+.module-nav__head a {
+	color: var(--paper-color-ink);
+}
+
+:root .module-nav ol {
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+:root .module-nav li {
+	margin: 0;
+	padding: 0;
+}
+
+:root .module-nav li::before {
+	content: none;
+}
+
+.module-nav ol a {
+	display: flex;
+	gap: var(--space-3);
+	padding: 8px 0 8px 14px;
+	border-left: 1px solid var(--paper-color-hairline);
+	font: var(--paper-type-rail);
+	letter-spacing: var(--paper-type-rail-letter-spacing);
+	color: var(--paper-color-muted);
+	text-decoration: none;
+}
+
+.module-nav ol a:hover {
+	border-left-color: var(--paper-color-line-strong);
+	color: var(--paper-color-ink);
+}
+
+.module-nav ol a[aria-current] {
+	padding-left: 13px;
+	border-left: 2px solid var(--paper-color-ink);
+	color: var(--paper-color-ink);
+}
+
+.module-nav ol i {
+	flex: none;
+	font-style: normal;
+}
+
+/* On a guide or resources page the rail's list scrolls alone when the rail is taller than the window, so the reading
+   progress under it always stays in view (src/layouts/Reading.astro keeps the current section
+   seen in the list). The list's inline padding keeps a link's focus ring clear of its scroll box. */
+@media (min-width: 901px) {
+	:root .reading .d-rail {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	:root .reading .d-rail > * {
+		flex: none;
+	}
+
+	:root .reading .d-rail > ol {
+		flex: 0 1 auto;
+		min-height: 0;
+		margin: 2px -6px 0;
+		padding: 4px 6px;
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+}
+
+/* The row of a section's pages under the title (Resources: Books, Events…), the articles' filter row, so the six
+   resources hold on one line from 1024 px. Its label is for screen readers only: the breadcrumb over the title says it. */
+:root .siblings {
+	grid-template-columns: minmax(0, 1fr);
+	margin: var(--space-8) 0 0;
+}
+
+:root .siblings .d-pfilter {
+	gap: var(--space-2);
+}
+
+/* The guide's own pages (Introduction, Start here…) keep their row, with the "Guide contents" button under it. */
+:root .siblings__map {
+	justify-self: start;
+}
+
+/* A guide or resources page's breadcrumb (src/layouts/Reading.astro), where the eyebrow sits on an article: the site,
+   the section, the module, in the eyebrow's type, each a link up, a slash between them. The section the page opens
+   (Resources, on Books) is in ink, not a link. */
+.crumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font: var(--paper-type-label);
+	letter-spacing: var(--paper-type-label-letter-spacing);
+	text-transform: uppercase;
+	color: var(--paper-color-muted);
+}
+
+.crumbs li + li::before {
+	content: '/' / '';
+	margin-inline: 0.9ch;
+	color: var(--paper-color-muted);
+}
+
+.crumbs a {
+	color: var(--paper-color-muted);
+	text-decoration-color: var(--paper-color-line-control);
+}
+
+.crumbs a:hover {
+	color: var(--paper-color-ink);
+	text-decoration-color: currentColor;
+}
+
+.crumbs [aria-current] {
+	color: var(--paper-color-ink);
+}
+
+/* Under the title, the page's place as the package's tags (square, in a blind groove): "Module 07 of 10", "Chapter 01
+   of 02", the numbers in ink 700, then the raised "Guide contents" button that opens every module and chapter; then one
+   muted line for a visitor who doesn't know the site. */
+.here {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3) var(--space-6);
+}
+
+.here__tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3) var(--space-2);
+}
+
+.here__tags b {
+	color: var(--paper-color-ink);
+}
+
+.here__note {
+	flex: 1 0 100%;
+	margin: 0;
+	font: var(--paper-type-small);
+	color: var(--paper-color-muted);
+}
+
+/* The rail of a guide or resources page (src/components/GuideRail.astro), three levels that look apart: the module's place in
+   the eyebrow's type, the group in ink capitals over a strong rule, the pages numbered, the page's own in ink 700 and
+   opened onto its sections, indented, the one being read with the package's 2 px ink rule. */
+.guide-rail__up {
+	margin: 0;
+	font: var(--paper-type-label);
+	letter-spacing: var(--paper-type-label-letter-spacing);
+	text-transform: uppercase;
+	color: var(--paper-color-muted);
+}
+
+.guide-rail__group {
+	margin: 6px 0 0;
+	padding-bottom: var(--space-3);
+	border-bottom: 1px solid var(--paper-color-line-strong);
+	font: var(--paper-font-weight-bold) 0.9375rem/1.3 var(--paper-font-family-read);
+	letter-spacing: var(--paper-type-label-letter-spacing);
+	text-transform: uppercase;
+	color: var(--paper-color-ink);
+}
+
+.guide-rail__group a {
+	color: inherit;
+	text-decoration-color: var(--paper-color-line-control);
+}
+
+/* The pages: no rule beside them (the rule is the sections' mark), the page's own in ink 700. */
+:root .guide-rail > ol > li > a {
+	padding-left: 0;
+	border-left: 0;
+}
+
+:root .guide-rail > ol > li > a[aria-current] {
+	font-weight: var(--paper-font-weight-bold);
+	color: var(--paper-color-ink);
+}
+
+:root .guide-rail .guide-rail__sections {
+	margin: 2px 0 var(--space-2);
+}
+
+/* Under a numbered page (a module's chapters), the sections start where the page's name does. */
+:root .guide-rail li:has(> a > i) > .guide-rail__sections {
+	margin-left: calc(2ch + var(--space-3));
+}
+
+:root .guide-rail .read-mark {
+	margin-left: auto;
+}
+
+/* The guide map (src/components/GuideMap.astro): the guide's own pages as a row, then each module a fold, its number
+   and name in ink and its count in muted; open, its overview and chapters numbered, the page's own marked. */
+.guide-map__intro {
+	margin: 0 0 var(--space-4);
+	color: var(--paper-color-muted);
+}
+
+:root .guide-map__pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px var(--space-6);
+	margin: 0 0 var(--space-6);
+	padding: 0 0 var(--space-4);
+	border-bottom: 1px solid var(--paper-color-line-strong);
+	list-style: none;
+}
+
+:root .guide-map__pages li::before,
+:root .guide-map__modules li::before {
+	content: none;
+}
+
+.guide-map__pages a[aria-current] {
+	font-weight: var(--paper-font-weight-bold);
+}
+
+:root .guide-map__modules,
+:root .guide-map__modules ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:root .guide-map__modules li {
+	margin: 0;
+	padding: 0;
+}
+
+.guide-map__modules > li + li {
+	border-top: 1px solid var(--paper-color-hairline);
+}
+
+.guide-map__modules summary {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-3);
+	padding: 12px 0;
+	cursor: pointer;
+	font: var(--paper-type-rail);
+	letter-spacing: var(--paper-type-rail-letter-spacing);
+	color: var(--paper-color-ink);
+}
+
+.guide-map__modules summary i {
+	font-style: normal;
+	color: var(--paper-color-muted);
+}
+
+.guide-map__name {
+	font-weight: var(--paper-font-weight-bold);
+}
+
+.guide-map__count {
+	margin-left: auto;
+	color: var(--paper-color-muted);
+	white-space: nowrap;
+}
+
+.guide-map__modules details ol {
+	margin-bottom: var(--space-3);
+}
+
+.guide-map__modules details a {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-3);
+	padding: 6px 0 6px 14px;
+	border-left: 1px solid var(--paper-color-hairline);
+	font: var(--paper-type-rail);
+	letter-spacing: var(--paper-type-rail-letter-spacing);
+	color: var(--paper-color-muted);
+	text-decoration: none;
+}
+
+.guide-map__modules details a:hover {
+	border-left-color: var(--paper-color-line-strong);
+	color: var(--paper-color-ink);
+}
+
+.guide-map__modules details a[aria-current] {
+	padding-left: 13px;
+	border-left: 2px solid var(--paper-color-ink);
+	color: var(--paper-color-ink);
+}
+
+.guide-map__modules details i {
+	flex: none;
+	font-style: normal;
+}
+
+.guide-map__here {
+	display: block;
+	margin-top: 2px;
+	font: var(--paper-type-label);
+	letter-spacing: var(--paper-type-label-letter-spacing);
+	text-transform: uppercase;
+	color: var(--paper-color-ink);
+}
+
+/* A guide or resources page's end (src/layouts/Reading.astro) keeps the text's left edge, as everything above it: the
+   edit and report line, previous and next, the module's pages. Both plates read the same way, label over title from
+   the left, so their texts start and sit alike. */
+:root .reading .d-ppost__pn .d-ppost__next {
+	text-align: left;
+}
+
+/* Hidden until the script measures the text. */
+:root .guide-rail .d-rail__progress[hidden] {
+	display: none;
+}
+
+/* A screenshot's original in its dialog (the package's Figure): at its own size at most, centred, and shrunk only to fit
+   the window. The package stretches it to the whole dialog, which blows a small capture up to twice its size. */
+:root .d-pshot-dlg[open] {
+	display: grid;
+	place-items: center;
+}
+
+:root .d-pshot-dlg__img {
+	inline-size: auto;
+	block-size: auto;
+	max-inline-size: 100%;
+	max-block-size: 100%;
+	min-block-size: 0;
+}
+
+/* A remote SVG card printed like a capture (ContentImage `capture`, Repobeats): its light version on a white ground,
+   since the print reads a transparent pixel as ink and the card would otherwise follow the page's theme. */
+:root .content-image--card .d-pshot__pic img {
+	background: #fff;
+	color-scheme: light;
 }

@@ -1,0 +1,245 @@
+---
+import Toc from '@deramond.dev/astro/components/Toc.astro';
+import GuideRail from '../components/GuideRail.astro';
+import DocsMeta from '@deramond.dev/astro/components/DocsMeta.astro';
+import SiteLayout from '@deramond.dev/astro/layouts/SiteLayout.astro';
+import { sectionHeads } from '../section-heads';
+import GuideMap from '../components/GuideMap.astro';
+import GuideMapButton from '../components/GuideMapButton.astro';
+
+// A guide or resources page, laid out like an article: the text hero, the reading column, and beside it from 901 px
+// the rail (GuideRail): the module's place, the module or section and its pages, this one opened onto its sections, the
+// reading progress. The end of the page has the edit and report links, previous and next on two plates, then, under
+// 901 px where there is no rail, the module's chapters, the current one marked.
+// Over the title, a breadcrumb (the section, the module, each a link up); under it, the page's place as two tags
+// ("Module 07 of 10", "Chapter 01 of 02") and the "Guide contents" button that opens every module and chapter, then one
+// line for a visitor who doesn't know the site. Previous and next live at the page's end only.
+
+interface Link {
+	label: string;
+	href: string;
+}
+interface Item extends Link {
+	current: boolean;
+}
+interface Adjacent extends Link {
+	/** Over the title on the plate: "Next chapter", "Next module", "Previous · in Maintaining". */
+	eyebrow?: string;
+}
+interface Props {
+	title: string;
+	description?: string;
+	image?: string;
+	headings: { depth: number; slug: string; text: string }[];
+	toc: boolean;
+	sectionNumbers?: boolean;
+	/** The trail over the title, outermost first; `here` marks the section the page opens (Resources, on Books). */
+	crumbs: { label: string; href: string; here?: boolean }[];
+	/** The same trail ending with the page, as schema.org JSON-LD. */
+	breadcrumbs: object;
+	/** A chapter's or a module overview's place in the guide, said under the title. */
+	here?: { module: string; num: number; of: number; chapter?: number; chapters?: number };
+	details: { label: string; value: string }[];
+	module?: { num?: string; label: string; href?: string; items: (Link & { current: boolean })[] };
+	/** The pages of a section the top bar opens on its first page (Resources), as a row under the title. */
+	siblings?: { label: string; items: (Link & { current: boolean })[] };
+	/** The rail's navigation (GuideRail): the module's place, the page's group and its pages. Without it, the contents rail. */
+	rail?: { kicker?: string; group: { label: string; href?: string }; items: (Item & { num?: string })[] };
+	/** The whole guide, for the guide map (guide pages only). */
+	guideMap?: {
+		pages: Item[];
+		modules: { num: string; label: string; current: boolean; overview: Item; chapters: Item[] }[];
+		chapterCount: number;
+	};
+	prev?: Adjacent;
+	next?: Adjacent;
+	editUrl?: string;
+	reportUrl?: string;
+	/** Pagefind's `section` and `module` metadata. */
+	section?: string;
+	moduleMeta?: string;
+}
+
+const {
+	title,
+	description,
+	image,
+	headings,
+	toc,
+	sectionNumbers = true,
+	crumbs,
+	breadcrumbs,
+	rail,
+	here,
+	details,
+	module,
+	siblings,
+	guideMap,
+	prev,
+	next,
+	editUrl,
+	reportUrl,
+	section,
+	moduleMeta,
+} = Astro.props;
+
+const text = await Astro.slots.render('default');
+// Numbered as the rail numbers them: its h2s only, so an h2 inside a component (a box's own title) stays out.
+const ids = headings.filter((h) => h.depth === 2).map((h) => h.slug);
+const body = sectionNumbers ? sectionHeads(text, ids) : text;
+const hasRail = toc && ids.length > 0;
+const others = module && module.items.length > 1;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<SiteLayout title={title} description={description} image={image}>
+	<script
+		slot="head"
+		type="application/ld+json"
+		is:inline
+		set:html={JSON.stringify(breadcrumbs).replace(/</g, '\\u003c')}
+	/>
+	<article class="reading" data-pagefind-body data-pagefind-meta={section}>
+		{moduleMeta && <span hidden data-pagefind-meta={moduleMeta} />}
+		<header class="d-phero d-phero--read d-reading">
+			{crumbs.length > 0 && (
+				<nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+					<ol>
+						{crumbs.map((c) => (
+							<li>{c.here ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>
+						))}
+					</ol>
+				</nav>
+			)}
+			<h1>{title}</h1>
+			{here && (
+				<div class="here" data-pagefind-ignore>
+					<div class="here__tags">
+						<span class="d-ptag">
+							Module <b>{pad(here.num)}</b> of {pad(here.of)}
+						</span>
+						{here.chapter && (
+							<span class="d-ptag">
+								Chapter <b>{pad(here.chapter)}</b> of {pad(here.chapters ?? 0)}
+							</span>
+						)}
+						{guideMap && <GuideMapButton raised />}
+					</div>
+					<p class="here__note">Part of a free guide to open source. Each module stands on its own.</p>
+				</div>
+			)}
+			{details.length > 0 && (
+				<dl class="d-phero__details">
+					{details.map((d) => (
+						<div>
+							<dt>{d.label}</dt>
+							<dd>{d.value}</dd>
+						</div>
+					))}
+				</dl>
+			)}
+			{siblings && (
+				<div class="d-pfilters siblings" data-pagefind-ignore>
+					<nav class="d-pfilter" aria-labelledby="siblings-label">
+						<span class="d-pfilter__label d-visually-hidden" id="siblings-label">
+							{siblings.label}
+						</span>
+						<ul>
+							{siblings.items.map((item) => (
+								<li>
+									<a href={item.href} aria-current={item.current ? 'page' : undefined}>
+										{item.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+					{guideMap && <GuideMapButton class="siblings__map" />}
+				</div>
+			)}
+		</header>
+
+		<div class="d-reading">
+			<div class="d-reading__col">
+				<Fragment set:html={body} />
+
+				<footer class="d-ppost__end" data-pagefind-ignore>
+					<hr class="score" />
+					{(editUrl || reportUrl) && (
+						<p class="d-ppost__note reading__meta">
+							<DocsMeta editUrl={editUrl} reportUrl={reportUrl} />
+						</p>
+					)}
+					{(prev || next) && (
+						<nav class="d-ppost__pn" aria-label="Previous and next page">
+							{prev ? (
+								<a class="plate" href={prev.href}>
+									<span>
+										<span aria-hidden="true">← </span>
+										{prev.eyebrow ?? 'Previous'}
+									</span>
+									<b>{prev.label}</b>
+								</a>
+							) : (
+								<span />
+							)}
+							{next && (
+								<a class="plate d-ppost__next" href={next.href}>
+									<span>
+										{next.eyebrow ?? 'Next'}
+										<span aria-hidden="true"> →</span>
+									</span>
+									<b>{next.label}</b>
+								</a>
+							)}
+						</nav>
+					)}
+					{others && (
+						<nav class="module-nav" aria-labelledby="module-nav-title">
+							<p class="module-nav__head" id="module-nav-title">
+								{module.num && <i>{module.num}</i>}
+								{module.href ? <a href={module.href}>{module.label}</a> : module.label}
+								<span>
+									{' '}
+									· {module.items.length} {module.num ? 'chapters' : 'pages'}
+								</span>
+							</p>
+							<ol>
+								{module.items.map((item, n) => (
+									<li>
+										<a href={item.href} aria-current={item.current ? 'page' : undefined}>
+											<i>{String(n + 1).padStart(2, '0')}</i>
+											<span>{item.label}</span>
+										</a>
+									</li>
+								))}
+							</ol>
+						</nav>
+					)}
+				</footer>
+			</div>
+			{rail ? (
+				<GuideRail {...rail} sections={toc ? headings.filter((h) => h.depth === 2) : []} />
+			) : (
+				hasRail && <Toc headings={headings} />
+			)}
+		</div>
+	</article>
+	{guideMap && <GuideMap {...guideMap} />}
+</SiteLayout>
+
+<script>
+	// The rail's list scrolls alone (src/styles/site.css): keep the current section in view in it, at once.
+	for (const list of document.querySelectorAll<HTMLElement>('.reading .d-rail > ol')) {
+		const reveal = () => {
+			const current = list.querySelector<HTMLElement>('[aria-current]');
+			if (!current || list.scrollHeight <= list.clientHeight) return;
+			const r = current.getBoundingClientRect();
+			const box = list.getBoundingClientRect();
+			if (r.top < box.top + 24) list.scrollTop += r.top - box.top - 24;
+			else if (r.bottom > box.bottom - 24) list.scrollTop += r.bottom - box.bottom + 24;
+		};
+		new MutationObserver(reveal).observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+		reveal();
+	}
+</script>
