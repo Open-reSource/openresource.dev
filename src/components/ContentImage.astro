@@ -4,7 +4,8 @@
 // The print needs the theme the capture was taken in: for a file in public/, it is read here from the picture's mean
 // brightness (most of the guide's captures are GitHub in its dark theme, the articles' mostly light). A remote capture
 // can't be read at build time: it is printed as a light one unless `source="dark"` says otherwise. A remote vector (a
-// badge, a sponsors image) isn't a screenshot at all and is shown as itself. `width` is the size the capture is shown
+// badge, a sponsors image) isn't a screenshot at all and is shown as itself, unless `capture` says it is the picture of
+// a card (Repobeats): then it is printed like a capture, from its light version on a white ground. `width` is the size the capture is shown
 // at: the plate narrows to it and centres, so a small capture is never blown up to the column's 880 px.
 import path from 'node:path';
 import sharp from 'sharp';
@@ -17,9 +18,11 @@ interface Props {
 	height?: number;
 	/** A remote capture's theme, which the build can't read from the file. Default 'light'. */
 	source?: 'light' | 'dark';
+	/** A remote SVG that pictures a card or a page, printed like a capture instead of shown as itself. */
+	capture?: boolean;
 }
 
-const { src, alt, width, height, source: remoteSource = 'light' } = Astro.props;
+const { src, alt, width, height, source: remoteSource = 'light', capture = false } = Astro.props;
 const local = src.startsWith('/');
 let source = remoteSource;
 let maxWidth = width;
@@ -32,7 +35,7 @@ if (local) {
 	const mean = channels.slice(0, 3).reduce((sum, channel) => sum + channel.mean, 0) / 3;
 	source = mean < 128 ? 'dark' : 'light';
 }
-const vector = !local && /\.svg(\?|$)/.test(src);
+const vector = !local && !capture && /\.svg(\?|$)/.test(src);
 ---
 
 {vector ? (
@@ -48,6 +51,6 @@ const vector = !local && /\.svg(\?|$)/.test(src);
 		screenshot
 		source={source}
 		maxWidth={maxWidth}
-		class="content-image"
+		class:list={['content-image', { 'content-image--card': capture }]}
 	/>
 )}

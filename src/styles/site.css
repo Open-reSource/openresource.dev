@@ -882,3 +882,10 @@ pre[data-scrolls='more'] {
 	max-block-size: 100%;
 	min-block-size: 0;
 }
+
+/* A remote SVG card printed like a capture (ContentImage `capture`, Repobeats): its light version on a white ground,
+   since the print reads a transparent pixel as ink and the card would otherwise follow the page's theme. */
+:root .content-image--card .d-pshot__pic img {
+	background: #fff;
+	color-scheme: light;
+}

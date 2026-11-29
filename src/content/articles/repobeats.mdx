@@ -15,6 +15,7 @@ tags:
   - Tools
 ---
 
+import ContentImage from '../../components/ContentImage.astro';
 import ShowcaseGitHubRepo from '../../components/ShowcaseGitHubRepo.astro';
 import Related from '../../components/Related.astro';
 import RelatedChapter from '../../components/RelatedChapter.astro';
@@ -62,7 +63,13 @@ And that's it! You will get a URL like ours that you can use in your README file
 
 Here is what it looks like for our [openresource.dev GitHub repository](https://github.com/Open-reSource/openresource.dev):
 
-![Repobeats card for openresource.dev: pushes, pull requests and issues over the past month, and the top contributors](https://repobeats.axiom.co/api/embed/da1c940f0135aece8b9942f518b44dacc39bd9ce.svg 'Repobeats analytics image for openresource.dev GitHub repository')
+<ContentImage
+	src="https://repobeats.axiom.co/api/embed/da1c940f0135aece8b9942f518b44dacc39bd9ce.svg"
+	alt="Repobeats card for openresource.dev: pushes, pull requests and issues over the past month, and the top contributors"
+	width="814"
+	height="318"
+	capture
+/>
 
 And here is the same kind of data, but on a more active repository like freeCodeCamp:
 
@@ -73,7 +80,13 @@ And here is the same kind of data, but on a more active repository like freeCode
 	description="freeCodeCamp.org's open-source codebase and curriculum. Learn to code for free."
 />
 
-![Repobeats card for freeCodeCamp: pushes, pull requests and issues over the past month, and the top contributors](https://repobeats.axiom.co/api/embed/89be0a1a1c8f641c54f9234a7423e7755352c746.svg 'Repobeats analytics image for freeCodeCamp GitHub repository')
+<ContentImage
+	src="https://repobeats.axiom.co/api/embed/89be0a1a1c8f641c54f9234a7423e7755352c746.svg"
+	alt="Repobeats card for freeCodeCamp: pushes, pull requests and issues over the past month, and the top contributors"
+	width="814"
+	height="318"
+	capture
+/>
 
 freeCodeCamp is using it in the ["Contributing" section of their README file](https://github.com/freeCodeCamp/freeCodeCamp?tab=readme-ov-file#contributing) and it looks great!
 
