@@ -3,6 +3,12 @@
  * light and the dark theme). Values come from the paper tokens; the few sizes typed here are layout, not colour.
  */
 
+/* Every page keeps the scrollbar's place, scrolling or not, so the top bar sits at the same pixels on a short page (a
+   404) as on a long one. */
+html {
+	scrollbar-gutter: stable;
+}
+
 /* The opening paragraph of a page or an article. */
 .lead {
 	font: var(--paper-type-lead);
