@@ -492,45 +492,6 @@ pre[data-scrolls='more'] {
 	filter: grayscale(1);
 }
 
-/* A guide or resources page (src/layouts/Reading.astro). Under the rail's progress: the module and the page's place
-   in it, then previous and next, in the rail's small type. */
-.rail-module {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	margin: 0;
-}
-
-.rail-module a,
-.rail-module b {
-	font-weight: var(--paper-font-weight-bold);
-	color: var(--paper-color-ink);
-}
-
-.rail-pn {
-	display: flex;
-	justify-content: space-between;
-	gap: var(--space-4);
-	margin: 0;
-}
-
-.rail-pn a {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5ch;
-	min-height: 24px;
-	color: var(--paper-color-muted);
-}
-
-.rail-pn a:hover {
-	color: var(--paper-color-ink);
-}
-
-.rail-pn a:only-child:not(:first-child),
-.rail-pn a + a {
-	margin-left: auto;
-}
-
 /* The edit and report links at the page's end, in the end note's line. */
 .reading__meta {
 	align-items: center;
@@ -638,110 +599,67 @@ pre[data-scrolls='more'] {
 	gap: var(--space-2);
 }
 
-/* A guide page's "where you are" (src/layouts/Reading.astro), under the title: "Module 09 of 10", the module's name,
-   "Chapter 1 of 2" and the "Guide map" button on one line, then the module's chapters as numbered steps across the
-   measure: a strong rule over each, the page's own in ink, a chapter marked as read ticked. */
-:root .where {
-	margin-top: var(--space-8);
+/* The guide's own pages (Introduction, Start here…) keep their row, with the "Guide map" button under it. */
+:root .siblings__map {
+	justify-self: start;
 }
 
-.where__head {
+/* A guide or resources page's breadcrumb (src/layouts/Reading.astro), where the eyebrow sits on an article: the site,
+   the section, the module, in the eyebrow's type, each a link up, a slash between them. The section the page opens
+   (Resources, on Books) is in ink, not a link. */
+.crumbs ol {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--space-3) var(--space-6);
-}
-
-.where__label {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 4px 12px;
+	gap: 4px 0;
 	margin: 0;
+	padding: 0;
+	list-style: none;
 	font: var(--paper-type-label);
 	letter-spacing: var(--paper-type-label-letter-spacing);
 	text-transform: uppercase;
 	color: var(--paper-color-muted);
 }
 
-.where__label > * + *::before {
-	content: '·';
-	margin-right: 12px;
-	font-weight: var(--paper-font-weight-regular);
-	color: var(--paper-color-line-strong);
-}
-
-.where__label a,
-.where__label b {
-	font-weight: var(--paper-font-weight-bold);
-	color: var(--paper-color-ink);
-}
-
-:root .where__steps {
-	display: flex;
-	gap: 4px;
-	margin: var(--space-4) 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-:root .where__steps li {
-	flex: 1 1 0;
-	min-width: 0;
-	margin: 0;
-	padding: 0;
-}
-
-:root .where__steps li::before {
-	content: none;
-}
-
-.where__steps a {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-	min-height: 32px;
-	padding: 6px 2px 0;
-	border-top: 3px solid var(--paper-color-hairline);
-	font: var(--paper-type-rail);
-	letter-spacing: var(--paper-type-rail-letter-spacing);
+.crumbs li + li::before {
+	content: '/' / '';
+	margin-inline: 0.9ch;
 	color: var(--paper-color-muted);
-	text-decoration: none;
 }
 
-.where__steps a:hover {
-	border-top-color: var(--paper-color-line-strong);
+.crumbs a {
+	color: var(--paper-color-muted);
+	text-decoration-color: var(--paper-color-line-control);
+}
+
+.crumbs a:hover {
+	color: var(--paper-color-ink);
+	text-decoration-color: currentColor;
+}
+
+.crumbs [aria-current] {
 	color: var(--paper-color-ink);
 }
 
-.where__steps a[aria-current] {
-	border-top-color: var(--paper-color-ink);
-	font-weight: var(--paper-font-weight-bold);
+/* Under the title, the page's place in the guide in one sentence, the module's name in ink, and the "Guide map"
+   button on the line's right end; under 641 px the button goes under the sentence. */
+.here {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-3) var(--space-6);
+}
+
+.here p {
+	flex: 1 1 32ch;
+	margin: 0;
+	font: var(--paper-font-weight-regular) 0.875rem/1.55 var(--paper-font-family-read);
+	color: var(--paper-color-muted);
+	text-wrap: pretty;
+}
+
+.here b {
 	color: var(--paper-color-ink);
-}
-
-.where__steps i {
-	font-style: normal;
-}
-
-.where__steps .read-mark {
-	margin-left: 0;
-}
-
-/* The guide's own pages (Introduction, Start here…) keep their row, with the "Guide map" button under it. */
-:root .siblings__map {
-	justify-self: start;
-}
-
-/* The "Guide map" button in the rail, under previous and next, and at the end of the page, under the module's name. */
-:root .rail-map {
-	align-self: flex-start;
-	margin-top: var(--space-2);
-}
-
-:root .module-nav__map {
-	margin-top: var(--space-6);
 }
 
 /* The guide map (src/components/GuideMap.astro): the guide's own pages as a row, then each module a fold, its number

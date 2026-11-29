@@ -1,5 +1,4 @@
 ---
-import Hero from '@deramond.dev/astro/components/Hero.astro';
 import Toc from '@deramond.dev/astro/components/Toc.astro';
 import DocsMeta from '@deramond.dev/astro/components/DocsMeta.astro';
 import SiteLayout from '@deramond.dev/astro/layouts/SiteLayout.astro';
@@ -8,13 +7,12 @@ import GuideMap from '../components/GuideMap.astro';
 import GuideMapButton from '../components/GuideMapButton.astro';
 
 // A guide or resources page, laid out like an article: the text hero, the reading column, and beside it from 901 px
-// the contents rail (this page's sections and the reading progress), with a short block under it: the module the page
-// belongs to, its place in it, and the previous and next pages. The end of the page has the edit and report links,
-// previous and next on two plates, then the module's chapters, the current one marked. Under 901 px the rail goes, as
-// on an article, and the end of the page keeps the way around.
-// On a guide page, the reader always knows where they are: under the title, the module's number out of all of them, its
-// chapters as numbered steps (this one in ink, the ones marked as read ticked) and a "Guide map" button that opens the
-// whole guide (GuideMap); the same button sits in the rail and at the end of the page.
+// the contents rail (this page's sections and the reading progress). The end of the page has the edit and report
+// links, previous and next on two plates, then the module's chapters, the current one marked.
+// Where the page is, for a visitor who arrives from a shared link and doesn't know the site: a breadcrumb over the
+// title (the site, the section, the module, each a link up), then one line under it that says the page's place in
+// words ("Chapter 1 of 2 in Promoting, module 7 of 10 in a free guide to open source") with the guide map's one
+// button. Previous and next live at the page's end only.
 
 interface Link {
 	label: string;
@@ -24,7 +22,7 @@ interface Item extends Link {
 	current: boolean;
 }
 interface Adjacent extends Link {
-	/** Over the title on the plate: "Next chapter", "Next module · 10". */
+	/** Over the title on the plate: "Next chapter", "Next module", "Previous · in Maintaining". */
 	eyebrow?: string;
 }
 interface Props {
@@ -34,21 +32,22 @@ interface Props {
 	headings: { depth: number; slug: string; text: string }[];
 	toc: boolean;
 	sectionNumbers?: boolean;
-	eyebrow?: { num?: string; label: string; series?: Link; part?: string };
+	/** The trail over the title, outermost first; `here` marks the section the page opens (Resources, on Books). */
+	crumbs: { label: string; href: string; here?: boolean }[];
+	/** The same trail ending with the page, as schema.org JSON-LD. */
+	breadcrumbs: object;
+	/** A chapter's or a module overview's place in the guide, said under the title. */
+	here?: { module: string; num: number; of: number; chapter?: number; chapters?: number };
 	details: { label: string; value: string }[];
 	module?: { num?: string; label: string; href?: string; items: (Link & { current: boolean })[] };
 	/** The pages of a section the top bar opens on its first page (Resources), as a row under the title. */
 	siblings?: { label: string; items: (Link & { current: boolean })[] };
-	/** A chapter's or a module overview's place in the guide, as a strip under the title. */
-	where?: { num: string; of: string; label: string; href?: string; position?: string; chapters: Item[] };
 	/** The whole guide, for the guide map (guide pages only). */
 	guideMap?: {
 		pages: Item[];
 		modules: { num: string; label: string; current: boolean; overview: Item; chapters: Item[] }[];
 		chapterCount: number;
 	};
-	/** "Chapter 2 of 7", in the rail's module block. */
-	position?: string;
 	prev?: Adjacent;
 	next?: Adjacent;
 	editUrl?: string;
@@ -65,13 +64,13 @@ const {
 	headings,
 	toc,
 	sectionNumbers = true,
-	eyebrow,
+	crumbs,
+	breadcrumbs,
+	here,
 	details,
 	module,
 	siblings,
-	where,
 	guideMap,
-	position,
 	prev,
 	next,
 	editUrl,
@@ -86,15 +85,56 @@ const ids = headings.filter((h) => h.depth === 2).map((h) => h.slug);
 const body = sectionNumbers ? sectionHeads(text, ids) : text;
 const hasRail = toc && ids.length > 0;
 const others = module && module.items.length > 1;
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <SiteLayout title={title} description={description} image={image}>
+	<script
+		slot="head"
+		type="application/ld+json"
+		is:inline
+		set:html={JSON.stringify(breadcrumbs).replace(/</g, '\\u003c')}
+	/>
 	<article class="reading" data-pagefind-body data-pagefind-meta={section}>
 		{moduleMeta && <span hidden data-pagefind-meta={moduleMeta} />}
-		<Hero variant="read" eyebrow={eyebrow} title={title} details={details}>
+		<header class="d-phero d-phero--read d-reading">
+			<nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+				<ol>
+					{crumbs.map((c) => (
+						<li>{c.here ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>
+					))}
+				</ol>
+			</nav>
+			<h1>{title}</h1>
+			{here && (
+				<div class="here" data-pagefind-ignore>
+					<p>
+						{here.chapter ? (
+							<>
+								Chapter {here.chapter} of {here.chapters} in <b>{here.module}</b>, module {here.num} of {here.of} in a
+								free guide to open source.
+							</>
+						) : (
+							<>
+								<b>{here.module}</b> is module {here.num} of {here.of} in a free guide to open source. Each module
+								stands on its own.
+							</>
+						)}
+					</p>
+					{guideMap && <GuideMapButton />}
+				</div>
+			)}
+			{details.length > 0 && (
+				<dl class="d-phero__details">
+					{details.map((d) => (
+						<div>
+							<dt>{d.label}</dt>
+							<dd>{d.value}</dd>
+						</div>
+					))}
+				</dl>
+			)}
 			{siblings && (
-				<div class="d-pfilters siblings" slot="after" data-pagefind-ignore>
+				<div class="d-pfilters siblings" data-pagefind-ignore>
 					<nav class="d-pfilter" aria-labelledby="siblings-label">
 						<span class="d-pfilter__label" id="siblings-label">
 							{siblings.label}
@@ -112,31 +152,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 					{guideMap && <GuideMapButton class="siblings__map" />}
 				</div>
 			)}
-			{where && (
-				<div class="where" slot="after" data-pagefind-ignore>
-					<div class="where__head">
-						<p class="where__label">
-							<span class="where__module">
-								Module {where.num} of {where.of}
-							</span>
-							{where.href ? <a href={where.href}>{where.label}</a> : <b>{where.label}</b>}
-							{where.position && <span class="where__position">{where.position}</span>}
-						</p>
-						{guideMap && <GuideMapButton />}
-					</div>
-					<ol class="where__steps" aria-label={`Chapters of ${where.label}`}>
-						{where.chapters.map((c, n) => (
-							<li>
-								<a href={c.href} aria-current={c.current ? 'page' : undefined} title={c.label}>
-									<i>{pad(n + 1)}</i>
-									<span class="d-visually-hidden">{c.label}</span>
-								</a>
-							</li>
-						))}
-					</ol>
-				</div>
-			)}
-		</Hero>
+		</header>
 
 		<div class="d-reading">
 			<div class="d-reading__col">
@@ -178,7 +194,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 							<p class="module-nav__head" id="module-nav-title">
 								{module.num && <i>{module.num}</i>}
 								{module.href ? <a href={module.href}>{module.label}</a> : module.label}
-								<span> · {module.items.length} pages</span>
+								<span>
+									{' '}
+									· {module.items.length} {module.num ? 'chapters' : 'pages'}
+								</span>
 							</p>
 							<ol>
 								{module.items.map((item, n) => (
@@ -190,38 +209,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 									</li>
 								))}
 							</ol>
-							{guideMap && <GuideMapButton class="module-nav__map" />}
 						</nav>
 					)}
 				</footer>
 			</div>
-			{hasRail && (
-				<Toc headings={headings}>
-					{module && (
-						<p class="rail-module">
-							{module.num && <span>Module {module.num}</span>}
-							{module.href ? <a href={module.href}>{module.label}</a> : <b>{module.label}</b>}
-							{position && <span>{position}</span>}
-						</p>
-					)}
-					{(prev || next) && (
-						<p class="rail-pn">
-							{prev && (
-								<a href={prev.href} title={prev.label}>
-									<span aria-hidden="true">← </span>Previous<span class="d-visually-hidden">: {prev.label}</span>
-								</a>
-							)}
-							{next && (
-								<a href={next.href} title={next.label}>
-									Next<span class="d-visually-hidden">: {next.label}</span>
-									<span aria-hidden="true"> →</span>
-								</a>
-							)}
-						</p>
-					)}
-					{guideMap && <GuideMapButton class="rail-map" />}
-				</Toc>
-			)}
+			{hasRail && <Toc headings={headings} />}
 		</div>
 	</article>
 	{guideMap && <GuideMap {...guideMap} />}

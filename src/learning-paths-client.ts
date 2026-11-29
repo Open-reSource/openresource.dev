@@ -120,8 +120,9 @@ export function follow(paths: LearningPath[], readable: string[] = []) {
 		const actions = element('div', 'reading-bar__actions');
 		grid.append(actions);
 		root.append(grid);
-		const title = main.querySelector('h1');
-		if (title) title.after(root);
+		// Under the hero's details (published, updated, reading time), so the title is followed by where the page is.
+		const anchor = main.querySelector('.d-phero__details') ?? main.querySelector('.here') ?? main.querySelector('h1');
+		if (anchor) anchor.after(root);
 		else main.prepend(root);
 		return (bar = { root, grid, actions });
 	};
@@ -222,12 +223,12 @@ export function follow(paths: LearningPath[], readable: string[] = []) {
 	}
 
 	function sidebarMarks() {
-		const links = [
-			...document.querySelectorAll<HTMLAnchorElement>('.module-nav a[href], .guide-map a[href], .where__steps a[href]'),
-		].flatMap((link) => {
-			const key = chapterKey(new URL(link.href, location.href).pathname);
-			return key && known.has(key) ? [{ link, key }] : [];
-		});
+		const links = [...document.querySelectorAll<HTMLAnchorElement>('.module-nav a[href], .guide-map a[href]')].flatMap(
+			(link) => {
+				const key = chapterKey(new URL(link.href, location.href).pathname);
+				return key && known.has(key) ? [{ link, key }] : [];
+			}
+		);
 		renders.push(() => {
 			for (const { link, key } of links) {
 				const mark = link.querySelector('.read-mark');

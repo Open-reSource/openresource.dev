@@ -60,12 +60,11 @@ const image = config.og
 	? `${config.base}${config.og.route}/${!card ? 'index' : slugOf(entry.id) ? card : `${card}/index`}.png`
 	: undefined;
 
-// The top bar's item this page is under (Guide, Resources), with its number when the nav is numbered.
+// The top bar's item this page is under (Guide, Resources).
 const path = Astro.url.pathname.replace(/\/$/, '');
 const first = (h: string) => h.split('/')[1];
 const tabs = config.nav as { label: string; href: string }[];
 const tab = tabs.find((t) => first(t.href) === first(path));
-const tabNum = tab && config.numbered ? String(tabs.indexOf(tab) + 1).padStart(2, '0') : undefined;
 
 // The page's group in the sidebar: a module of the guide, the guide's own pages, the resources.
 const items = (group?.items ?? []).map((i) => ({ label: i.label, href: i.href, current: i.id === entry.id }));
@@ -75,8 +74,6 @@ const isModule = Boolean(group?.num) && tab?.label === 'Guide';
 const overview = isModule ? items[0] : undefined;
 const chapters = isModule ? items.slice(1) : items;
 const chapterIndex = chapters.findIndex((i) => i.current);
-const kind = isModule ? 'Chapter' : 'Page';
-const position = chapterIndex >= 0 ? `${kind} ${chapterIndex + 1} of ${chapters.length}` : undefined;
 const module = group
 	? {
 			num: isModule ? group.num : undefined,
@@ -109,18 +106,43 @@ const guideMap = inGuide
 		}
 	: undefined;
 
-// Where a chapter or a module's overview sits: the module's number out of all of them, its chapters as steps.
-const where =
-	isModule && group && overview
-		? {
-				num: group.num,
-				of: String(guideModules.length).padStart(2, '0'),
-				label: group.label,
-				href: overview.current ? undefined : overview.href,
-				position,
-				chapters,
-			}
+// Where the page is, said once, under the title: a chapter's place in its module and the module's in the guide, or a
+// module's place in the guide, in words a visitor arriving from a shared link can follow ("Chapter 1 of 2 in Promoting,
+// module 7 of 10 in a free guide to open source"). Numbers as words below ten would read oddly next to "of 10": digits.
+const moduleNum = group?.num ? Number(group.num) : undefined;
+const here =
+	isModule && group && moduleNum
+		? index === 0
+			? { module: group.label, num: moduleNum, of: guideModules.length }
+			: {
+					module: group.label,
+					num: moduleNum,
+					of: guideModules.length,
+					chapter: chapterIndex + 1,
+					chapters: chapters.length,
+				}
 		: undefined;
+
+// The breadcrumb over the title: the site, the top bar's section, the module, each a link up; the page itself is the
+// title under it. Search engines get the same trail, ending with the page (BreadcrumbList).
+// The section is left out on its own homepage (Guide), and isn't a link on the page it opens on (Resources, on Books).
+const atTab = tab && tab.href.replace(/\/$/, '') === path;
+const crumbs: { label: string; href: string; here?: boolean }[] = [
+	{ label: config.site.name, href: '/' },
+	...(tab && !(atTab && tab.label === data.title) ? [{ label: tab.label, href: tab.href, here: atTab }] : []),
+	...(isModule && group && overview && !overview.current ? [{ label: group.label, href: overview.href }] : []),
+];
+const origin = Astro.site ?? Astro.url;
+const breadcrumbs = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [...crumbs, { label: data.title, href: Astro.url.pathname }].map((c, i) => ({
+		'@type': 'ListItem',
+		position: i + 1,
+		name: c.label,
+		item: new URL(c.href, origin).href,
+	})),
+};
 
 // A row of the section's pages under the title: the six resources (the top bar's Resources opens on Books, so the
 // others are seen at once), and the guide's own pages.
@@ -132,8 +154,8 @@ const siblings = inGuide
 		? { label: group.label, items }
 		: undefined;
 
-// Previous and next say what crossing a boundary means: "Next module · 10" over the module's name rather than its
-// overview's "Introduction", "Previous · module 08" over a chapter of another module.
+// Previous and next say what crossing a boundary means: "Next module" over the module's name rather than its
+// overview's "Introduction", "Previous · in Maintaining" over a chapter of another module.
 const groupOf = (href: string) => sidebar.find((g) => g.items.some((i) => i.href === href));
 const adjacent = (to: { label: string; href: string } | undefined, dir: 'Previous' | 'Next') => {
 	if (!to) return undefined;
@@ -143,19 +165,11 @@ const adjacent = (to: { label: string; href: string } | undefined, dir: 'Previou
 	if (g === group)
 		return opens ? { label: g.label, href: to.href, eyebrow: 'Module overview' } : { ...to, eyebrow: `${dir} chapter` };
 	return opens
-		? { label: g.label, href: to.href, eyebrow: `${dir} module · ${g.num}` }
-		: { ...to, eyebrow: `${dir} · module ${g.num}` };
+		? { label: g.label, href: to.href, eyebrow: `${dir} module` }
+		: { ...to, eyebrow: `${dir} · in ${g.label}` };
 };
 const before = adjacent(prev, 'Previous');
 const after = adjacent(next, 'Next');
-
-const eyebrow = tab
-	? {
-			num: tabNum,
-			label: tab.label,
-			// A guide page says its module and its place in the strip under the title (Reading.astro), not here too.
-		}
-	: undefined;
 
 const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : undefined;
 // A chapter's reading time, as the articles have theirs; not on the overviews and lists.
@@ -177,13 +191,13 @@ const meta = (key: string, value?: string) => (value ? `${key}:${value.replace(/
 	headings={headings}
 	toc={data.toc ?? true}
 	sectionNumbers={data.sectionNumbers ?? d.sectionNumbers}
-	eyebrow={eyebrow}
+	crumbs={crumbs}
+	breadcrumbs={breadcrumbs}
+	here={here}
 	details={details}
 	module={module}
 	siblings={siblings}
-	where={where}
 	guideMap={guideMap}
-	position={position}
 	prev={before}
 	next={after}
 	editUrl={edit}
