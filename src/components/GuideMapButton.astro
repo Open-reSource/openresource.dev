@@ -1,0 +1,16 @@
+---
+// Opens the guide map (GuideMap, in the page once). A quiet small button, as the reading bar's.
+interface Props {
+	class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<button
+	type="button"
+	class:list={['guide-map-open d-pbtn d-pbtn--quiet d-pbtn--sm', cls]}
+	data-dialog-open="guide-map"
+	aria-haspopup="dialog"
+>
+	Guide map
+</button>

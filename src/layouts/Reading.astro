@@ -4,16 +4,28 @@ import Toc from '@deramond.dev/astro/components/Toc.astro';
 import DocsMeta from '@deramond.dev/astro/components/DocsMeta.astro';
 import SiteLayout from '@deramond.dev/astro/layouts/SiteLayout.astro';
 import { sectionHeads } from '../section-heads';
+import GuideMap from '../components/GuideMap.astro';
+import GuideMapButton from '../components/GuideMapButton.astro';
 
 // A guide or resources page, laid out like an article: the text hero, the reading column, and beside it from 901 px
 // the contents rail (this page's sections and the reading progress), with a short block under it: the module the page
 // belongs to, its place in it, and the previous and next pages. The end of the page has the edit and report links,
 // previous and next on two plates, then the module's chapters, the current one marked. Under 901 px the rail goes, as
 // on an article, and the end of the page keeps the way around.
+// On a guide page, the reader always knows where they are: under the title, the module's number out of all of them, its
+// chapters as numbered steps (this one in ink, the ones marked as read ticked) and a "Guide map" button that opens the
+// whole guide (GuideMap); the same button sits in the rail and at the end of the page.
 
 interface Link {
 	label: string;
 	href: string;
+}
+interface Item extends Link {
+	current: boolean;
+}
+interface Adjacent extends Link {
+	/** Over the title on the plate: "Next chapter", "Next module · 10". */
+	eyebrow?: string;
 }
 interface Props {
 	title: string;
@@ -27,10 +39,18 @@ interface Props {
 	module?: { num?: string; label: string; href?: string; items: (Link & { current: boolean })[] };
 	/** The pages of a section the top bar opens on its first page (Resources), as a row under the title. */
 	siblings?: { label: string; items: (Link & { current: boolean })[] };
+	/** A chapter's or a module overview's place in the guide, as a strip under the title. */
+	where?: { num: string; of: string; label: string; href?: string; position?: string; chapters: Item[] };
+	/** The whole guide, for the guide map (guide pages only). */
+	guideMap?: {
+		pages: Item[];
+		modules: { num: string; label: string; current: boolean; overview: Item; chapters: Item[] }[];
+		chapterCount: number;
+	};
 	/** "Chapter 2 of 7", in the rail's module block. */
 	position?: string;
-	prev?: Link;
-	next?: Link;
+	prev?: Adjacent;
+	next?: Adjacent;
 	editUrl?: string;
 	reportUrl?: string;
 	/** Pagefind's `section` and `module` metadata. */
@@ -49,6 +69,8 @@ const {
 	details,
 	module,
 	siblings,
+	where,
+	guideMap,
 	position,
 	prev,
 	next,
@@ -64,6 +86,7 @@ const ids = headings.filter((h) => h.depth === 2).map((h) => h.slug);
 const body = sectionNumbers ? sectionHeads(text, ids) : text;
 const hasRail = toc && ids.length > 0;
 const others = module && module.items.length > 1;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <SiteLayout title={title} description={description} image={image}>
@@ -86,6 +109,31 @@ const others = module && module.items.length > 1;
 							))}
 						</ul>
 					</nav>
+					{guideMap && <GuideMapButton class="siblings__map" />}
+				</div>
+			)}
+			{where && (
+				<div class="where" slot="after" data-pagefind-ignore>
+					<div class="where__head">
+						<p class="where__label">
+							<span class="where__module">
+								Module {where.num} of {where.of}
+							</span>
+							{where.href ? <a href={where.href}>{where.label}</a> : <b>{where.label}</b>}
+							{where.position && <span class="where__position">{where.position}</span>}
+						</p>
+						{guideMap && <GuideMapButton />}
+					</div>
+					<ol class="where__steps" aria-label={`Chapters of ${where.label}`}>
+						{where.chapters.map((c, n) => (
+							<li>
+								<a href={c.href} aria-current={c.current ? 'page' : undefined} title={c.label}>
+									<i>{pad(n + 1)}</i>
+									<span class="d-visually-hidden">{c.label}</span>
+								</a>
+							</li>
+						))}
+					</ol>
 				</div>
 			)}
 		</Hero>
@@ -106,7 +154,8 @@ const others = module && module.items.length > 1;
 							{prev ? (
 								<a class="plate" href={prev.href}>
 									<span>
-										<span aria-hidden="true">← </span>Previous
+										<span aria-hidden="true">← </span>
+										{prev.eyebrow ?? 'Previous'}
 									</span>
 									<b>{prev.label}</b>
 								</a>
@@ -116,7 +165,8 @@ const others = module && module.items.length > 1;
 							{next && (
 								<a class="plate d-ppost__next" href={next.href}>
 									<span>
-										Next<span aria-hidden="true"> →</span>
+										{next.eyebrow ?? 'Next'}
+										<span aria-hidden="true"> →</span>
 									</span>
 									<b>{next.label}</b>
 								</a>
@@ -140,6 +190,7 @@ const others = module && module.items.length > 1;
 									</li>
 								))}
 							</ol>
+							{guideMap && <GuideMapButton class="module-nav__map" />}
 						</nav>
 					)}
 				</footer>
@@ -148,11 +199,9 @@ const others = module && module.items.length > 1;
 				<Toc headings={headings}>
 					{module && (
 						<p class="rail-module">
-							<span>
-								{module.num ? `${module.num} · ` : ''}
-								{position ?? 'In'}
-							</span>
+							{module.num && <span>Module {module.num}</span>}
 							{module.href ? <a href={module.href}>{module.label}</a> : <b>{module.label}</b>}
+							{position && <span>{position}</span>}
 						</p>
 					)}
 					{(prev || next) && (
@@ -170,10 +219,12 @@ const others = module && module.items.length > 1;
 							)}
 						</p>
 					)}
+					{guideMap && <GuideMapButton class="rail-map" />}
 				</Toc>
 			)}
 		</div>
 	</article>
+	{guideMap && <GuideMap {...guideMap} />}
 </SiteLayout>
 
 <script>

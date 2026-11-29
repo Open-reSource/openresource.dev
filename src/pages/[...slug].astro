@@ -87,18 +87,73 @@ const module = group
 		}
 	: undefined;
 
-// The top bar's Resources opens on Books: the six pages go in a row under the title, so the others are seen at once.
-const siblings =
-	group && !isModule && tab && group.label === tab.label && items.length > 1
+// The whole guide, for the strip under the title and the guide map: its own pages (Introduction, Start here,
+// Checklists, Templates, Glossary) and its modules, each with its overview and chapters.
+type Group = (typeof sidebar)[number];
+const inGuide = tab?.label === 'Guide';
+const underGuide = (g: Group) => g.items.length > 0 && g.items.every((i) => i.href.startsWith('/guide/'));
+const guideModules = inGuide ? sidebar.filter((g) => Boolean(g.num) && underGuide(g)) : [];
+const link = (i: Group['items'][number]) => ({ label: i.label, href: i.href, current: i.id === entry.id });
+const guidePages = inGuide ? sidebar.filter((g) => !g.num && underGuide(g)).flatMap((g) => g.items.map(link)) : [];
+const guideMap = inGuide
+	? {
+			pages: guidePages,
+			modules: guideModules.map((g) => ({
+				num: g.num,
+				label: g.label,
+				current: g === group,
+				overview: link(g.items[0]),
+				chapters: g.items.slice(1).map(link),
+			})),
+			chapterCount: guideModules.reduce((n, g) => n + g.items.length - 1, 0),
+		}
+	: undefined;
+
+// Where a chapter or a module's overview sits: the module's number out of all of them, its chapters as steps.
+const where =
+	isModule && group && overview
+		? {
+				num: group.num,
+				of: String(guideModules.length).padStart(2, '0'),
+				label: group.label,
+				href: overview.current ? undefined : overview.href,
+				position,
+				chapters,
+			}
+		: undefined;
+
+// A row of the section's pages under the title: the six resources (the top bar's Resources opens on Books, so the
+// others are seen at once), and the guide's own pages.
+const siblings = inGuide
+	? isModule
+		? undefined
+		: { label: 'Guide', items: guidePages }
+	: group && tab && group.label === tab.label && items.length > 1
 		? { label: group.label, items }
 		: undefined;
+
+// Previous and next say what crossing a boundary means: "Next module · 10" over the module's name rather than its
+// overview's "Introduction", "Previous · module 08" over a chapter of another module.
+const groupOf = (href: string) => sidebar.find((g) => g.items.some((i) => i.href === href));
+const adjacent = (to: { label: string; href: string } | undefined, dir: 'Previous' | 'Next') => {
+	if (!to) return undefined;
+	const g = groupOf(to.href);
+	if (!inGuide || !g || !g.num || !underGuide(g)) return { ...to, eyebrow: dir };
+	const opens = g.items[0].href === to.href;
+	if (g === group)
+		return opens ? { label: g.label, href: to.href, eyebrow: 'Module overview' } : { ...to, eyebrow: `${dir} chapter` };
+	return opens
+		? { label: g.label, href: to.href, eyebrow: `${dir} module · ${g.num}` }
+		: { ...to, eyebrow: `${dir} · module ${g.num}` };
+};
+const before = adjacent(prev, 'Previous');
+const after = adjacent(next, 'Next');
 
 const eyebrow = tab
 	? {
 			num: tabNum,
 			label: tab.label,
-			series: overview && !overview.current ? { label: group!.label, href: overview.href } : undefined,
-			part: isModule && position ? position : undefined,
+			// A guide page says its module and its place in the strip under the title (Reading.astro), not here too.
 		}
 	: undefined;
 
@@ -126,9 +181,11 @@ const meta = (key: string, value?: string) => (value ? `${key}:${value.replace(/
 	details={details}
 	module={module}
 	siblings={siblings}
+	where={where}
+	guideMap={guideMap}
 	position={position}
-	prev={prev}
-	next={next}
+	prev={before}
+	next={after}
 	editUrl={edit}
 	reportUrl={report}
 	section={meta('section', tab?.label)}

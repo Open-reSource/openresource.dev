@@ -625,3 +625,218 @@ pre[data-scrolls='more'] {
 :root .siblings .d-pfilter {
 	gap: var(--space-2);
 }
+
+/* A guide page's "where you are" (src/layouts/Reading.astro), under the title: "Module 09 of 10", the module's name,
+   "Chapter 1 of 2" and the "Guide map" button on one line, then the module's chapters as numbered steps across the
+   measure: a strong rule over each, the page's own in ink, a chapter marked as read ticked. */
+:root .where {
+	margin-top: var(--space-8);
+}
+
+.where__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3) var(--space-6);
+}
+
+.where__label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	margin: 0;
+	font: var(--paper-type-label);
+	letter-spacing: var(--paper-type-label-letter-spacing);
+	text-transform: uppercase;
+	color: var(--paper-color-muted);
+}
+
+.where__label > * + *::before {
+	content: '·';
+	margin-right: 12px;
+	font-weight: var(--paper-font-weight-regular);
+	color: var(--paper-color-line-strong);
+}
+
+.where__label a,
+.where__label b {
+	font-weight: var(--paper-font-weight-bold);
+	color: var(--paper-color-ink);
+}
+
+:root .where__steps {
+	display: flex;
+	gap: 4px;
+	margin: var(--space-4) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+:root .where__steps li {
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+:root .where__steps li::before {
+	content: none;
+}
+
+.where__steps a {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 32px;
+	padding: 6px 2px 0;
+	border-top: 3px solid var(--paper-color-hairline);
+	font: var(--paper-type-rail);
+	letter-spacing: var(--paper-type-rail-letter-spacing);
+	color: var(--paper-color-muted);
+	text-decoration: none;
+}
+
+.where__steps a:hover {
+	border-top-color: var(--paper-color-line-strong);
+	color: var(--paper-color-ink);
+}
+
+.where__steps a[aria-current] {
+	border-top-color: var(--paper-color-ink);
+	font-weight: var(--paper-font-weight-bold);
+	color: var(--paper-color-ink);
+}
+
+.where__steps i {
+	font-style: normal;
+}
+
+.where__steps .read-mark {
+	margin-left: 0;
+}
+
+/* The guide's own pages (Introduction, Start here…) keep their row, with the "Guide map" button under it. */
+:root .siblings__map {
+	justify-self: start;
+}
+
+/* The "Guide map" button in the rail, under previous and next, and at the end of the page, under the module's name. */
+:root .rail-map {
+	align-self: flex-start;
+	margin-top: var(--space-2);
+}
+
+:root .module-nav__map {
+	margin-top: var(--space-6);
+}
+
+/* The guide map (src/components/GuideMap.astro): the guide's own pages as a row, then each module a fold, its number
+   and name in ink and its count in muted; open, its overview and chapters numbered, the page's own marked. */
+.guide-map__intro {
+	margin: 0 0 var(--space-4);
+	color: var(--paper-color-muted);
+}
+
+:root .guide-map__pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px var(--space-6);
+	margin: 0 0 var(--space-6);
+	padding: 0 0 var(--space-4);
+	border-bottom: 1px solid var(--paper-color-line-strong);
+	list-style: none;
+}
+
+:root .guide-map__pages li::before,
+:root .guide-map__modules li::before {
+	content: none;
+}
+
+.guide-map__pages a[aria-current] {
+	font-weight: var(--paper-font-weight-bold);
+}
+
+:root .guide-map__modules,
+:root .guide-map__modules ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:root .guide-map__modules li {
+	margin: 0;
+	padding: 0;
+}
+
+.guide-map__modules > li + li {
+	border-top: 1px solid var(--paper-color-hairline);
+}
+
+.guide-map__modules summary {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-3);
+	padding: 12px 0;
+	cursor: pointer;
+	font: var(--paper-type-rail);
+	letter-spacing: var(--paper-type-rail-letter-spacing);
+	color: var(--paper-color-ink);
+}
+
+.guide-map__modules summary i {
+	font-style: normal;
+	color: var(--paper-color-muted);
+}
+
+.guide-map__name {
+	font-weight: var(--paper-font-weight-bold);
+}
+
+.guide-map__count {
+	margin-left: auto;
+	color: var(--paper-color-muted);
+	white-space: nowrap;
+}
+
+.guide-map__modules details ol {
+	margin-bottom: var(--space-3);
+}
+
+.guide-map__modules details a {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-3);
+	padding: 6px 0 6px 14px;
+	border-left: 1px solid var(--paper-color-hairline);
+	font: var(--paper-type-rail);
+	letter-spacing: var(--paper-type-rail-letter-spacing);
+	color: var(--paper-color-muted);
+	text-decoration: none;
+}
+
+.guide-map__modules details a:hover {
+	border-left-color: var(--paper-color-line-strong);
+	color: var(--paper-color-ink);
+}
+
+.guide-map__modules details a[aria-current] {
+	padding-left: 13px;
+	border-left: 2px solid var(--paper-color-ink);
+	color: var(--paper-color-ink);
+}
+
+.guide-map__modules details i {
+	flex: none;
+	font-style: normal;
+}
+
+.guide-map__here {
+	display: block;
+	margin-top: 2px;
+	font: var(--paper-type-label);
+	letter-spacing: var(--paper-type-label-letter-spacing);
+	text-transform: uppercase;
+	color: var(--paper-color-ink);
+}

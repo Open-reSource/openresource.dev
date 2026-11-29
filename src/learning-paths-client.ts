@@ -222,7 +222,9 @@ export function follow(paths: LearningPath[], readable: string[] = []) {
 	}
 
 	function sidebarMarks() {
-		const links = [...document.querySelectorAll<HTMLAnchorElement>('.module-nav a[href]')].flatMap((link) => {
+		const links = [
+			...document.querySelectorAll<HTMLAnchorElement>('.module-nav a[href], .guide-map a[href], .where__steps a[href]'),
+		].flatMap((link) => {
 			const key = chapterKey(new URL(link.href, location.href).pathname);
 			return key && known.has(key) ? [{ link, key }] : [];
 		});
