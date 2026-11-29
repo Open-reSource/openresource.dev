@@ -447,8 +447,9 @@ open-tools {
 	margin-block: var(--space-5);
 }
 
-/* A picture link written straight in a text (a contributors image, a starter pack's card) starts on the text's edge. */
-:root :is(.d-prose, .d-reading__col) > a {
+/* A picture link written straight in a text (a contributors image, a starter pack's card) starts on the text's edge.
+   A showcase card keeps its own row (ShowcaseEntry). */
+:root :is(.d-prose, .d-reading__col) > a:not(.entry) {
 	display: block;
 	box-sizing: border-box;
 	max-width: var(--d-paper-text);
