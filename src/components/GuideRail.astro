@@ -1,0 +1,115 @@
+---
+import GuideMapButton from './GuideMapButton.astro';
+
+// The rail of a guide or resources page (src/layouts/Reading.astro), from 901 px: where the page is, at every scroll.
+// On top the way up ("Guide · Module 07 of 10"), then the group in ink (the module, the guide's own pages, the
+// resources), then its pages: a module's overview and its numbered chapters. The page's own entry is in ink 700 and
+// opens onto its sections, indented under it, the one being read in ink with a 2 px ink rule. Then the reading
+// progress, then the "Guide map" button, which opens every module (GuideMap). Three levels, three looks: the group in
+// ink capitals, the pages numbered, the sections small and indented.
+// A small script (without it the links still work): the section being read gets aria-current="location", the rail's
+// list keeps it in view (Reading.astro), and the progress bar follows the text beside the rail.
+
+interface Item {
+	label: string;
+	href: string;
+	current: boolean;
+	num?: string;
+}
+interface Props {
+	up?: { label: string; href: string };
+	kicker?: string;
+	group: { label: string; href?: string };
+	items: Item[];
+	sections: { slug: string; text: string }[];
+	guideMap: boolean;
+}
+
+const { up, kicker, group, items, sections, guideMap } = Astro.props;
+---
+
+<nav class="d-rail guide-rail" aria-label={`${group.label}: pages`}>
+	{(up || kicker) && (
+		<p class="guide-rail__up">
+			{up && <a href={up.href}>{up.label}</a>}
+			{kicker && <span>{kicker}</span>}
+		</p>
+	)}
+	<p class="guide-rail__group">{group.href ? <a href={group.href}>{group.label}</a> : group.label}</p>
+	<ol>
+		{items.map((item) => (
+			<li>
+				<a href={item.href} aria-current={item.current ? 'page' : undefined}>
+					{item.num && <i>{item.num}</i>}
+					<span>{item.label}</span>
+				</a>
+				{item.current && sections.length > 0 && (
+					<ol class="guide-rail__sections" aria-label="Sections of this page">
+						{sections.map((s) => (
+							<li>
+								<a href={`#${s.slug}`}>{s.text}</a>
+							</li>
+						))}
+					</ol>
+				)}
+			</li>
+		))}
+	</ol>
+	<p class="d-rail__progress" hidden>
+		<span class="d-rail__track plate" aria-hidden="true">
+			<i></i>
+		</span>
+		<span>
+			<b>0%</b> read
+		</span>
+	</p>
+	{guideMap && <GuideMapButton class="guide-rail__map" />}
+</nav>
+
+<script>
+	for (const rail of document.querySelectorAll<HTMLElement>('.guide-rail')) {
+		const pairs = [...rail.querySelectorAll<HTMLAnchorElement>('.guide-rail__sections a[href^="#"]')]
+			.map((a) => [a, document.getElementById(decodeURIComponent(a.hash.slice(1)))] as const)
+			.filter((p): p is readonly [HTMLAnchorElement, HTMLElement] => !!p[1]);
+		const text = rail.closest('.d-reading')?.querySelector<HTMLElement>('.d-reading__col');
+		const read = () => {
+			if (!text) return 0;
+			const r = text.getBoundingClientRect();
+			return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+		};
+		const atEnd = () =>
+			scrollY > 0 && (read() >= 1 || innerHeight + scrollY >= document.documentElement.scrollHeight - 1);
+
+		const progress = rail.querySelector<HTMLElement>('.d-rail__progress');
+		const pct = progress?.querySelector('b');
+		if (progress && text && pairs.length) progress.hidden = false;
+
+		let current: HTMLAnchorElement | null = null;
+		const tick = () => {
+			queued = false;
+			let next: HTMLAnchorElement | null = null;
+			for (const [a, target] of pairs) if (target.getBoundingClientRect().top < innerHeight / 3) next = a;
+			if (pairs.length && atEnd()) next = pairs[pairs.length - 1][0];
+			if (next !== current) {
+				current?.removeAttribute('aria-current');
+				current = next;
+				current?.setAttribute('aria-current', 'location');
+			}
+			if (pct) {
+				const p = read();
+				rail.style.setProperty('--d-read', (p * 100).toFixed(1));
+				pct.textContent = `${Math.round(p * 100)}%`;
+			}
+		};
+		let queued = false;
+		const queue = () => {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(tick);
+			}
+		};
+		addEventListener('scroll', queue, { passive: true });
+		addEventListener('resize', queue);
+		tick();
+	}
+</script>

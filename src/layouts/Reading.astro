@@ -1,5 +1,6 @@
 ---
 import Toc from '@deramond.dev/astro/components/Toc.astro';
+import GuideRail from '../components/GuideRail.astro';
 import DocsMeta from '@deramond.dev/astro/components/DocsMeta.astro';
 import SiteLayout from '@deramond.dev/astro/layouts/SiteLayout.astro';
 import { sectionHeads } from '../section-heads';
@@ -7,12 +8,12 @@ import GuideMap from '../components/GuideMap.astro';
 import GuideMapButton from '../components/GuideMapButton.astro';
 
 // A guide or resources page, laid out like an article: the text hero, the reading column, and beside it from 901 px
-// the contents rail (this page's sections and the reading progress). The end of the page has the edit and report
-// links, previous and next on two plates, then the module's chapters, the current one marked.
-// Where the page is, for a visitor who arrives from a shared link and doesn't know the site: a breadcrumb over the
-// title (the site, the section, the module, each a link up), then one line under it that says the page's place in
-// words ("Chapter 1 of 2 in Promoting, module 7 of 10 in a free guide to open source") with the guide map's one
-// button. Previous and next live at the page's end only.
+// the rail (GuideRail): the way up, the module or section and its pages, this one opened onto its sections, the
+// reading progress and the guide map's button. The end of the page has the edit and report links, previous and next
+// on two plates, then the module's chapters, the current one marked.
+// Over the title, a breadcrumb (the section, the module, each a link up); under it, one line that says the
+// page's place in words ("Chapter 1 of 2 in Promoting, module 7 of 10 in a free guide to open source"), with the
+// guide map's button where there is no rail (under 901 px). Previous and next live at the page's end only.
 
 interface Link {
 	label: string;
@@ -42,6 +43,8 @@ interface Props {
 	module?: { num?: string; label: string; href?: string; items: (Link & { current: boolean })[] };
 	/** The pages of a section the top bar opens on its first page (Resources), as a row under the title. */
 	siblings?: { label: string; items: (Link & { current: boolean })[] };
+	/** The rail's navigation (GuideRail): the way up, the page's group and its pages. Without it, the contents rail. */
+	rail?: { up?: Link; kicker?: string; group: { label: string; href?: string }; items: (Item & { num?: string })[] };
 	/** The whole guide, for the guide map (guide pages only). */
 	guideMap?: {
 		pages: Item[];
@@ -66,6 +69,7 @@ const {
 	sectionNumbers = true,
 	crumbs,
 	breadcrumbs,
+	rail,
 	here,
 	details,
 	module,
@@ -97,13 +101,15 @@ const others = module && module.items.length > 1;
 	<article class="reading" data-pagefind-body data-pagefind-meta={section}>
 		{moduleMeta && <span hidden data-pagefind-meta={moduleMeta} />}
 		<header class="d-phero d-phero--read d-reading">
-			<nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
-				<ol>
-					{crumbs.map((c) => (
-						<li>{c.here ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>
-					))}
-				</ol>
-			</nav>
+			{crumbs.length > 0 && (
+				<nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+					<ol>
+						{crumbs.map((c) => (
+							<li>{c.here ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}</li>
+						))}
+					</ol>
+				</nav>
+			)}
 			<h1>{title}</h1>
 			{here && (
 				<div class="here" data-pagefind-ignore>
@@ -120,7 +126,7 @@ const others = module && module.items.length > 1;
 							</>
 						)}
 					</p>
-					{guideMap && <GuideMapButton />}
+					{guideMap && <GuideMapButton class={rail ? 'here__map' : undefined} />}
 				</div>
 			)}
 			{details.length > 0 && (
@@ -136,7 +142,7 @@ const others = module && module.items.length > 1;
 			{siblings && (
 				<div class="d-pfilters siblings" data-pagefind-ignore>
 					<nav class="d-pfilter" aria-labelledby="siblings-label">
-						<span class="d-pfilter__label" id="siblings-label">
+						<span class="d-pfilter__label d-visually-hidden" id="siblings-label">
 							{siblings.label}
 						</span>
 						<ul>
@@ -213,7 +219,11 @@ const others = module && module.items.length > 1;
 					)}
 				</footer>
 			</div>
-			{hasRail && <Toc headings={headings} />}
+			{rail ? (
+				<GuideRail {...rail} sections={toc ? headings.filter((h) => h.depth === 2) : []} guideMap={Boolean(guideMap)} />
+			) : (
+				hasRail && <Toc headings={headings} />
+			)}
 		</div>
 	</article>
 	{guideMap && <GuideMap {...guideMap} />}

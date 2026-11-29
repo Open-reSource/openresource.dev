@@ -123,12 +123,12 @@ const here =
 				}
 		: undefined;
 
-// The breadcrumb over the title: the site, the top bar's section, the module, each a link up; the page itself is the
-// title under it. Search engines get the same trail, ending with the page (BreadcrumbList).
+// The breadcrumb over the title: the top bar's section and the module, each a link up (the site is the top bar's lockup,
+// one step up); the page itself is the title under it. Search engines get the trail from the site, ending with the page
+// (BreadcrumbList).
 // The section is left out on its own homepage (Guide), and isn't a link on the page it opens on (Resources, on Books).
 const atTab = tab && tab.href.replace(/\/$/, '') === path;
 const crumbs: { label: string; href: string; here?: boolean }[] = [
-	{ label: config.site.name, href: '/' },
 	...(tab && !(atTab && tab.label === data.title) ? [{ label: tab.label, href: tab.href, here: atTab }] : []),
 	...(isModule && group && overview && !overview.current ? [{ label: group.label, href: overview.href }] : []),
 ];
@@ -136,13 +136,37 @@ const origin = Astro.site ?? Astro.url;
 const breadcrumbs = {
 	'@context': 'https://schema.org',
 	'@type': 'BreadcrumbList',
-	itemListElement: [...crumbs, { label: data.title, href: Astro.url.pathname }].map((c, i) => ({
+	itemListElement: [
+		{ label: config.site.name, href: '/' },
+		...crumbs,
+		{ label: data.title, href: Astro.url.pathname },
+	].map((c, i) => ({
 		'@type': 'ListItem',
 		position: i + 1,
 		name: c.label,
 		item: new URL(c.href, origin).href,
 	})),
 };
+
+// The rail beside the text (src/components/GuideRail.astro): the way up, the page's group and its pages, this one opened
+// onto its sections. A module lists its overview and its chapters, numbered as in the guide map; the guide's own pages
+// and the resources are listed as they are.
+const pad = (n: number) => String(n).padStart(2, '0');
+const railItems = isModule
+	? [{ ...items[0], label: 'Overview', num: '00' }, ...chapters.map((c, n) => ({ ...c, num: pad(n + 1) }))]
+	: inGuide
+		? guidePages
+		: items;
+const rail = group
+	? {
+			up: isModule ? { label: 'Guide', href: tab?.href ?? '/guide/' } : undefined,
+			kicker: isModule && moduleNum ? `Module ${pad(moduleNum)} of ${pad(guideModules.length)}` : undefined,
+			group: isModule
+				? { label: group.label, href: overview && !overview.current ? overview.href : undefined }
+				: { label: tab?.label ?? group.label, href: tab && !atTab ? tab.href : undefined },
+			items: railItems,
+		}
+	: undefined;
 
 // A row of the section's pages under the title: the six resources (the top bar's Resources opens on Books, so the
 // others are seen at once), and the guide's own pages.
@@ -192,6 +216,7 @@ const meta = (key: string, value?: string) => (value ? `${key}:${value.replace(/
 	toc={data.toc ?? true}
 	sectionNumbers={data.sectionNumbers ?? d.sectionNumbers}
 	crumbs={crumbs}
+	rail={rail}
 	breadcrumbs={breadcrumbs}
 	here={here}
 	details={details}

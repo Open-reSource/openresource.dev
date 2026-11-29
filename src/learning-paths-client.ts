@@ -206,29 +206,47 @@ export function follow(paths: LearningPath[], readable: string[] = []) {
 	}
 
 	function markButton(main: Element, key: string) {
-		const button = element('button', 'reading-bar__button d-pbtn d-pbtn--quiet d-pbtn--sm');
-		button.type = 'button';
-		renders.push(() => {
-			const read = state.read.includes(key);
-			button.setAttribute('aria-pressed', String(read));
-			button.textContent = read ? 'Read ✓' : 'Mark as read';
-		});
-		button.addEventListener('click', () => {
-			save(toggle(load(), key, !load().read.includes(key)));
-			render();
-		});
+		// A raised paper button with a box that gets its tick, under the title for a reader coming back, and at the end
+		// of the text, where a reader finishes. Both say the same and change together.
+		const make = (cls: string) => {
+			const button = element('button', `mark-read d-pbtn d-pbtn--sm ${cls}`);
+			button.type = 'button';
+			const box = element('span', 'mark-read__box');
+			box.setAttribute('aria-hidden', 'true');
+			const label = element('span', 'mark-read__label');
+			button.append(box, label);
+			renders.push(() => {
+				const read = state.read.includes(key);
+				button.setAttribute('aria-pressed', String(read));
+				box.textContent = read ? '✓' : '';
+				label.textContent = read ? 'Read' : 'Mark as read';
+			});
+			button.addEventListener('click', () => {
+				save(toggle(load(), key, !load().read.includes(key)));
+				render();
+			});
+			return button;
+		};
 		// First of the buttons: it is about this chapter, "Leave path" about the whole path.
-		readingBar(main).actions.prepend(button);
+		readingBar(main).actions.prepend(make('reading-bar__button'));
+		const end = main.querySelector('.d-ppost__end');
+		if (end) {
+			const row = element('div', 'mark-read-end');
+			row.append(element('p', 'mark-read-end__text', 'Done with this chapter?'), make(''));
+			end.before(row);
+		}
 		render();
 	}
 
 	function sidebarMarks() {
-		const links = [...document.querySelectorAll<HTMLAnchorElement>('.module-nav a[href], .guide-map a[href]')].flatMap(
-			(link) => {
-				const key = chapterKey(new URL(link.href, location.href).pathname);
-				return key && known.has(key) ? [{ link, key }] : [];
-			}
-		);
+		const links = [
+			...document.querySelectorAll<HTMLAnchorElement>(
+				'.module-nav a[href], .guide-map a[href], .guide-rail > ol > li > a[href]'
+			),
+		].flatMap((link) => {
+			const key = chapterKey(new URL(link.href, location.href).pathname);
+			return key && known.has(key) ? [{ link, key }] : [];
+		});
 		renders.push(() => {
 			for (const { link, key } of links) {
 				const mark = link.querySelector('.read-mark');
