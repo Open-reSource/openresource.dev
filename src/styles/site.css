@@ -364,7 +364,8 @@ main .path-next + :is(.d-ppost__pn, .pn) {
 }
 
 /* The site's own blocks inside an article or a chapter keep the text's measure and left edge, like a paragraph: the
-   package gives that to the prose's own elements only. :root lifts these over each component's scoped margin. */
+   package gives that to the prose's own elements only (a figure takes the 880 px column: the category map, a <figure>
+   of boxes rather than a picture, keeps the text's edge too). :root lifts these over each component's scoped margin. */
 :root
 	:is(.d-prose, .d-reading__col)
 	> :is(
@@ -372,6 +373,7 @@ main .path-next + :is(.d-ppost__pn, .pn) {
 		.related,
 		.timeline,
 		.funnel,
+		.category-map,
 		.chat,
 		.checklist,
 		.project-stats,
