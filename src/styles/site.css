@@ -479,13 +479,6 @@ open-tools {
 	}
 }
 
-/* Inline code: Roboto Mono has a taller x-height than Courier Prime, so at the text's size it reads larger and heavier,
-   and opens its line. A step down, on the text's own line height. */
-:root :not(pre) > code {
-	font-size: 0.92em;
-	line-height: 1;
-}
-
 /* The footer's accounts and meta on a phone: a wrapped line ended on its "·". The dot goes before each item instead, and
    the one that would open a line is cut off at the list's left edge. */
 @media (max-width: 760px) {
