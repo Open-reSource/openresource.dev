@@ -2,8 +2,8 @@
 // A screenshot in the text: the package's screenshot figure, printed in ink on a plate with 14 px of paper round it.
 // The picture is a button that opens the original, in its own colours, in a dialog nearly the whole window.
 // The print needs the theme the capture was taken in: for a file in public/, it is read here from the picture's mean
-// brightness (most of the guide's captures are GitHub in its dark theme, the articles' mostly light). A remote picture
-// keeps its colours, and its caption says so, "In colour ·", with the alt text as its sentence. A remote vector (a
+// brightness (most of the guide's captures are GitHub in its dark theme, the articles' mostly light). A remote capture
+// can't be read at build time: it is printed as a light one unless `source="dark"` says otherwise. A remote vector (a
 // badge, a sponsors image) isn't a screenshot at all and is shown as itself. `width` is the size the capture is shown
 // at: the plate narrows to it and centres, so a small capture is never blown up to the column's 880 px.
 import path from 'node:path';
@@ -15,11 +15,13 @@ interface Props {
 	alt: string;
 	width?: number;
 	height?: number;
+	/** A remote capture's theme, which the build can't read from the file. Default 'light'. */
+	source?: 'light' | 'dark';
 }
 
-const { src, alt, width, height } = Astro.props;
+const { src, alt, width, height, source: remoteSource = 'light' } = Astro.props;
 const local = src.startsWith('/');
-let source: 'light' | 'dark' = 'light';
+let source = remoteSource;
 let maxWidth = width;
 if (local) {
 	const file = sharp(path.join(process.cwd(), 'public', src));
@@ -45,8 +47,6 @@ const vector = !local && /\.svg(\?|$)/.test(src);
 		height={height}
 		screenshot
 		source={source}
-		print={local}
-		caption={local ? undefined : alt}
 		maxWidth={maxWidth}
 		class="content-image"
 	/>
