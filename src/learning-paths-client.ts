@@ -1,6 +1,6 @@
 // The learning path a reader follows and what they have read, on the guide: a bar under the title with the path, the
-// position in it, the progress and the "Mark as read" and "Leave path" buttons, "Next in path" above the previous/next
-// links, a check in the sidebar for each chapter read, and on /guide/start/ each path's progress and a reset. Injected
+// position in it, the progress and the "Leave path" button, "Mark as read" at the end of the text, "Next in path" above
+// the previous/next links, a check in the sidebar for each chapter read, and on /guide/start/ each path's progress and a reset. Injected
 // on every page by `src/learning-paths-integration.mjs`. A reader enters a path from /guide/start/, whose links carry
 // `?path=<id>`; the id is kept in localStorage so the next chapters know it, and removed from the address so a copied
 // link stays clean.
@@ -110,8 +110,8 @@ export function follow(paths: LearningPath[], readable: string[] = []) {
 		renders.forEach((run) => run());
 	};
 
-	// The bar under the title: the path (its name, the position, the progress) on top, the buttons below or beside it.
-	// One element for both, created by whichever needs it first, so the path and "Mark as read" are laid out together.
+	// The bar under the title, for a reader following a path: the path (its name, the position, the progress) on top, the
+	// "Leave path" button below or beside it.
 	let bar: { root: HTMLElement; grid: HTMLElement; actions: HTMLElement } | undefined;
 	const readingBar = (main: Element) => {
 		if (bar) return bar;
@@ -191,50 +191,39 @@ export function follow(paths: LearningPath[], readable: string[] = []) {
 			status.remove();
 			leave.remove();
 			delete root.dataset.path;
-			// The button is gone: focus goes to "Mark as read" next to it, or, when there is none, to the title.
-			const next = actions.querySelector('button');
-			if (next) next.focus();
-			else {
-				root.remove();
-				const title = main.querySelector('h1');
-				if (title) {
-					title.tabIndex = -1;
-					title.focus();
-				}
+			// The bar is empty now: it goes, and focus goes to the title.
+			root.remove();
+			const title = main.querySelector('h1');
+			if (title) {
+				title.tabIndex = -1;
+				title.focus();
 			}
 		});
 	}
 
 	function markButton(main: Element, key: string) {
-		// A raised paper button with a box that gets its tick, under the title for a reader coming back, and at the end
-		// of the text, where a reader finishes. Both say the same and change together.
-		const make = (cls: string) => {
-			const button = element('button', `mark-read d-pbtn d-pbtn--sm ${cls}`);
-			button.type = 'button';
-			const box = element('span', 'mark-read__box');
-			box.setAttribute('aria-hidden', 'true');
-			const label = element('span', 'mark-read__label');
-			button.append(box, label);
-			renders.push(() => {
-				const read = state.read.includes(key);
-				button.setAttribute('aria-pressed', String(read));
-				box.textContent = read ? '✓' : '';
-				label.textContent = read ? 'Read' : 'Mark as read';
-			});
-			button.addEventListener('click', () => {
-				save(toggle(load(), key, !load().read.includes(key)));
-				render();
-			});
-			return button;
-		};
-		// First of the buttons: it is about this chapter, "Leave path" about the whole path.
-		readingBar(main).actions.prepend(make('reading-bar__button'));
+		// A raised paper button with a box that gets its tick, at the end of the text, where a reader finishes.
+		const button = element('button', 'mark-read d-pbtn d-pbtn--sm');
+		button.type = 'button';
+		const box = element('span', 'mark-read__box');
+		box.setAttribute('aria-hidden', 'true');
+		const label = element('span', 'mark-read__label');
+		button.append(box, label);
+		renders.push(() => {
+			const read = state.read.includes(key);
+			button.setAttribute('aria-pressed', String(read));
+			box.textContent = read ? '✓' : '';
+			label.textContent = read ? 'Read' : 'Mark as read';
+		});
+		button.addEventListener('click', () => {
+			save(toggle(load(), key, !load().read.includes(key)));
+			render();
+		});
+		const row = element('div', 'mark-read-end');
+		row.append(element('p', 'mark-read-end__text', 'Done with this chapter?'), button);
 		const end = main.querySelector('.d-ppost__end');
-		if (end) {
-			const row = element('div', 'mark-read-end');
-			row.append(element('p', 'mark-read-end__text', 'Done with this chapter?'), make(''));
-			end.before(row);
-		}
+		if (end) end.before(row);
+		else main.append(row);
 		render();
 	}
 

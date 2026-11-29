@@ -109,14 +109,14 @@ pre[data-language='md'] {
 }
 
 /* The bar under a chapter's title (src/learning-paths-client.ts): the learning path the reader follows, where this
-   chapter sits in it and how far they are, then the "Mark as read" and "Leave path" buttons. Added by script, outside
+   chapter sits in it and how far they are, then the "Leave path" button. Added by script, outside
    the theme's scoped styles, so the theme's 760px column width is repeated here.
 
    One unit between two hairlines, like the "Related chapter" line, on a fixed grid
    rather than a wrapping row, so no line depends on where its text happens to break. In a narrow column (a phone) its
    three parts stack, flush left: the path, the position and progress, the buttons. From 30rem of column, the buttons
    move up beside the path, on the column's right edge like the theme's "Next" link, and the position and progress get
-   the whole width below. A chapter outside any path has the buttons only. */
+   the whole width below. A chapter outside any path has no bar. */
 .reading-bar {
 	container: reading-bar / inline-size;
 	max-width: 760px;
@@ -210,10 +210,10 @@ pre[data-language='md'] {
 	gap: var(--space-2);
 }
 
-/* "Mark as read" is a raised paper button (d-pbtn d-pbtn--sm, set by the script) with a box before its label that gets
-   a tick once the chapter is read: the state is in the box and in the words ("Read"). It keeps its width when it
-   changes, so "Leave path" next to it doesn't move. "Leave path" stays a quiet button: it matters less. Both are at
-   least 32 px tall (above WCAG 2.2's 24 px target). */
+/* "Leave path" is a quiet button and "Mark as read", at the end of the text, a raised paper button (d-pbtn d-pbtn--sm,
+   set by the script) with a box before its label that gets a tick once the chapter is read: the state is in the box
+   and in the words ("Read"). It keeps its width when it changes. Both are at least 32 px tall (above WCAG 2.2's 24 px
+   target). */
 .reading-bar__button {
 	min-height: var(--space-8);
 }
@@ -233,7 +233,7 @@ pre[data-language='md'] {
 	font: 700 12px/1 var(--paper-font-family-read);
 }
 
-/* At the end of a chapter, after its text: the question and the same button, on the text's left edge. */
+/* At the end of a chapter, after its text: the question and the button, on the text's left edge. */
 .mark-read-end {
 	display: flex;
 	flex-wrap: wrap;
@@ -625,7 +625,7 @@ pre[data-scrolls='more'] {
 	gap: var(--space-2);
 }
 
-/* The guide's own pages (Introduction, Start here…) keep their row, with the "Guide map" button under it. */
+/* The guide's own pages (Introduction, Start here…) keep their row, with the "Guide contents" button under it. */
 :root .siblings__map {
 	justify-self: start;
 }
@@ -667,8 +667,8 @@ pre[data-scrolls='more'] {
 }
 
 /* Under the title, the page's place as the package's tags (square, in a blind groove): "Module 07 of 10", "Chapter 01
-   of 02", the numbers in ink 700; then one muted line for a visitor who doesn't know the site, then the "Guide map"
-   button where there is no rail. */
+   of 02", the numbers in ink 700, then the raised "Guide contents" button that opens every module and chapter; then one
+   muted line for a visitor who doesn't know the site. */
 .here {
 	display: flex;
 	flex-wrap: wrap;
@@ -680,17 +680,12 @@ pre[data-scrolls='more'] {
 .here__tags {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--space-2);
-	margin: 0;
+	align-items: center;
+	gap: var(--space-3) var(--space-2);
 }
 
 .here__tags b {
 	color: var(--paper-color-ink);
-}
-
-/* The button comes after the line, so the tags and the line read together. */
-.here .guide-map-open {
-	order: 2;
 }
 
 .here__note {
@@ -700,39 +695,15 @@ pre[data-scrolls='more'] {
 	color: var(--paper-color-muted);
 }
 
-/* Where the rail is (from 901 px), the guide map's button is in it, not under the title. */
-@media (min-width: 901px) {
-	.here__map {
-		display: none;
-	}
-}
-
-/* The rail of a guide or resources page (src/components/GuideRail.astro), three levels that look apart: the way up in
+/* The rail of a guide or resources page (src/components/GuideRail.astro), three levels that look apart: the module's place in
    the eyebrow's type, the group in ink capitals over a strong rule, the pages numbered, the page's own in ink 700 and
    opened onto its sections, indented, the one being read with the package's 2 px ink rule. */
 .guide-rail__up {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 0.9ch;
 	margin: 0;
 	font: var(--paper-type-label);
 	letter-spacing: var(--paper-type-label-letter-spacing);
 	text-transform: uppercase;
 	color: var(--paper-color-muted);
-}
-
-.guide-rail__up > * + *::before {
-	content: '·' / '';
-	margin-right: 0.9ch;
-}
-
-.guide-rail__up a {
-	color: var(--paper-color-muted);
-	text-decoration-color: var(--paper-color-line-control);
-}
-
-.guide-rail__up a:hover {
-	color: var(--paper-color-ink);
 }
 
 .guide-rail__group {

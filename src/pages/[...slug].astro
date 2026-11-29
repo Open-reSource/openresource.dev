@@ -148,7 +148,7 @@ const breadcrumbs = {
 	})),
 };
 
-// The rail beside the text (src/components/GuideRail.astro): the way up, the page's group and its pages, this one opened
+// The rail beside the text (src/components/GuideRail.astro): the module's place, the page's group and its pages, this one opened
 // onto its sections. A module lists its overview and its chapters, numbered as in the guide map; the guide's own pages
 // and the resources are listed as they are.
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -159,7 +159,6 @@ const railItems = isModule
 		: items;
 const rail = group
 	? {
-			up: isModule ? { label: 'Guide', href: tab?.href ?? '/guide/' } : undefined,
 			kicker: isModule && moduleNum ? `Module ${pad(moduleNum)} of ${pad(guideModules.length)}` : undefined,
 			group: isModule
 				? { label: group.label, href: overview && !overview.current ? overview.href : undefined }

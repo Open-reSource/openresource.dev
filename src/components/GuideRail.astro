@@ -2,10 +2,10 @@
 import GuideMapButton from './GuideMapButton.astro';
 
 // The rail of a guide or resources page (src/layouts/Reading.astro), from 901 px: where the page is, at every scroll.
-// On top the way up ("Guide · Module 07 of 10"), then the group in ink (the module, the guide's own pages, the
+// On top the module's place ("Module 07 of 10"), then the group in ink (the module, the guide's own pages, the
 // resources), then its pages: a module's overview and its numbered chapters. The page's own entry is in ink 700 and
 // opens onto its sections, indented under it, the one being read in ink with a 2 px ink rule. Then the reading
-// progress, then the "Guide map" button, which opens every module (GuideMap). Three levels, three looks: the group in
+// progress, then the "Guide contents" button, which opens every module (GuideMap). Three levels, three looks: the group in
 // ink capitals, the pages numbered, the sections small and indented.
 // A small script (without it the links still work): the section being read gets aria-current="location", the rail's
 // list keeps it in view (Reading.astro), and the progress bar follows the text beside the rail.
@@ -17,7 +17,6 @@ interface Item {
 	num?: string;
 }
 interface Props {
-	up?: { label: string; href: string };
 	kicker?: string;
 	group: { label: string; href?: string };
 	items: Item[];
@@ -25,16 +24,11 @@ interface Props {
 	guideMap: boolean;
 }
 
-const { up, kicker, group, items, sections, guideMap } = Astro.props;
+const { kicker, group, items, sections, guideMap } = Astro.props;
 ---
 
 <nav class="d-rail guide-rail" aria-label={`${group.label}: pages`}>
-	{(up || kicker) && (
-		<p class="guide-rail__up">
-			{up && <a href={up.href}>{up.label}</a>}
-			{kicker && <span>{kicker}</span>}
-		</p>
-	)}
+	{kicker && <p class="guide-rail__up">{kicker}</p>}
 	<p class="guide-rail__group">{group.href ? <a href={group.href}>{group.label}</a> : group.label}</p>
 	<ol>
 		{items.map((item) => (

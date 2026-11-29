@@ -8,12 +8,12 @@ import GuideMap from '../components/GuideMap.astro';
 import GuideMapButton from '../components/GuideMapButton.astro';
 
 // A guide or resources page, laid out like an article: the text hero, the reading column, and beside it from 901 px
-// the rail (GuideRail): the way up, the module or section and its pages, this one opened onto its sections, the
+// the rail (GuideRail): the module's place, the module or section and its pages, this one opened onto its sections, the
 // reading progress and the guide map's button. The end of the page has the edit and report links, previous and next
 // on two plates, then the module's chapters, the current one marked.
 // Over the title, a breadcrumb (the section, the module, each a link up); under it, the page's place as two tags
-// ("Module 07 of 10", "Chapter 01 of 02") and one line for a visitor who doesn't know the site, with the guide map's
-// button where there is no rail (under 901 px). Previous and next live at the page's end only.
+// ("Module 07 of 10", "Chapter 01 of 02") and the "Guide contents" button that opens every module and chapter, then one
+// line for a visitor who doesn't know the site. Previous and next live at the page's end only.
 
 interface Link {
 	label: string;
@@ -43,8 +43,8 @@ interface Props {
 	module?: { num?: string; label: string; href?: string; items: (Link & { current: boolean })[] };
 	/** The pages of a section the top bar opens on its first page (Resources), as a row under the title. */
 	siblings?: { label: string; items: (Link & { current: boolean })[] };
-	/** The rail's navigation (GuideRail): the way up, the page's group and its pages. Without it, the contents rail. */
-	rail?: { up?: Link; kicker?: string; group: { label: string; href?: string }; items: (Item & { num?: string })[] };
+	/** The rail's navigation (GuideRail): the module's place, the page's group and its pages. Without it, the contents rail. */
+	rail?: { kicker?: string; group: { label: string; href?: string }; items: (Item & { num?: string })[] };
 	/** The whole guide, for the guide map (guide pages only). */
 	guideMap?: {
 		pages: Item[];
@@ -114,7 +114,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			<h1>{title}</h1>
 			{here && (
 				<div class="here" data-pagefind-ignore>
-					<p class="here__tags">
+					<div class="here__tags">
 						<span class="d-ptag">
 							Module <b>{pad(here.num)}</b> of {pad(here.of)}
 						</span>
@@ -123,8 +123,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 								Chapter <b>{pad(here.chapter)}</b> of {pad(here.chapters ?? 0)}
 							</span>
 						)}
-					</p>
-					{guideMap && <GuideMapButton class={rail ? 'here__map' : undefined} />}
+						{guideMap && <GuideMapButton raised />}
+					</div>
 					<p class="here__note">Part of a free guide to open source. Each module stands on its own.</p>
 				</div>
 			)}

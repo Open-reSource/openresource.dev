@@ -1,16 +1,18 @@
 ---
-// Opens the guide map (GuideMap, in the page once). A quiet small button, as the reading bar's.
+// Opens the guide's contents (GuideMap, in the page once): every module and its chapters, to pick one. Quiet and small
+// by default (the rail's); `raised` makes it a paper button, as under the title, next to the module and chapter tags.
 interface Props {
 	class?: string;
+	raised?: boolean;
 }
-const { class: cls } = Astro.props;
+const { class: cls, raised = false } = Astro.props;
 ---
 
 <button
 	type="button"
-	class:list={['guide-map-open d-pbtn d-pbtn--quiet d-pbtn--sm', cls]}
+	class:list={['guide-map-open d-pbtn d-pbtn--sm', { 'd-pbtn--quiet': !raised }, cls]}
 	data-dialog-open="guide-map"
 	aria-haspopup="dialog"
 >
-	Guide map
+	Guide contents
 </button>

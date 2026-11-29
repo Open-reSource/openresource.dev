@@ -1,7 +1,7 @@
 ---
 import Dialog from '@deramond.dev/astro/components/Dialog.astro';
 
-// The whole guide in a dialog, opened from any "Guide map" button (GuideMapButton) on a guide page: the guide's own
+// The whole guide in a dialog, opened from any "Guide contents" button (GuideMapButton) on a guide page: the guide's own
 // pages, then the modules, numbered, each with its overview and its chapters. The module of the page is open, the
 // others folded to their name and count; the page is marked "You are here". Chapters the reader marked as read get
 // their tick (src/learning-paths-client.ts). Without JavaScript the buttons do nothing and the guide's homepage, which
@@ -22,7 +22,7 @@ const { pages, modules, chapterCount } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Dialog id="guide-map" title="Guide map" size="lg" class="guide-map">
+<Dialog id="guide-map" title="Guide contents" size="lg" class="guide-map">
 	<p class="guide-map__intro">
 		{modules.length} modules, {chapterCount} chapters. Each module stands on its own.
 	</p>
