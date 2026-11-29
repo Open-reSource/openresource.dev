@@ -351,6 +351,13 @@ main .path-next + :is(.d-ppost__pn, .pn) {
 		.project-stats,
 		.entry,
 		.bsky-container,
+		.chapters,
+		.template,
+		.paths,
+		.progress-reset,
+		open-tools,
+		nav,
+		section,
 		details
 	) {
 	box-sizing: border-box;
@@ -371,6 +378,11 @@ main .path-next + :is(.d-ppost__pn, .pn) {
 /* A task list's checkbox is its mark: no dash beside it. */
 :root .task-list-item::before {
 	content: none;
+}
+
+/* The tools directory is a custom element, inline unless told: a block, so it takes the text's edge like the rest. */
+open-tools {
+	display: block;
 }
 
 /* A repository or profile card on its own in a text: room above and below, like a figure. */
@@ -839,4 +851,11 @@ pre[data-scrolls='more'] {
 	letter-spacing: var(--paper-type-label-letter-spacing);
 	text-transform: uppercase;
 	color: var(--paper-color-ink);
+}
+
+/* A guide or resources page's end (src/layouts/Reading.astro) keeps the text's left edge, as everything above it: the
+   edit and report line, previous and next, the module's pages. Both plates read the same way, label over title from
+   the left, so their texts start and sit alike. */
+:root .reading .d-ppost__pn .d-ppost__next {
+	text-align: left;
 }

@@ -142,7 +142,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			<div class="d-reading__col">
 				<Fragment set:html={body} />
 
-				<footer class="d-ppost__end d-wide" data-pagefind-ignore>
+				<footer class="d-ppost__end" data-pagefind-ignore>
 					<hr class="score" />
 					{(editUrl || reportUrl) && (
 						<p class="d-ppost__note reading__meta">
