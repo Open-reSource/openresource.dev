@@ -666,26 +666,38 @@ pre[data-scrolls='more'] {
 	color: var(--paper-color-ink);
 }
 
-/* Under the title, the page's place in the guide in one sentence, the module's name in ink, and the "Guide map"
-   button on the line's right end; under 641 px the button goes under the sentence. */
+/* Under the title, the page's place as the package's tags (square, in a blind groove): "Module 07 of 10", "Chapter 01
+   of 02", the numbers in ink 700; then one muted line for a visitor who doesn't know the site, then the "Guide map"
+   button where there is no rail. */
 .here {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
+	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-3) var(--space-6);
 }
 
-.here p {
-	flex: 1 1 32ch;
+.here__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
 	margin: 0;
-	font: var(--paper-font-weight-regular) 0.875rem/1.55 var(--paper-font-family-read);
-	color: var(--paper-color-muted);
-	text-wrap: pretty;
 }
 
-.here b {
+.here__tags b {
 	color: var(--paper-color-ink);
+}
+
+/* The button comes after the line, so the tags and the line read together. */
+.here .guide-map-open {
+	order: 2;
+}
+
+.here__note {
+	flex: 1 0 100%;
+	margin: 0;
+	font: var(--paper-type-small);
+	color: var(--paper-color-muted);
 }
 
 /* Where the rail is (from 901 px), the guide map's button is in it, not under the title. */
