@@ -867,3 +867,18 @@ pre[data-scrolls='more'] {
 :root .guide-rail .d-rail__progress[hidden] {
 	display: none;
 }
+
+/* A screenshot's original in its dialog (the package's Figure): at its own size at most, centred, and shrunk only to fit
+   the window. The package stretches it to the whole dialog, which blows a small capture up to twice its size. */
+:root .d-pshot-dlg[open] {
+	display: grid;
+	place-items: center;
+}
+
+:root .d-pshot-dlg__img {
+	inline-size: auto;
+	block-size: auto;
+	max-inline-size: 100%;
+	max-block-size: 100%;
+	min-block-size: 0;
+}
