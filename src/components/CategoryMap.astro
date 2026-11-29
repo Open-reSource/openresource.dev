@@ -54,7 +54,7 @@ const { label, groups } = Astro.props;
 
 	.category-map__list {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
 		gap: var(--space-2);
 		margin: 0;
 		padding: 0;
@@ -70,8 +70,11 @@ const { label, groups } = Astro.props;
 		border: 1px solid var(--paper-color-line-strong);
 	}
 
+	/* A category's name at 16 px, not the text's 18.5: a long word ("Infrastructure", 14 characters) fits a box at
+	   every width, and breaks only if a longer one ever comes. */
 	.category-map__item a {
-		font-weight: var(--paper-font-weight-bold);
+		font: var(--paper-font-weight-bold) 1rem/1.4 var(--paper-font-family-read);
+		overflow-wrap: break-word;
 	}
 
 	.category-map__examples {
@@ -82,6 +85,10 @@ const { label, groups } = Astro.props;
 	@media (max-width: 30rem) {
 		.category-map__list {
 			grid-template-columns: 1fr 1fr;
+		}
+
+		.category-map__item a {
+			font-size: 0.875rem;
 		}
 	}
 </style>
