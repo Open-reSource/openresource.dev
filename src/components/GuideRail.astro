@@ -1,12 +1,10 @@
 ---
-import GuideMapButton from './GuideMapButton.astro';
-
 // The rail of a guide or resources page (src/layouts/Reading.astro), from 901 px: where the page is, at every scroll.
 // On top the module's place ("Module 07 of 10"), then the group in ink (the module, the guide's own pages, the
 // resources), then its pages: a module's overview and its numbered chapters. The page's own entry is in ink 700 and
 // opens onto its sections, indented under it, the one being read in ink with a 2 px ink rule. Then the reading
-// progress, then the "Guide contents" button, which opens every module (GuideMap). Three levels, three looks: the group in
-// ink capitals, the pages numbered, the sections small and indented.
+// progress. The "Guide contents" button stays under the title only. Three levels, three looks: the group in ink capitals,
+// the pages numbered, the sections small and indented.
 // A small script (without it the links still work): the section being read gets aria-current="location", the rail's
 // list keeps it in view (Reading.astro), and the progress bar follows the text beside the rail.
 
@@ -21,10 +19,9 @@ interface Props {
 	group: { label: string; href?: string };
 	items: Item[];
 	sections: { slug: string; text: string }[];
-	guideMap: boolean;
 }
 
-const { kicker, group, items, sections, guideMap } = Astro.props;
+const { kicker, group, items, sections } = Astro.props;
 ---
 
 <nav class="d-rail guide-rail" aria-label={`${group.label}: pages`}>
@@ -57,7 +54,6 @@ const { kicker, group, items, sections, guideMap } = Astro.props;
 			<b>0%</b> read
 		</span>
 	</p>
-	{guideMap && <GuideMapButton class="guide-rail__map" />}
 </nav>
 
 <script>

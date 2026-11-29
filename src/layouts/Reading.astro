@@ -9,8 +9,8 @@ import GuideMapButton from '../components/GuideMapButton.astro';
 
 // A guide or resources page, laid out like an article: the text hero, the reading column, and beside it from 901 px
 // the rail (GuideRail): the module's place, the module or section and its pages, this one opened onto its sections, the
-// reading progress and the guide map's button. The end of the page has the edit and report links, previous and next
-// on two plates, then the module's chapters, the current one marked.
+// reading progress. The end of the page has the edit and report links, previous and next on two plates, then, under
+// 901 px where there is no rail, the module's chapters, the current one marked.
 // Over the title, a breadcrumb (the section, the module, each a link up); under it, the page's place as two tags
 // ("Module 07 of 10", "Chapter 01 of 02") and the "Guide contents" button that opens every module and chapter, then one
 // line for a visitor who doesn't know the site. Previous and next live at the page's end only.
@@ -219,7 +219,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 				</footer>
 			</div>
 			{rail ? (
-				<GuideRail {...rail} sections={toc ? headings.filter((h) => h.depth === 2) : []} guideMap={Boolean(guideMap)} />
+				<GuideRail {...rail} sections={toc ? headings.filter((h) => h.depth === 2) : []} />
 			) : (
 				hasRail && <Toc headings={headings} />
 			)}

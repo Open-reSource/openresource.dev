@@ -519,9 +519,15 @@ pre[data-scrolls='more'] {
 }
 
 /* The end of a guide or resources page: the pages of its module, numbered, the current one in ink with the rail's
-   2 px rule. */
+   2 px rule. From 901 px the rail lists them already, so the list is for narrower screens only. */
 .module-nav {
 	margin-top: var(--space-12);
+}
+
+@media (min-width: 901px) {
+	.d-reading:has(.guide-rail) .module-nav {
+		display: none;
+	}
 }
 
 .module-nav__head {
@@ -586,7 +592,7 @@ pre[data-scrolls='more'] {
 }
 
 /* On a guide or resources page the rail's list scrolls alone when the rail is taller than the window, so the reading
-   progress and the module block under it always stay in view (src/layouts/Reading.astro keeps the current section
+   progress under it always stays in view (src/layouts/Reading.astro keeps the current section
    seen in the list). The list's inline padding keeps a link's focus ring clear of its scroll box. */
 @media (min-width: 901px) {
 	:root .reading .d-rail {
@@ -738,11 +744,6 @@ pre[data-scrolls='more'] {
 
 :root .guide-rail .read-mark {
 	margin-left: auto;
-}
-
-:root .guide-rail__map {
-	align-self: flex-start;
-	margin-top: var(--space-5);
 }
 
 /* The guide map (src/components/GuideMap.astro): the guide's own pages as a row, then each module a fold, its number
