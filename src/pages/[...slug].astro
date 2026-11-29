@@ -87,6 +87,12 @@ const module = group
 		}
 	: undefined;
 
+// The top bar's Resources opens on Books: the six pages go in a row under the title, so the others are seen at once.
+const siblings =
+	group && !isModule && tab && group.label === tab.label && items.length > 1
+		? { label: group.label, items }
+		: undefined;
+
 const eyebrow = tab
 	? {
 			num: tabNum,
@@ -119,6 +125,7 @@ const meta = (key: string, value?: string) => (value ? `${key}:${value.replace(/
 	eyebrow={eyebrow}
 	details={details}
 	module={module}
+	siblings={siblings}
 	position={position}
 	prev={prev}
 	next={next}

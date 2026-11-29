@@ -25,6 +25,8 @@ interface Props {
 	eyebrow?: { num?: string; label: string; series?: Link; part?: string };
 	details: { label: string; value: string }[];
 	module?: { num?: string; label: string; href?: string; items: (Link & { current: boolean })[] };
+	/** The pages of a section the top bar opens on its first page (Resources), as a row under the title. */
+	siblings?: { label: string; items: (Link & { current: boolean })[] };
 	/** "Chapter 2 of 7", in the rail's module block. */
 	position?: string;
 	prev?: Link;
@@ -46,6 +48,7 @@ const {
 	eyebrow,
 	details,
 	module,
+	siblings,
 	position,
 	prev,
 	next,
@@ -66,7 +69,26 @@ const others = module && module.items.length > 1;
 <SiteLayout title={title} description={description} image={image}>
 	<article class="reading" data-pagefind-body data-pagefind-meta={section}>
 		{moduleMeta && <span hidden data-pagefind-meta={moduleMeta} />}
-		<Hero variant="read" eyebrow={eyebrow} title={title} details={details} />
+		<Hero variant="read" eyebrow={eyebrow} title={title} details={details}>
+			{siblings && (
+				<div class="d-pfilters siblings" slot="after" data-pagefind-ignore>
+					<nav class="d-pfilter" aria-labelledby="siblings-label">
+						<span class="d-pfilter__label" id="siblings-label">
+							{siblings.label}
+						</span>
+						<ul>
+							{siblings.items.map((item) => (
+								<li>
+									<a href={item.href} aria-current={item.current ? 'page' : undefined}>
+										{item.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				</div>
+			)}
+		</Hero>
 
 		<div class="d-reading">
 			<div class="d-reading__col">

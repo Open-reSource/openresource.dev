@@ -614,3 +614,14 @@ pre[data-scrolls='more'] {
 		overscroll-behavior: contain;
 	}
 }
+
+/* The row of a section's pages under the title (Resources: Books, Events…), the articles' filter row, its label over
+   the links at every width so the six resources hold on one line from 1024 px. */
+:root .siblings {
+	grid-template-columns: minmax(0, 1fr);
+	margin: var(--space-8) 0 0;
+}
+
+:root .siblings .d-pfilter {
+	gap: var(--space-2);
+}
