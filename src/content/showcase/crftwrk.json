@@ -4,10 +4,10 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/90394902?v=4&s=50",
-      "contributors": 41,
+      "contributors": 42,
       "description": "Flexible Bootstrap WordPress starter theme with full WooCommerce support and built-in SCSS compiler.",
-      "discussions": 293,
-      "forks": 100,
+      "discussions": 294,
+      "forks": 102,
       "issues": 4,
       "languages": [
         "PHP",
@@ -17,8 +17,8 @@
       ],
       "name": "bootscore",
       "owner": "bootscore",
-      "prs": 6,
-      "stars": 379,
+      "prs": 5,
+      "stars": 380,
       "url": "https://github.com/bootscore/bootscore"
     }
   ]

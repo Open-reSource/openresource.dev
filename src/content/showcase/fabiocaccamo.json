@@ -17,13 +17,13 @@
       "name": "FCUUID",
       "owner": "fabiocaccamo",
       "prs": 1,
-      "stars": 1645,
+      "stars": 1646,
       "url": "https://github.com/fabiocaccamo/FCUUID"
     },
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1035294?u=adcc2a9bed0eee2a11d59079e5e4136d1ed0b0a3&v=4&s=50",
-      "contributors": 37,
+      "contributors": 36,
       "description": "🦸 ⚡ django's default admin interface with superpowers - customizable themes, popup windows replaced by modals and many other features.",
       "discussions": 15,
       "forks": 204,
@@ -43,11 +43,11 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1035294?u=adcc2a9bed0eee2a11d59079e5e4136d1ed0b0a3&v=4&s=50",
-      "contributors": 21,
+      "contributors": 37,
       "description": "📘 dict subclass with keylist/keypath support, built-in I/O operations (base64, csv, html, ini, json, pickle, plist, query-string, toml, xls, xml, yaml), s3 support and many utilities.",
       "discussions": 3,
-      "forks": 82,
-      "issues": 12,
+      "forks": 83,
+      "issues": 7,
       "languages": [
         "Python",
         "HTML",
@@ -56,7 +56,7 @@
       ],
       "name": "python-benedict",
       "owner": "fabiocaccamo",
-      "prs": 26,
+      "prs": 4,
       "stars": 1606,
       "url": "https://github.com/fabiocaccamo/python-benedict"
     },
@@ -93,7 +93,7 @@
       ],
       "name": "django-colorfield",
       "owner": "fabiocaccamo",
-      "prs": 8,
+      "prs": 7,
       "stars": 658,
       "url": "https://github.com/fabiocaccamo/django-colorfield"
     },
@@ -112,8 +112,8 @@
       ],
       "name": "django-treenode",
       "owner": "fabiocaccamo",
-      "prs": 7,
-      "stars": 806,
+      "prs": 5,
+      "stars": 805,
       "url": "https://github.com/fabiocaccamo/django-treenode"
     },
     {
@@ -130,7 +130,7 @@
       ],
       "name": "django-maintenance-mode",
       "owner": "fabiocaccamo",
-      "prs": 2,
+      "prs": 0,
       "stars": 528,
       "url": "https://github.com/fabiocaccamo/django-maintenance-mode"
     },
@@ -149,7 +149,7 @@
       ],
       "name": "django-extra-settings",
       "owner": "fabiocaccamo",
-      "prs": 7,
+      "prs": 5,
       "stars": 622,
       "url": "https://github.com/fabiocaccamo/django-extra-settings"
     },
@@ -174,17 +174,17 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1035294?u=adcc2a9bed0eee2a11d59079e5e4136d1ed0b0a3&v=4&s=50",
-      "contributors": 3,
+      "contributors": 8,
       "description": "💻 🔧 high-level file-system operations for lazy devs.",
       "discussions": 1,
       "forks": 24,
-      "issues": 4,
+      "issues": 2,
       "languages": [
         "Python"
       ],
       "name": "python-fsutil",
       "owner": "fabiocaccamo",
-      "prs": 14,
+      "prs": 2,
       "stars": 269,
       "url": "https://github.com/fabiocaccamo/python-fsutil"
     },
@@ -221,14 +221,14 @@
       ],
       "name": "django-freeze",
       "owner": "fabiocaccamo",
-      "prs": 2,
+      "prs": 0,
       "stars": 130,
       "url": "https://github.com/fabiocaccamo/django-freeze"
     },
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1035294?u=adcc2a9bed0eee2a11d59079e5e4136d1ed0b0a3&v=4&s=50",
-      "contributors": 8,
+      "contributors": 9,
       "description": "🇮🇹 💳 italian fiscal codes encoding, decoding and validation - codifica, decodifica e validazione del Codice Fiscale italiano.",
       "discussions": 1,
       "forks": 32,
@@ -238,7 +238,7 @@
       ],
       "name": "python-codicefiscale",
       "owner": "fabiocaccamo",
-      "prs": 4,
+      "prs": 1,
       "stars": 91,
       "url": "https://github.com/fabiocaccamo/python-codicefiscale"
     },
@@ -255,7 +255,7 @@
       ],
       "name": "django-redirects",
       "owner": "fabiocaccamo",
-      "prs": 2,
+      "prs": 0,
       "stars": 79,
       "url": "https://github.com/fabiocaccamo/django-redirects"
     },
@@ -289,7 +289,7 @@
       ],
       "name": "utils.js",
       "owner": "fabiocaccamo",
-      "prs": 3,
+      "prs": 0,
       "stars": 24,
       "url": "https://github.com/fabiocaccamo/utils.js"
     },
@@ -306,7 +306,7 @@
       ],
       "name": "create-matrix-action",
       "owner": "fabiocaccamo",
-      "prs": 2,
+      "prs": 0,
       "stars": 11,
       "url": "https://github.com/fabiocaccamo/create-matrix-action"
     }
