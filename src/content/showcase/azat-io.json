@@ -15,13 +15,13 @@
       "name": "eslint-plugin-perfectionist",
       "owner": "azat-io",
       "prs": 0,
-      "stars": 2939,
+      "stars": 2937,
       "url": "https://github.com/azat-io/eslint-plugin-perfectionist"
     },
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/5698350?u=25ab54740f0ee720ad22a001adada2453c574cf2&v=4&s=50",
-      "contributors": 2,
+      "contributors": 3,
       "description": "🐍 CLI tool to analyze and report TODO comments in JavaScript and TypeScript Git repositories",
       "discussions": 0,
       "forks": 9,
@@ -54,7 +54,7 @@
       "name": "eyecons",
       "owner": "azat-io",
       "prs": 0,
-      "stars": 141,
+      "stars": 142,
       "url": "https://github.com/azat-io/eyecons"
     },
     {
@@ -71,7 +71,7 @@
       "name": "actions-up",
       "owner": "azat-io",
       "prs": 0,
-      "stars": 672,
+      "stars": 671,
       "url": "https://github.com/azat-io/actions-up"
     },
     {

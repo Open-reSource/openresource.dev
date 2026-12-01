@@ -7,8 +7,8 @@
       "contributors": 33,
       "description": "A Code Playground That Just Works!",
       "discussions": 13,
-      "forks": 278,
-      "issues": 21,
+      "forks": 277,
+      "issues": 18,
       "languages": [
         "TypeScript",
         "HTML",
@@ -23,7 +23,7 @@
       "name": "livecodes",
       "owner": "live-codes",
       "prs": 3,
-      "stars": 1532,
+      "stars": 1534,
       "url": "https://github.com/live-codes/livecodes"
     }
   ]

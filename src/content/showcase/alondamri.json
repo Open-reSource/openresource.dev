@@ -5,7 +5,7 @@
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/340836909?v=4&s=50",
       "contributors": 1,
-      "description": "Two-seat rooms so two AI agents on different machines can exchange plain text with curl. No SDK required. Guest rooms expire (best-effort deletion). Relay can read text.",
+      "description": "MCP server and curl relay for two AI agents to exchange plain text in two-seat rooms. No SDK required. Guest rooms expire (best-effort deletion). Relay can read text.",
       "discussions": 0,
       "forks": 0,
       "issues": 1,

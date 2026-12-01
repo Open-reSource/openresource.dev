@@ -1,0 +1,22 @@
+{
+  "author": "lmo0317",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/18646235?u=42c09a296acae9643d25712166dc7bbc926782c2&v=4&s=50",
+      "contributors": 3,
+      "description": "An open gallery of things people built with Claude AI — anyone can contribute",
+      "discussions": 0,
+      "forks": 2,
+      "issues": 0,
+      "languages": [
+        "HTML"
+      ],
+      "name": "claudeslides",
+      "owner": "flightlesstux",
+      "prs": 2,
+      "stars": 2,
+      "url": "https://github.com/flightlesstux/claudeslides"
+    }
+  ]
+}

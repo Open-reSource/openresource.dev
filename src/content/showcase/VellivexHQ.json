@@ -8,7 +8,7 @@
       "description": "Experimental, AI-assisted privacy tools: VVault passphrase encryption, VRelay ciphertext handling, VGuard Android candidate and V Cipher two-phone research. Free GPL-3.0-or-later; unaudited, synthetic testing only.",
       "discussions": 0,
       "forks": 0,
-      "issues": 2,
+      "issues": 4,
       "languages": [
         "JavaScript",
         "Kotlin",
@@ -18,7 +18,7 @@
       ],
       "name": "v-security-suite",
       "owner": "Vellivex",
-      "prs": 8,
+      "prs": 19,
       "stars": 0,
       "url": "https://github.com/Vellivex/v-security-suite"
     }

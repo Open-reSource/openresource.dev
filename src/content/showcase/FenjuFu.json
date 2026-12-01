@@ -7,24 +7,24 @@
       "contributors": 64,
       "description": "Enterprise-grade, commercial-friendly agentic workflow platform for building next-generation SuperAgents.",
       "discussions": 29,
-      "forks": 913,
-      "issues": 44,
+      "forks": 912,
+      "issues": 45,
       "languages": [
-        "Java",
         "Python",
         "TypeScript",
         "JavaScript",
         "SCSS",
-        "Go",
-        "HCL",
+        "CSS",
         "Makefile",
-        "Lua",
-        "Shell"
+        "Shell",
+        "Go Template",
+        "C",
+        "HTML"
       ],
       "name": "astron-agent",
       "owner": "iflytek",
-      "prs": 27,
-      "stars": 8924,
+      "prs": 28,
+      "stars": 8936,
       "url": "https://github.com/iflytek/astron-agent"
     },
     {
@@ -33,8 +33,8 @@
       "contributors": 27,
       "description": "Agent-ready RPA suite with out-of-the-box automation tools. Built for individuals and enterprises.",
       "discussions": 5,
-      "forks": 485,
-      "issues": 64,
+      "forks": 486,
+      "issues": 65,
       "languages": [
         "Python",
         "Java",
@@ -49,18 +49,18 @@
       ],
       "name": "astron-rpa",
       "owner": "iflytek",
-      "prs": 26,
-      "stars": 5240,
+      "prs": 28,
+      "stars": 5248,
       "url": "https://github.com/iflytek/astron-rpa"
     },
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/26786495?v=4&s=50",
-      "contributors": 57,
+      "contributors": 59,
       "description": "Self-hosted, open-source agent skill registry for enterprises. Publish & version skill packages, govern with RBAC and audit logs, deploy   on-premise with Docker or Kubernetes.",
       "discussions": 9,
-      "forks": 827,
-      "issues": 29,
+      "forks": 824,
+      "issues": 34,
       "languages": [
         "Java",
         "TypeScript",
@@ -75,24 +75,25 @@
       ],
       "name": "skillhub",
       "owner": "iflytek",
-      "prs": 10,
-      "stars": 5486,
+      "prs": 8,
+      "stars": 5509,
       "url": "https://github.com/iflytek/skillhub"
     },
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/26786495?v=4&s=50",
-      "contributors": 7,
+      "contributors": 8,
       "description": "Astron Harness Tutorial: illustrated guides to AStudio, Loomy and AstronClaw. Bilingual tutorials, official screenshots and upstream monitoring.",
       "discussions": 0,
       "forks": 45,
-      "issues": 7,
+      "issues": 6,
       "languages": [
-        "JavaScript"
+        "JavaScript",
+        "Shell"
       ],
       "name": "astron-harness-tutorial",
       "owner": "iflytek",
-      "prs": 5,
+      "prs": 0,
       "stars": 365,
       "url": "https://github.com/iflytek/astron-harness-tutorial"
     },
@@ -102,7 +103,7 @@
       "contributors": 8,
       "description": "Harnessclaw is a powerful, Electron-based desktop application designed to manage, chat with, and operate AI agents and skills seamlessly.",
       "discussions": 0,
-      "forks": 55,
+      "forks": 53,
       "issues": 1,
       "languages": [
         "TypeScript",
@@ -113,7 +114,7 @@
       "name": "harnessclaw",
       "owner": "harnessclaw",
       "prs": 2,
-      "stars": 265,
+      "stars": 264,
       "url": "https://github.com/harnessclaw/harnessclaw"
     },
     {
@@ -134,7 +135,7 @@
       "name": "harnessclaw-engine",
       "owner": "harnessclaw",
       "prs": 8,
-      "stars": 201,
+      "stars": 200,
       "url": "https://github.com/harnessclaw/harnessclaw-engine"
     },
     {
