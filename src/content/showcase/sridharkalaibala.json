@@ -7,7 +7,7 @@
       "contributors": 13,
       "description": "Free offline-first open source POS and billing software for retail and restaurants. AGPL-3.0-only source; packages include separately licensed components.",
       "discussions": 4,
-      "forks": 47,
+      "forks": 50,
       "issues": 399,
       "languages": [
         "JavaScript",
@@ -22,8 +22,8 @@
       ],
       "name": "POS",
       "owner": "Posnic",
-      "prs": 31,
-      "stars": 38,
+      "prs": 33,
+      "stars": 42,
       "url": "https://github.com/Posnic/POS"
     }
   ]

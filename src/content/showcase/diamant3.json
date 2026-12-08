@@ -40,11 +40,11 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/565057?v=4&s=50",
-      "contributors": 74,
+      "contributors": 75,
       "description": "An open-source SDK for PSP homebrew development.",
       "discussions": 4,
-      "forks": 192,
-      "issues": 14,
+      "forks": 193,
+      "issues": 13,
       "languages": [
         "C",
         "Assembly",
@@ -56,8 +56,8 @@
       ],
       "name": "pspsdk",
       "owner": "pspdev",
-      "prs": 2,
-      "stars": 1218,
+      "prs": 1,
+      "stars": 1223,
       "url": "https://github.com/pspdev/pspsdk"
     }
   ]

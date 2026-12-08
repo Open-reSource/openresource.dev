@@ -15,7 +15,7 @@
       "name": "eslint-plugin-perfectionist",
       "owner": "azat-io",
       "prs": 0,
-      "stars": 2937,
+      "stars": 2941,
       "url": "https://github.com/azat-io/eslint-plugin-perfectionist"
     },
     {
@@ -24,7 +24,7 @@
       "contributors": 3,
       "description": "🐍 CLI tool to analyze and report TODO comments in JavaScript and TypeScript Git repositories",
       "discussions": 0,
-      "forks": 9,
+      "forks": 10,
       "issues": 0,
       "languages": [
         "Rust",
@@ -36,7 +36,7 @@
       ],
       "name": "todoctor",
       "owner": "azat-io",
-      "prs": 0,
+      "prs": 1,
       "stars": 525,
       "url": "https://github.com/azat-io/todoctor"
     },
@@ -54,7 +54,7 @@
       "name": "eyecons",
       "owner": "azat-io",
       "prs": 0,
-      "stars": 142,
+      "stars": 141,
       "url": "https://github.com/azat-io/eyecons"
     },
     {
@@ -105,7 +105,7 @@
       "name": "eslint-plugin-de-morgan",
       "owner": "azat-io",
       "prs": 0,
-      "stars": 321,
+      "stars": 320,
       "url": "https://github.com/azat-io/eslint-plugin-de-morgan"
     }
   ]

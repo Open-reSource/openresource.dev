@@ -7,7 +7,7 @@
       "contributors": 4,
       "description": "Open-source desktop Minecraft launcher with isolated instances, Modrinth/CurseForge catalogs, Discord Party RPC, and intelligent crash bisect.",
       "discussions": 2,
-      "forks": 7,
+      "forks": 6,
       "issues": 6,
       "languages": [
         "TypeScript",

@@ -7,7 +7,7 @@
       "contributors": 40,
       "description": "Single file PHP script that adds a REST API to a SQL database",
       "discussions": 0,
-      "forks": 1021,
+      "forks": 1020,
       "issues": 83,
       "languages": [
         "PHP",
@@ -17,7 +17,7 @@
       "name": "php-crud-api",
       "owner": "mevdschee",
       "prs": 3,
-      "stars": 3736,
+      "stars": 3737,
       "url": "https://github.com/mevdschee/php-crud-api"
     },
     {
@@ -40,7 +40,7 @@
     },
     {
       "type": "github_repo",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/1288217?u=1b6fcba110f1904f08f4c29bac828a500bc52f52&v=4&s=50",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/93513574?v=4&s=50",
       "contributors": 1,
       "description": "Lightweight TOTP authenticator for Windows written in Go",
       "discussions": 0,
@@ -51,10 +51,10 @@
         "Shell"
       ],
       "name": "otp4win",
-      "owner": "mevdschee",
+      "owner": "maussoft",
       "prs": 0,
       "stars": 1,
-      "url": "https://github.com/mevdschee/otp4win"
+      "url": "https://github.com/maussoft/otp4win"
     }
   ]
 }

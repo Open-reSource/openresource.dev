@@ -1,0 +1,25 @@
+{
+  "author": "jtomtan",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/33411398?v=4&s=50",
+      "contributors": 2,
+      "description": "BitTool Signer for iOS — offline, air-gapped transaction signer (SwiftUI + JavaScriptCore). Bitcoin, EVM, Solana, TRON.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "Swift",
+        "JavaScript",
+        "Python",
+        "Shell"
+      ],
+      "name": "bittool-signer-ios",
+      "owner": "bitbill",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/bitbill/bittool-signer-ios"
+    }
+  ]
+}

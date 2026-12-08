@@ -1,0 +1,25 @@
+{
+  "author": "xiaokillua",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/129767262?v=4&s=50",
+      "contributors": 1,
+      "description": "Use your existing Chrome profile with MCP. Read pages, scroll panels, fill forms, and inspect developer diagnostics in assigned tabs.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "Dockerfile",
+        "HTML"
+      ],
+      "name": "chrome-mcp-bridge",
+      "owner": "xiaokillua",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/xiaokillua/chrome-mcp-bridge"
+    }
+  ]
+}

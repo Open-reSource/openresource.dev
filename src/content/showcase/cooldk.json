@@ -1,0 +1,25 @@
+{
+  "author": "cooldk",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1046490?v=4&s=50",
+      "contributors": 2,
+      "description": "Runnable examples for Kunavo — Claude, GPT and media through one API; migration scripts, endpoint checks and n8n workflows",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "Python",
+        "JavaScript",
+        "Java",
+        "Nushell"
+      ],
+      "name": "kunavo-examples",
+      "owner": "cooldk",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/cooldk/kunavo-examples"
+    }
+  ]
+}

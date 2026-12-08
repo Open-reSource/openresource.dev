@@ -17,6 +17,8 @@
         "Shell",
         "PowerShell",
         "TypeScript",
+        "Lean",
+        "Bend",
         "Swift"
       ],
       "name": "semaprax",

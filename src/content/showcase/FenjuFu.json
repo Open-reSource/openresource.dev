@@ -7,8 +7,8 @@
       "contributors": 64,
       "description": "Enterprise-grade, commercial-friendly agentic workflow platform for building next-generation SuperAgents.",
       "discussions": 29,
-      "forks": 912,
-      "issues": 45,
+      "forks": 916,
+      "issues": 49,
       "languages": [
         "Python",
         "TypeScript",
@@ -23,8 +23,8 @@
       ],
       "name": "astron-agent",
       "owner": "iflytek",
-      "prs": 28,
-      "stars": 8936,
+      "prs": 30,
+      "stars": 8942,
       "url": "https://github.com/iflytek/astron-agent"
     },
     {
@@ -33,8 +33,8 @@
       "contributors": 27,
       "description": "Agent-ready RPA suite with out-of-the-box automation tools. Built for individuals and enterprises.",
       "discussions": 5,
-      "forks": 486,
-      "issues": 65,
+      "forks": 488,
+      "issues": 66,
       "languages": [
         "Python",
         "Java",
@@ -49,8 +49,8 @@
       ],
       "name": "astron-rpa",
       "owner": "iflytek",
-      "prs": 28,
-      "stars": 5248,
+      "prs": 29,
+      "stars": 5251,
       "url": "https://github.com/iflytek/astron-rpa"
     },
     {
@@ -59,8 +59,8 @@
       "contributors": 59,
       "description": "Self-hosted, open-source agent skill registry for enterprises. Publish & version skill packages, govern with RBAC and audit logs, deploy   on-premise with Docker or Kubernetes.",
       "discussions": 9,
-      "forks": 824,
-      "issues": 34,
+      "forks": 830,
+      "issues": 20,
       "languages": [
         "Java",
         "TypeScript",
@@ -70,13 +70,13 @@
         "Go",
         "Python",
         "CSS",
-        "Makefile",
-        "PLpgSQL"
+        "PLpgSQL",
+        "Makefile"
       ],
       "name": "skillhub",
       "owner": "iflytek",
-      "prs": 8,
-      "stars": 5509,
+      "prs": 6,
+      "stars": 5543,
       "url": "https://github.com/iflytek/skillhub"
     },
     {
@@ -103,7 +103,7 @@
       "contributors": 8,
       "description": "Harnessclaw is a powerful, Electron-based desktop application designed to manage, chat with, and operate AI agents and skills seamlessly.",
       "discussions": 0,
-      "forks": 53,
+      "forks": 52,
       "issues": 1,
       "languages": [
         "TypeScript",
@@ -195,8 +195,8 @@
       ],
       "name": "domux",
       "owner": "iflytek",
-      "prs": 9,
-      "stars": 33,
+      "prs": 7,
+      "stars": 35,
       "url": "https://github.com/iflytek/domux"
     }
   ]

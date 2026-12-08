@@ -7,14 +7,14 @@
       "contributors": 3,
       "description": "An open gallery of things people built with Claude AI — anyone can contribute",
       "discussions": 0,
-      "forks": 2,
+      "forks": 4,
       "issues": 0,
       "languages": [
         "HTML"
       ],
       "name": "claudeslides",
       "owner": "flightlesstux",
-      "prs": 2,
+      "prs": 3,
       "stars": 2,
       "url": "https://github.com/flightlesstux/claudeslides"
     }

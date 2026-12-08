@@ -4,7 +4,7 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/55968278?u=4033d5b66862e066eb0bd7843c64fc1b6d8be7f5&v=4&s=50",
-      "contributors": 2,
+      "contributors": 3,
       "description": "Open-source Rust tool that indexes your project locally and gives AI coding tools cited lines instead of whole files. Windows app: Qorx Void in the Microsoft Store.",
       "discussions": 0,
       "forks": 0,
@@ -24,7 +24,7 @@
       "name": "qorx",
       "owner": "bbrainfuckk",
       "prs": 2,
-      "stars": 1,
+      "stars": 2,
       "url": "https://github.com/bbrainfuckk/qorx"
     }
   ]
