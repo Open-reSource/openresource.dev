@@ -5,7 +5,7 @@
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/171573688?v=4&s=50",
       "contributors": 8,
-      "description": "tirreno is an open-source framework for in-house security. Event tracking, risk scoring and threat detection for your system.",
+      "description": "tirreno is your product's security layer. Event tracking, risk scoring and threat detection for your system.",
       "discussions": 0,
       "forks": 185,
       "issues": 9,
@@ -19,7 +19,7 @@
       "name": "tirreno",
       "owner": "tirrenotechnologies",
       "prs": 0,
-      "stars": 1582,
+      "stars": 1585,
       "url": "https://github.com/tirrenotechnologies/tirreno"
     }
   ]

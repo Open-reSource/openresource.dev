@@ -6,9 +6,9 @@
       "avatarUrl": "https://avatars.githubusercontent.com/u/195636730?v=4&s=50",
       "contributors": 28,
       "description": "A PDF viewer that seamlessly integrates with any JavaScript project",
-      "discussions": 48,
-      "forks": 341,
-      "issues": 225,
+      "discussions": 46,
+      "forks": 348,
+      "issues": 232,
       "languages": [
         "TypeScript",
         "MDX",
@@ -23,8 +23,8 @@
       ],
       "name": "embed-pdf-viewer",
       "owner": "embedpdf",
-      "prs": 67,
-      "stars": 4696,
+      "prs": 76,
+      "stars": 4712,
       "url": "https://github.com/embedpdf/embed-pdf-viewer"
     }
   ]

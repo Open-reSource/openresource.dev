@@ -4,10 +4,10 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/178275234?v=4&s=50",
-      "contributors": 25,
+      "contributors": 24,
       "description": "Modern offline Kanban board app for Windows, MacOS and Linux made with Tauri and Nuxt. Built with simplicity and user experience in mind.",
       "discussions": 16,
-      "forks": 180,
+      "forks": 181,
       "issues": 122,
       "languages": [
         "Vue",
@@ -19,8 +19,8 @@
       ],
       "name": "kanri",
       "owner": "kanriapp",
-      "prs": 22,
-      "stars": 2094,
+      "prs": 21,
+      "stars": 2098,
       "url": "https://github.com/kanriapp/kanri"
     }
   ]

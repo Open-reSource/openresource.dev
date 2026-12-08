@@ -4,7 +4,7 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/2944237?u=f90ce0b318b38264d07dc557917b03c98d929d9c&v=4&s=50",
-      "contributors": 2,
+      "contributors": 3,
       "description": "Bookmark It. is a bookmark manager to organize, discover & personalize your bookmarks",
       "discussions": 2,
       "forks": 24,
@@ -17,7 +17,7 @@
       ],
       "name": "bmrk.cc",
       "owner": "gokulkrishh",
-      "prs": 5,
+      "prs": 7,
       "stars": 328,
       "url": "https://github.com/gokulkrishh/bmrk.cc"
     }

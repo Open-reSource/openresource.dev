@@ -6,9 +6,9 @@
       "avatarUrl": "https://avatars.githubusercontent.com/u/49429147?v=4&s=50",
       "contributors": 75,
       "description": "Mockoon is the easiest and quickest way to run mock APIs locally. No remote deployment, no account required, open source.",
-      "discussions": 336,
-      "forks": 495,
-      "issues": 27,
+      "discussions": 337,
+      "forks": 496,
+      "issues": 26,
       "languages": [
         "TypeScript",
         "HTML",
@@ -20,7 +20,7 @@
       "name": "mockoon",
       "owner": "mockoon",
       "prs": 4,
-      "stars": 8507,
+      "stars": 8514,
       "url": "https://github.com/mockoon/mockoon"
     }
   ]

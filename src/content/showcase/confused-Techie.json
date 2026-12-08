@@ -4,26 +4,26 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/108445160?v=4&s=50",
-      "contributors": 509,
+      "contributors": 510,
       "description": "A Community-led Hyper-Hackable Text Editor",
       "discussions": 0,
-      "forks": 201,
-      "issues": 263,
+      "forks": 204,
+      "issues": 259,
       "languages": [
         "JavaScript",
         "Less",
-        "Tree-sitter Query",
         "Perl",
         "CSS",
         "CoffeeScript",
         "Shell",
         "PEG.js",
-        "Batchfile"
+        "Batchfile",
+        "Python"
       ],
       "name": "pulsar",
       "owner": "pulsar-edit",
-      "prs": 41,
-      "stars": 4215,
+      "prs": 45,
+      "stars": 4216,
       "url": "https://github.com/pulsar-edit/pulsar"
     }
   ]

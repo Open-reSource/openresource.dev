@@ -1,0 +1,31 @@
+{
+  "author": "Muneer320",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/77039639?u=a33df079b665a4313d942750f975224436ac06e6&v=4&s=50",
+      "contributors": 10,
+      "description": "Free, open-source keyboard sounds for Windows, macOS and Linux. Ten sound packs, native desktop controls, and a little character under your keys.",
+      "discussions": 1,
+      "forks": 10,
+      "issues": 24,
+      "languages": [
+        "Rust",
+        "Python",
+        "HTML",
+        "PowerShell",
+        "QML",
+        "Swift",
+        "Inno Setup",
+        "Shell",
+        "CSS",
+        "JavaScript"
+      ],
+      "name": "klicky",
+      "owner": "Muneer320",
+      "prs": 1,
+      "stars": 20,
+      "url": "https://github.com/Muneer320/klicky"
+    }
+  ]
+}
