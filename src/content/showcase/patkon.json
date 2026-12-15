@@ -7,8 +7,8 @@
       "contributors": 6,
       "description": "Web Content Management System for Websites, Blogs and Shops",
       "discussions": 14,
-      "forks": 2,
-      "issues": 9,
+      "forks": 4,
+      "issues": 11,
       "languages": [
         "PHP",
         "Twig",
@@ -20,7 +20,7 @@
       ],
       "name": "SwiftyEdit",
       "owner": "SwiftyEdit",
-      "prs": 0,
+      "prs": 1,
       "stars": 21,
       "url": "https://github.com/SwiftyEdit/SwiftyEdit"
     }

@@ -4,27 +4,27 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/272396808?v=4&s=50",
-      "contributors": 54,
+      "contributors": 55,
       "description": "OpenBitFun combines a high-performance agent runtime written in Rust with a polished desktop application. It pairs the depth of a Code Agent with open, general-purpose capabilities for work beyond software development.",
       "discussions": 16,
-      "forks": 331,
-      "issues": 114,
+      "forks": 334,
+      "issues": 119,
       "languages": [
         "Rust",
         "TypeScript",
         "JavaScript",
-        "SCSS",
         "CSS",
-        "HTML",
         "Shell",
+        "HTML",
         "Python",
         "Objective-C",
-        "PowerShell"
+        "PowerShell",
+        "C"
       ],
       "name": "OpenBitFun",
       "owner": "openBitFun",
-      "prs": 23,
-      "stars": 4717,
+      "prs": 16,
+      "stars": 4804,
       "url": "https://github.com/openBitFun/OpenBitFun"
     }
   ]

@@ -7,7 +7,7 @@
       "contributors": 3,
       "description": "Open-source Rust tool that indexes your project locally and gives AI coding tools cited lines instead of whole files. Windows app: Qorx Void in the Microsoft Store.",
       "discussions": 0,
-      "forks": 0,
+      "forks": 1,
       "issues": 2,
       "languages": [
         "Rust",

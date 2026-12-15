@@ -3,8 +3,8 @@
   "links": [
     {
       "type": "github_repo",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/636168?u=d23f11a817c49b75d50476040db542542aacc1b8&v=4&s=50",
-      "contributors": 2,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/367541792?v=4&s=50",
+      "contributors": 3,
       "description": "macOS network diagnostics CLI and MCP server",
       "discussions": 0,
       "forks": 0,
@@ -14,10 +14,10 @@
         "Python"
       ],
       "name": "kilobat-cli",
-      "owner": "seifip",
-      "prs": 0,
+      "owner": "72-Hands",
+      "prs": 2,
       "stars": 8,
-      "url": "https://github.com/seifip/kilobat-cli"
+      "url": "https://github.com/72-Hands/kilobat-cli"
     }
   ]
 }

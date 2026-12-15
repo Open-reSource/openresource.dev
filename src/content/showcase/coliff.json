@@ -8,7 +8,7 @@
       "description": "⚙️ The static code analysis tool you need for your HTML",
       "discussions": 7,
       "forks": 478,
-      "issues": 36,
+      "issues": 35,
       "languages": [
         "JavaScript",
         "TypeScript",
@@ -19,8 +19,8 @@
       ],
       "name": "HTMLHint",
       "owner": "htmlhint",
-      "prs": 7,
-      "stars": 3327,
+      "prs": 8,
+      "stars": 3328,
       "url": "https://github.com/htmlhint/HTMLHint"
     }
   ]

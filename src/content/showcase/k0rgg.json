@@ -1,0 +1,29 @@
+{
+  "author": "k0rgg",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/221390364?v=4&s=50",
+      "contributors": 1,
+      "description": "Hybrid: a Go superset with compiler-enforced ownership & sendability. Add a .hy file, get plain readable Go. If you know Go, you already know Hybrid.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "Rust",
+        "Python",
+        "Hy",
+        "Go",
+        "Shell",
+        "Assembly",
+        "Makefile",
+        "Dockerfile"
+      ],
+      "name": "Go-Hybrid",
+      "owner": "k0rgg",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/k0rgg/Go-Hybrid"
+    }
+  ]
+}
