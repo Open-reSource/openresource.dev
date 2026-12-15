@@ -13,12 +13,14 @@
         "Python",
         "JavaScript",
         "Java",
-        "Nushell"
+        "Shell",
+        "Nushell",
+        "HTML"
       ],
       "name": "kunavo-examples",
       "owner": "cooldk",
       "prs": 0,
-      "stars": 0,
+      "stars": 1,
       "url": "https://github.com/cooldk/kunavo-examples"
     }
   ]

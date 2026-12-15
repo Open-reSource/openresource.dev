@@ -3,7 +3,7 @@
   "links": [
     {
       "type": "github_repo",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/112715997?u=107afc8cc5f061740f365e5436c4cda214a8b5c2&v=4&s=50",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/112715997?u=4871df50650137a273a84a2cce64cc0f3f60f0d7&v=4&s=50",
       "contributors": 1,
       "description": "Discover movies for developers. Very selected films over 6.5 rating about tech, AI, programming, hacking and more.",
       "discussions": 0,
@@ -22,11 +22,11 @@
     },
     {
       "type": "github_repo",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/112715997?u=107afc8cc5f061740f365e5436c4cda214a8b5c2&v=4&s=50",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/112715997?u=4871df50650137a273a84a2cce64cc0f3f60f0d7&v=4&s=50",
       "contributors": 2,
       "description": "Official Astro theme portfolio template built with React, TypeScript & Tailwind CSS. Handcrafted with Figma.",
       "discussions": 0,
-      "forks": 155,
+      "forks": 154,
       "issues": 1,
       "languages": [
         "Astro",
@@ -36,7 +36,7 @@
       "name": "dark-minimal",
       "owner": "Gothsec",
       "prs": 1,
-      "stars": 277,
+      "stars": 279,
       "url": "https://github.com/Gothsec/dark-minimal"
     }
   ]

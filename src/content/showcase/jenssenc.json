@@ -1,5 +1,5 @@
 {
-  "author": "JinPen-G",
+  "author": "jenssenc",
   "links": [
     {
       "type": "github_repo",
@@ -7,7 +7,7 @@
       "contributors": 3,
       "description": "Zelo OS is an open-source, multi-tenant Business OS foundation for interoperable Business Cores and AI-native applications. TypeScript, NestJS, React and Prisma. AI Native and MCP are optional. 开源多租户 Business OS 底座。",
       "discussions": 3,
-      "forks": 10,
+      "forks": 11,
       "issues": 3,
       "languages": [
         "TypeScript",
@@ -22,10 +22,10 @@
         "Batchfile"
       ],
       "name": "Zelo",
-      "owner": "JinPen-G",
+      "owner": "jenssenc",
       "prs": 26,
-      "stars": 43,
-      "url": "https://github.com/JinPen-G/Zelo"
+      "stars": 45,
+      "url": "https://github.com/jenssenc/Zelo"
     }
   ]
 }

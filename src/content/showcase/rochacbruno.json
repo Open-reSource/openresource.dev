@@ -6,9 +6,9 @@
       "avatarUrl": "https://avatars.githubusercontent.com/u/108943737?v=4&s=50",
       "contributors": 142,
       "description": "Configuration Management for Python ⚙",
-      "discussions": 65,
-      "forks": 362,
-      "issues": 149,
+      "discussions": 66,
+      "forks": 364,
+      "issues": 152,
       "languages": [
         "Python",
         "Makefile",
@@ -58,7 +58,7 @@
       "name": "py2rs",
       "owner": "rochacbruno",
       "prs": 6,
-      "stars": 2093,
+      "stars": 2094,
       "url": "https://github.com/rochacbruno/py2rs"
     }
   ]

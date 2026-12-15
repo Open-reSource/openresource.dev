@@ -1,0 +1,22 @@
+{
+  "author": "genomics-dot",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/367018837?v=4&s=50",
+      "contributors": 2,
+      "description": "See what’s using NVIDIA GPU memory at 0% utilization. Inspect nvidia-smi snapshots in your browser or wait for a free GPU before running a command on Linux. Tested on DGX Spark GB10.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 1,
+      "languages": [
+        "Python"
+      ],
+      "name": "aftergpu",
+      "owner": "genomics-dot",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/genomics-dot/aftergpu"
+    }
+  ]
+}

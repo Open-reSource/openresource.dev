@@ -7,21 +7,21 @@
       "contributors": 40,
       "description": "☂️ ESLint plugin for sorting various data such as objects, imports, types, enums, JSX props, etc.",
       "discussions": 0,
-      "forks": 66,
+      "forks": 69,
       "issues": 1,
       "languages": [
         "TypeScript"
       ],
       "name": "eslint-plugin-perfectionist",
       "owner": "azat-io",
-      "prs": 0,
-      "stars": 2941,
+      "prs": 1,
+      "stars": 2947,
       "url": "https://github.com/azat-io/eslint-plugin-perfectionist"
     },
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/5698350?u=25ab54740f0ee720ad22a001adada2453c574cf2&v=4&s=50",
-      "contributors": 3,
+      "contributors": 4,
       "description": "🐍 CLI tool to analyze and report TODO comments in JavaScript and TypeScript Git repositories",
       "discussions": 0,
       "forks": 10,
@@ -36,7 +36,7 @@
       ],
       "name": "todoctor",
       "owner": "azat-io",
-      "prs": 1,
+      "prs": 0,
       "stars": 525,
       "url": "https://github.com/azat-io/todoctor"
     },
@@ -88,7 +88,7 @@
       "name": "token-limit",
       "owner": "azat-io",
       "prs": 0,
-      "stars": 65,
+      "stars": 64,
       "url": "https://github.com/azat-io/token-limit"
     },
     {

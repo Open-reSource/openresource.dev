@@ -43,8 +43,8 @@
       "contributors": 75,
       "description": "An open-source SDK for PSP homebrew development.",
       "discussions": 4,
-      "forks": 193,
-      "issues": 13,
+      "forks": 191,
+      "issues": 9,
       "languages": [
         "C",
         "Assembly",
@@ -57,7 +57,7 @@
       "name": "pspsdk",
       "owner": "pspdev",
       "prs": 1,
-      "stars": 1223,
+      "stars": 1225,
       "url": "https://github.com/pspdev/pspsdk"
     }
   ]

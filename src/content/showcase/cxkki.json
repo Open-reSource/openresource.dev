@@ -1,0 +1,26 @@
+{
+  "author": "cxkki",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/360155999?v=4&s=50",
+      "contributors": 1,
+      "description": "A free 3D pirate brawler built with Three.js. Pick from 15 captains, survive six waves or duel online with quick matches, private rooms and shared-keyboard play.",
+      "discussions": 1,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "JavaScript",
+        "Python",
+        "CSS",
+        "HTML",
+        "Batchfile"
+      ],
+      "name": "pusula-arena",
+      "owner": "cxkki",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/cxkki/pusula-arena"
+    }
+  ]
+}

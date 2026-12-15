@@ -7,7 +7,7 @@
       "contributors": 2,
       "description": "Framework Hugo with Bootstrap and Headless CMS (Decap, Netlify, Pages, Static and Sveltia) – Github template",
       "discussions": 0,
-      "forks": 8,
+      "forks": 7,
       "issues": 1,
       "languages": [],
       "name": "hugolify-template",
@@ -23,7 +23,7 @@
       "description": "Hugolify theme is a framework-agnostic core theme for Hugo",
       "discussions": 0,
       "forks": 6,
-      "issues": 2,
+      "issues": 3,
       "languages": [
         "HTML",
         "JavaScript"
