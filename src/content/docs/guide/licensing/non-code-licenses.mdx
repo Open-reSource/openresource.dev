@@ -1,11 +1,12 @@
 ---
 title: "Licenses for Things That Aren't Code: Docs, Fonts, Hardware, Data and Models"
-description: Creative Commons for docs and images, the OFL for fonts, CERN-OHL for hardware, ODbL and CC0 for data, and what "open" means for model weights. What to use, and what's open.
+description: Creative Commons for docs and images, the OFL for fonts, CERN-OHL for hardware, ODbL and CC0 for data, and what "open" means for model weights.
 date: 2026-09-27
-lastUpdated: 2026-10-07
+lastUpdated: 2026-12-17
 related:
   - guide/licensing/choosing-a-license
   - guide/licensing/trademarks
+  - guide/ai/open-source-ai
 ---
 
 import Checklist from '../../../../components/Checklist.astro';
@@ -106,21 +107,24 @@ Facts aren't copyrightable, but collections of them can be protected. In the Eur
 
 A trained model has weights, the code that trains and runs it, and the data it learned from. A license on the weights covers the weights. On [October 28, 2024](https://opensource.org/blog/the-open-source-initiative-announces-the-release-of-the-industrys-first-open-source-ai-definition), the OSI published the [Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition) 1.0. It asks for all three: the weights and the code under open-source terms, and "sufficiently detailed information about the data used to train the system", enough for a skilled person to build a substantially equivalent one. The models its [validation](https://opensource.org/ai/faq) found to pass include Pythia, OLMo and T5.
 
-The licenses on popular models, as of September 2026:
+The licenses on popular models, as of December 2026:
 
-| Model                                                        | License                                                                                                                        | Open-source license |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | :-----------------: |
-| [OLMo 2](https://huggingface.co/allenai/OLMo-2-1124-7B), Ai2 | Apache-2.0, with its training data published under ODC-By                                                                      |          ✓          |
-| [Qwen3](https://qwenlm.github.io/blog/qwen3/), Alibaba       | Apache-2.0 (April 29, 2025)                                                                                                    |          ✓          |
-| [DeepSeek-R1](https://api-docs.deepseek.com/news/news250120) | MIT (January 20, 2025)                                                                                                         |          ✓          |
-| Mistral 7B, Mistral                                          | [Apache-2.0](https://mistral.ai/news/announcing-mistral-7b) (September 27, 2023); some later Mistral models use other licenses |          ✓          |
-| Gemma, Google                                                | Gemma Terms of Use for Gemma 1 to 3, with a prohibited-use policy; Apache-2.0 for Gemma 4 (March 2026)                         |    Gemma 4 only     |
-| [Llama 4](https://www.llama.com/llama4/license/), Meta       | Llama 4 Community License: a separate license above 700 million monthly active users, and an acceptable-use policy             |          ✗          |
-| [BLOOM](https://huggingface.co/bigscience/bloom), BigScience | BigScience RAIL 1.0 (May 19, 2022): use restrictions listed in an attachment                                                   |          ✗          |
+| Model                                                                  | License                                                                                                                                                                                | Open-source license |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-----------------: |
+| [OLMo 3](https://allenai.org/blog/olmo3), Ai2                          | Apache-2.0 (November 20, 2025), with its training code and data published                                                                                                              |          ✓          |
+| [gpt-oss](https://huggingface.co/openai/gpt-oss-120b), OpenAI          | Apache-2.0 (August 5, 2025), with a usage policy that asks you to follow the law                                                                                                       |          ✓          |
+| [Gemma 4](https://huggingface.co/google/gemma-4-31B-it), Google        | Apache-2.0 (April 2, 2026); Gemma 1 to 3 used the Gemma Terms of Use, with a prohibited-use policy                                                                                     |    Gemma 4 only     |
+| [DeepSeek V4](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)      | MIT (April 2026)                                                                                                                                                                       |          ✓          |
+| [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B), Alibaba            | Apache-2.0 for the 27B model (August 2026); the flagship's Qwen3.8-Max License requires a separate license for large hosted-model businesses                                           |      27B only       |
+| Mistral                                                                | Apache-2.0 for Mistral Large 3 (December 2025); Mistral Large 4 (October 2026) needs a separate license for a "Model as a Service" business                                            |    Large 3 only     |
+| [Llama 4](https://www.llama.com/llama4/license/), Meta                 | Llama 4 Community License: a separate license above 700 million monthly active users, and an acceptable-use policy                                                                     |          ✗          |
+| [Muse Spark Open](https://research.meta.ai/blog/muse-spark-open), Meta | Muse Model License (October 15, 2026), "with limited commercial terms" in Meta's words                                                                                                 |          ✗          |
+| [Ergo](https://huggingface.co/Amazon-FMR/Ergo), Amazon                 | Amazon Ergo Open-Weights License (December 1, 2026): a separate agreement for "Model as a Service" businesses over $20 million a year, and no attempt to reconstruct the training data |          ✗          |
+| [BLOOM](https://huggingface.co/bigscience/bloom), BigScience           | BigScience RAIL 1.0 (May 19, 2022): use restrictions listed in an attachment                                                                                                           |          ✗          |
 
 Use restrictions are what disqualify a license: the Open Source Definition forbids discriminating against a field of use, even a harmful one. The OSI said so of Llama 2 in [July 2023](https://opensource.org/blog/metas-llama-2-license-is-not-open-source), and again in [February 2025](https://opensource.org/blog/metas-llama-license-is-still-not-open-source), after Llama's acceptable-use policy withheld the multimodal models from people and companies in the European Union.
 
-**"[Open weights](/guide/glossary/#open-weights)" is the right name for a model with an openly licensed download and no training data.** Qwen3 and DeepSeek-R1 are open weights under open-source licenses; OLMo 2 is also open source by the OSI's definition.
+**"[Open weights](/guide/glossary/#open-weights)" is the right name for a model with an openly licensed download and no training data.** gpt-oss, Gemma 4 and DeepSeek V4 are open weights under open-source licenses. OLMo 3 also publishes its training code and data, which is what the OSI's definition asks for. [Open Weights Aren't Open Source](/guide/ai/open-source-ai/) compares what each model publishes, and what each license lets you ship.
 
 ## Do this now
 
@@ -137,7 +141,7 @@ Use restrictions are what disqualify a license: the Open Source Definition forbi
 
 - [Creative Commons' license chooser](https://creativecommons.org/chooser/): answers a few questions, gives the license and the notice to paste.
 - [The OFL FAQ](https://openfontlicense.org/ofl-faq/): every question about embedding, subsetting and selling fonts.
-- [The Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition): what the OSI requires of a model, and its FAQ on why data information and not the data itself.
+- [Open Weights Aren't Open Source](/guide/ai/open-source-ai/): what the OSI's definition asks of a model, which models meet it, and what you may ship with each license.
 - [License Compatibility](/guide/licensing/license-compatibility/): what happens when these licenses meet code in the same repository.
 
 <Related />

@@ -81,7 +81,7 @@ Disallow: /
 
 Those three lines are an example, not the list: copy the current one from ai.robots.txt rather than from this page. `Crawl-delay` is not part of [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309), the `robots.txt` standard, so some crawlers ignore it.
 
-For the EU, the [TDM Reservation Protocol](https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/) lets you say in a machine-readable way that you reserve your text-and-data-mining rights. Send the header `tdm-reservation: 1`, or host `/.well-known/tdmrep.json`. It's a Community Group report from May 10, 2024, not a W3C standard. The legal side belongs to the AI chapters of this guide; here it is only the how.
+For the EU, the [TDM Reservation Protocol](https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/) lets you say in a machine-readable way that you reserve your text-and-data-mining rights. Send the header `tdm-reservation: 1`, or host `/.well-known/tdmrep.json`. It's a Community Group report from May 10, 2024, not a W3C standard. What the law says about that reservation is in [Open Weights Aren't Open Source](/guide/ai/open-source-ai/#datasets-carry-their-own-licenses-and-courts-dont-agree-on-training); this chapter covers only the how.
 
 **Everything at this level works only on crawlers that choose to follow it.** DeVault's post and Read the Docs' experience are the reason to keep going.
 

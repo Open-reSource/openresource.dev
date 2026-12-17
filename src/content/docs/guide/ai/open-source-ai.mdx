@@ -1,0 +1,214 @@
+---
+title: "Open Weights Aren't Open Source: What the OSAID Asks, and Which Models Qualify"
+description: The parts of an AI model, what the OSI's Open Source AI Definition asks for, which models and datasets meet it, and what each license lets you ship.
+date: 2026-10-31
+lastUpdated: 2026-12-17
+related:
+  - guide/licensing/non-code-licenses
+  - guide/maintaining/ai-crawlers-and-your-infrastructure
+  - articles/running-a-local-ai-inside-obsidian-with-ollama
+---
+
+import Checklist from '../../../../components/Checklist.astro';
+import ContentImage from '../../../../components/ContentImage.astro';
+import InShort from '../../../../components/InShort.astro';
+import Related from '../../../../components/Related.astro';
+import Timeline from '../../../../components/Timeline.astro';
+
+{/* prettier-ignore */}
+<p class="lead">A model you can download isn't open source any more than a binary is: the OSI's definition also asks for the code that trained it and enough about its data to rebuild it. As of December 2026, only a handful of research models publish all of that, and the best-known ones are open weights, often under licenses with a user or revenue threshold. The license of the model you picked decides what you may ship, so read it before you build on it.</p>
+
+<InShort>
+
+- A model is weights, code and data. Most releases publish the weights and the code to run them, and keep the training code and data.
+- The OSI's Open Source AI Definition 1.0 (October 28, 2024) asks for the weights, all the code, and a detailed description of the data instead of the data itself. The FSF wants the data too. The OSI certifies no model.
+- OLMo, Pythia, Apertus and Comma publish everything. Gemma 4, gpt-oss and DeepSeek V4 are open weights under Apache-2.0 or MIT. Llama 4, Muse Spark Open, Amazon's Ergo and the "modified MIT" licenses of 2026 add conditions you have to check.
+- Datasets carry their own licenses and lawsuits. Courts in the US, the UK, Germany and India have ruled since June 2025, they don't agree, and the EU's top court has two cases pending.
+- Read the license file of the weights, not the tag on the model page, and pass its conditions on to anything you fine-tune.
+
+</InShort>
+
+## A model is weights, code and data, and most releases ship only the weights
+
+The OSAID defines a model as "the model architecture, model parameters (including weights) and inference code for running the model". The weights are the part everyone talks about: billions of numbers, learned during training. On their own, they're like a compiled binary: you can run them and tune them further, but you can't see why they behave the way they do or rebuild them.
+
+| Part             | What it is                                                 | Usually published, as of December 2026    |
+| ---------------- | ---------------------------------------------------------- | ----------------------------------------- |
+| Weights          | The learned parameters, the file you download              | Yes, that's what "open weights" means     |
+| Inference code   | The architecture and the code that runs the weights        | Yes, often through `transformers` or vLLM |
+| Training code    | Data processing, filtering, training, evaluation           | Rarely, outside research groups           |
+| Training data    | The text, code or images the model learned from            | Almost never in full                      |
+| Data information | Where the data came from, how it was selected and filtered | Sometimes, in a paper or the model card   |
+| Checkpoints      | Snapshots of the weights during training                   | Research groups only                      |
+
+The more of the bottom rows a release publishes, the more you can study, audit and reproduce. The licenses of the next sections decide what you may do with the top row.
+
+## The OSAID asks for the four freedoms, and three things to exercise them
+
+The Open Source Initiative published the [Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition) 1.0 on October 28, 2024. As of December 17, 2026, it's still at 1.0. On October 21, 2026, the OSI held the first of its [Open Source AI Salons](https://opensource.org/open-source-ai-salon) in Raleigh with Duke University, then more in Barcelona and Paris, to "[determine whether and how the OSAID should evolve](https://opensource.org/blog/open-source-ai-salons-shaping-the-osaid-together)". No revised text had been published by December 17, 2026. It gives the four freedoms of free software, written for AI. You may:
+
+- Use "the system for any purpose and without having to ask for permission."
+- Study "how the system works and inspect its components."
+- Modify "the system for any purpose, including to change its output."
+- Share "the system for others to use with or without modifications, for any purpose."
+
+To exercise them, the "preferred form of making modifications" must include three components:
+
+- **Data Information**: "Sufficiently detailed information about the data used to train the system so that a skilled person can build a substantially equivalent system."
+- **Code**: "The complete source code used to train and run the system," under OSI-approved licenses.
+- **Parameters**: "The model parameters, such as weights or other configuration settings," under OSI-approved terms.
+
+The definition asks for data information, not the data. Its [FAQ](https://opensource.org/ai/faq) argues that "training data does not equate to a software source code", and sorts data into four classes: open, public, obtainable for a fee, and unshareable (medical records, for example). Open data must be shared; for the others, the description must say where to get it or what it was.
+
+**The OSI doesn't certify models.** Its 2024 validation found that Pythia, OLMo, Amber, CrystalCoder and T5 passed, and that Llama 2, Grok, Phi-2 and Mixtral didn't. Mixtral was under Apache-2.0: an open license on the weights isn't enough without the code and the data information. The FAQ adds that these results "are not certifications of any kind. OSI will continue to validate only legal documents and will not validate or review individual AI systems". When this chapter says a model meets the definition and the OSI didn't review it, that's our reading.
+
+## Critics say the definition asks too little, and model makers use the word anyway
+
+The strictest objection comes from the Free Software Foundation. On [October 22, 2024](https://www.fsf.org/news/fsf-is-working-on-freedom-in-machine-learning-applications), it announced criteria in which "we cannot say a ML application is free unless all its training data and the related scripts for processing it respect all users, following the four freedoms". As of December 17, 2026, we found no final text of those criteria.
+
+Debian got close to the same line. In April 2025, Mo Zhou proposed a [General Resolution](https://www.debian.org/vote/2025/vote_002) stating that "AI models released under DFSG-compatible license without original training data or program" don't meet the Debian Free Software Guidelines, so they couldn't enter the main archive. He withdrew it in May 2025, before any vote. The question is open in Debian, not settled.
+
+A third answer keeps the definition and adds a second label. The Open Source Alliance's [Open Weight Definition](https://openweight.org/) (version 0.3, January 21, 2025) lists ten conditions for models you can use, change and share but not rebuild. In its words, "Open Weight doesn't just mean access to the model weights": the license still has to allow every use.
+
+On the other side, model makers kept saying "open source" for models that fail the OSAID. Mark Zuckerberg called Llama 3.1 405B "the first frontier-level open source AI model" on [July 23, 2024](https://about.fb.com/news/2024/07/open-source-ai-is-the-path-forward/). The OSI answered that Llama's license isn't open source, in [July 2023](https://opensource.org/blog/metas-llama-2-license-is-not-open-source) and again in [February 2025](https://opensource.org/blog/metas-llama-license-is-still-not-open-source).
+
+## Few models publish their code and data, and the 2026 licenses add thresholds
+
+Each row below comes from the model's license file or its maker's announcement, read between October 31 and December 17, 2026. [Licenses for Things That Aren't Code](/guide/licensing/non-code-licenses/#models-openly-licensed-weights-arent-the-whole-model) lists the licenses of the open-weight models alone.
+
+| Model, maker, release                                                                                                                                                                             | Weights license                                                                                                         |   Training code   | Training data                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | :---------------: | --------------------------------------------- |
+| [OLMo 3](https://allenai.org/blog/olmo3), Ai2, November 20, 2025                                                                                                                                  | Apache-2.0                                                                                                              |         ✓         | ✓ Dolma 3, with every checkpoint              |
+| [Apertus](https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html), EPFL, ETH Zurich and CSCS, September 2, 2025 | Apache-2.0                                                                                                              |         ✓         | ✓ Public data, filtered for opt-outs          |
+| [Pythia](https://huggingface.co/EleutherAI/pythia-12b), EleutherAI, 2023                                                                                                                          | Apache-2.0                                                                                                              |         ✓         | ✓ The Pile                                    |
+| [Comma v0.1](https://huggingface.co/common-pile/comma-v0.1-2t), EleutherAI and others, June 5, 2025                                                                                               | Apache-2.0                                                                                                              | ✓ Training config | ✓ Common Pile v0.1, openly licensed text only |
+| [gpt-oss](https://huggingface.co/openai/gpt-oss-120b), OpenAI, August 5, 2025                                                                                                                     | Apache-2.0, with a usage policy that asks you to follow the law                                                         |         ✗         | ✗                                             |
+| [Gemma 4](https://huggingface.co/google/gemma-4-31B-it), Google, April 2, 2026                                                                                                                    | Apache-2.0 (Gemma 1 to 3: Gemma Terms of Use)                                                                           |         ✗         | ✗                                             |
+| [DeepSeek V4](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro), DeepSeek, April 2026                                                                                                           | MIT                                                                                                                     |         ✗         | ✗                                             |
+| [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B), Alibaba, August 2026                                                                                                                          | Apache-2.0 for the 27B model; the [Qwen3.8-Max License](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) for the flagship |         ✗         | ✗                                             |
+| [Mistral Large 4](https://mistral.ai/news/mistral-large-4-oss/), Mistral, October 2026                                                                                                            | Mistral Ecosystem Open-Weight License, a modified MIT (Mistral Large 3, December 2025: Apache-2.0)                      |         ✗         | ✗                                             |
+| [Ergo](https://huggingface.co/Amazon-FMR/Ergo), Amazon, December 1, 2026                                                                                                                          | Amazon Ergo Open-Weights License: a separate agreement for large "Model as a Service" businesses                        |         ✗         | ✗                                             |
+| [Llama 4](https://www.llama.com/llama4/license/), Meta, April 5, 2025                                                                                                                             | Llama 4 Community License, with an acceptable-use policy                                                                |         ✗         | ✗                                             |
+| [Muse Spark Open](https://research.meta.ai/blog/muse-spark-open), Meta, October 15, 2026                                                                                                          | Muse Model License, "with limited commercial terms" in Meta's words                                                     |         ✗         | ✗                                             |
+
+The first four publish what the OSAID asks for. Pythia and the first OLMo passed the OSI's 2024 validation; for OLMo 3, Apertus and Comma, it's our reading. Comma's model card is candid about the limit of "openly licensed": "we cannot make a guarantee that Comma v0.1-2T was trained exclusively on openly licensed text", because a dataset's license metadata can be wrong.
+
+gpt-oss, Gemma 4, DeepSeek V4 and the 27B Qwen3.8 are [open weights](/guide/glossary/#open-weights) under open-source licenses: you may use, change and share the weights for any purpose, but you can't study or rebuild how they were made.
+
+**Read past the first paragraph of a license that says "MIT".** Mistral Large 4's license (October 2026) starts as MIT, then requires a separate commercial license from Mistral if you run a "Model as a Service" business. Mistral Medium 3.5's "Modified MIT License" (2026) grants no rights at all to a company whose monthly revenue is over $20 million. The Qwen3.8-Max License (August 2026) asks for a separate license once a hosted-model or "AI Work Assistant" business passes $50 million in revenue over 12 months. Amazon's Ergo license (December 1, 2026) asks for a separate agreement from a "Model as a Service" business whose group makes more than $20 million in 12 months, and forbids using the model "to attempt to reverse engineer or reconstruct the data used to train" it: the freedom to study, ruled out in a clause. Llama 4 draws its line at 700 million monthly active users on its release date: a company above it "must request a license from Meta, which Meta may grant to you in its sole discretion". By our reading, none of these is open source: the Open Source Definition forbids discriminating against persons, groups or fields of endeavor, and a line drawn by revenue, users or business model does exactly that.
+
+## Datasets carry their own licenses, and courts don't agree on training
+
+A model's license says nothing about the data it learned from. The datasets behind many open models show the range:
+
+- **[The Pile](https://pile.eleuther.ai/)** (EleutherAI, December 2020) trained Pythia. Its Books3 part, about 200,000 books from a pirate library, came down in July 2023 after the Danish [Rights Alliance](https://rettighedsalliancen.com/rights-alliance-removes-the-illegal-books3-dataset-used-to-train-artificial-intelligence/) contacted its host.
+- **Common Crawl** grants access under [terms of use](https://commoncrawl.org/terms-of-use), not a license, and the pages keep their authors' copyright ([Licenses for Things That Aren't Code](/guide/licensing/non-code-licenses/#data-odbl-cc-by-or-cc0)).
+- **LAION-5B** held links to suspected child sexual abuse material, which the Stanford Internet Observatory reported on December 19, 2023. LAION released [Re-LAION-5B](https://laion.ai/blog/relaion-5b/) on August 30, 2024, with 2,236 links removed.
+- **[FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb)** (Hugging Face, April 21, 2024) is under ODC-By 1.0, and "also subject to CommonCrawl's Terms of Use": a license stacked on terms. It held more than 18.5 trillion tokens as of December 2026, and its January 2025 release removed domains after a cease-and-desist letter.
+- **The [Common Pile v0.1](https://blog.eleuther.ai/common-pile/)** (June 5, 2025, about 8 TB) keeps only public-domain and openly licensed text. Ai2 publishes Dolma, the data behind OLMo, on Hugging Face. Both show a dataset can be shared.
+
+Whether training on copyrighted works without permission is legal depends on the country and on the facts, and courts have started to answer:
+
+<Timeline
+	label="Court decisions on training AI models with copyrighted works, 2025 to 2026"
+	entries={[
+		{
+			year: 'Jun 2025',
+			title: 'Bartz v. Anthropic, US: training was fair use',
+			detail: 'Keeping a library of pirated books was not; $1.5 billion settlement',
+			accent: true,
+		},
+		{
+			year: 'Jun 2025',
+			title: 'Kadrey v. Meta, US: Meta wins on fair use',
+			detail: 'Because the authors "made the wrong arguments"',
+		},
+		{
+			year: 'Nov 2025',
+			title: 'Getty Images v. Stability AI, UK',
+			detail: 'The model is not an infringing copy; upheld on appeal in December 2026',
+		},
+		{ year: 'Nov 2025', title: 'GEMA v. OpenAI, Germany', detail: 'Lyrics memorized in the model infringe' },
+		{
+			year: 'Dec 2025',
+			title: 'Kneschke v. LAION, Germany',
+			detail: 'Building a training dataset was text-and-data mining; sent to the EU court in December 2026',
+		},
+		{
+			year: 'Jul 2026',
+			title: 'ANI v. OpenAI, India',
+			detail: 'Storing news articles to train ChatGPT was fair dealing, at first sight',
+		},
+		{
+			year: 'Jul 2026',
+			title: 'GEMA v. Suno, Germany',
+			detail: 'Songs stored in the model infringe, even if trained in the US',
+		},
+		{
+			year: 'Sep 2026',
+			title: 'Thomson Reuters v. Ross, US appeal',
+			detail: 'Training a non-generative tool was not fair use',
+		},
+	]}
+/>
+
+In the US, Judge Alsup held on [June 23, 2025](https://www.govinfo.gov/app/details/USCOURTS-cand-3_24-cv-05417) that training Claude on books "was exceedingly transformative and was a fair use", but that downloading pirated copies to keep in a central library wasn't. Anthropic then settled for $1.5 billion, about $3,000 per book, and the court gave [final approval](https://www.anthropiccopyrightsettlement.com/) on July 20, 2026. Two days after Alsup's order, Judge Chhabria ruled for Meta in [Kadrey v. Meta](https://www.govinfo.gov/app/details/USCOURTS-cand-3_23-cv-03417), but wrote that the ruling "does not stand for the proposition that Meta's use of copyrighted materials to train its language models is lawful". On [September 29, 2026](https://www2.ca3.uscourts.gov/opinarch/252153p.pdf), the Third Circuit became the first federal appeals court to rule on training. It held that ROSS's use of Westlaw headnotes to train a legal search tool wasn't fair use, and noted that ROSS's tool "cannot generate original expression".
+
+In the UK, Getty Images dropped its training claim because Stable Diffusion wasn't trained there. The High Court then held on [November 4, 2025](https://www.judiciary.uk/judgments/getty-images-v-stability-ai/) that "the model weights are not themselves an infringing copy and they do not store an infringing copy". The Court of Appeal dismissed Getty's appeal on [December 10, 2026](https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599): it agreed, and added that weights downloaded over the internet aren't an "article" under the provisions Getty relied on, because an article must be a tangible object. A week after the High Court, the Munich Regional Court [ruled](https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2025/11.php) the opposite way on the facts of its case: song lyrics that OpenAI's models reproduced were stored in the models, and the text-and-data-mining exception didn't cover that. OpenAI appealed. The same court ruled against Suno's music model on July 31, 2026: storing GEMA's songs in the model infringed, and, [according to GEMA](https://www.gema.de/en/w/gema-prevails-over-suno), training it in the US needed a license under US law too. That judgment isn't final either.
+
+India's answer leans the other way. On [July 24, 2026](https://www.wipo.int/wipolex/en/judgments/details/3893), the Delhi High Court refused the news agency ANI an injunction against OpenAI, taking the "prima facie view" that storing ANI's articles to train ChatGPT was fair dealing, and that ChatGPT's answers weren't substantially similar to them. That's a first look before trial, not a final judgment.
+
+The EU's top court now has two cases. In Like Company v. Google, a Hungarian publisher's case about Gemini, Advocate General Szpunar advised on [November 3, 2026](https://curia.europa.eu/site/jcms/p1_1000088866/en/opinion-case-c-250-25-like-company) that the two questions about training were inadmissible, because nothing showed the publisher's articles had trained Gemini. For completeness, he added that training a model on protected works is, as a rule, allowed by the text-and-data-mining exception. His opinion doesn't bind the Court. Then, on [December 17, 2026](https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html), Germany's Federal Court of Justice sent it the LAION case: whether downloading images to build the LAION dataset was text-and-data mining, and what makes an opt-out "machine-readable". Neither judgment had been given by December 17, 2026.
+
+The EU gives rights holders a way to say no. The text-and-data-mining exception applies unless they reserve their rights "in an appropriate manner, such as machine-readable means in the case of content made publicly available online" ([Directive (EU) 2019/790](https://eur-lex.europa.eu/eli/dir/2019/790/oj/eng), Art. 4(3)). In the LAION case, the photo agency's website forbade access by "automated programs, applets, bots or the like"; the Hamburg Higher Regional Court held on [December 10, 2025](https://justiz.hamburg.de/resource/blob/1126574/2495057737fed4883eec42dce4d2430b/ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-data.pdf) that this reservation wasn't machine-readable, so the download was allowed. Since August 2, 2025, the AI Act requires every provider of a general-purpose model, open-source ones included, to have a copyright policy that honors those reservations. Each must also publish a summary of its training content on the Commission's [template](https://digital-strategy.ec.europa.eu/en/library/explanatory-notice-and-template-public-summary-training-content-general-purpose-ai-models) ([Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), Art. 53(1)(c) and (d)). Apertus's makers say they honored machine-readable opt-out requests "even retroactively". How to publish a reservation for your own site is in [AI Crawlers and Your Project's Infrastructure](/guide/maintaining/ai-crawlers-and-your-infrastructure/#level-0-publish-the-opt-out-and-expect-only-the-polite-to-read-it).
+
+## What you may ship depends on the license of the weights, and of everything you built on
+
+A fine-tune is a derivative of the weights: it inherits their license. So does an app that ships the weights, or a hosted service that runs them. What each license asks, as of December 2026:
+
+| License                                                 | Commercial use                                                                                   | Publish a fine-tune                       | What you must do                                                                                          |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Apache-2.0 (OLMo 3, Gemma 4, gpt-oss, Qwen3.8-27B)      | Yes                                                                                              | Yes                                       | Keep the license and the `NOTICE` file, mark the files you changed                                        |
+| MIT (DeepSeek V4)                                       | Yes                                                                                              | Yes                                       | Keep the copyright and permission notice                                                                  |
+| Llama 4 Community License                               | Yes, below 700 million monthly active users on its release date                                  | Yes, with a name that starts with "Llama" | Ship the license, display "Built with Llama", follow the acceptable-use policy                            |
+| Mistral Ecosystem Open-Weight License (Mistral Large 4) | Yes, except a "Model as a Service" business without a separate license                           | Yes                                       | Keep the notice                                                                                           |
+| Qwen3.8-Max License                                     | Yes, below $50 million a year for hosted-model and coding or office assistant businesses         | Yes                                       | Display the model's name in products over 100 million monthly active users or $20 million monthly revenue |
+| Amazon Ergo Open-Weights License                        | Yes, except a "Model as a Service" business over $20 million a year without a separate agreement | Yes                                       | Include the license, follow the acceptable-use policy, don't try to reconstruct the training data         |
+
+The Llama 4 license reaches past the weights: "If you use the Llama Materials or any outputs or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is distributed or made available, you shall also include 'Llama' at the beginning of any such AI model name". It covers outputs too, so a model trained on Llama 4's answers counts.
+
+Gated models on Hugging Face show their terms before the download. Llama 4's page asks for your legal name, date of birth and organization, and shows the agreement you accept:
+
+<ContentImage
+	src="/images/ai-open-source-ai-1.webp"
+	width="720"
+	height="471"
+	alt="Hugging Face's access form for Llama 4 Scout: it asks for your legal name, then shows the Llama 4 Community License."
+/>
+
+The license filter on [huggingface.co/models](https://huggingface.co/models?license=license:apache-2.0) found 632,254 models under Apache-2.0 on December 17, 2026. It can't tell you about the custom ones: Mistral Large 4, the Qwen3.8 flagship, Muse Spark Open and Ergo are all tagged `other`, so open the license file.
+
+If you publish a general-purpose model in the EU, the AI Act applies its own test of open source. Models "released under a free and open-source licence that allows for the access, usage, modification, and distribution of the model", with their weights public, skip the technical documentation duties of Article 53(1)(a) and (b). They still owe the copyright policy and the training summary, and the exception doesn't apply to models with systemic risk. It's a different test from the OSAID: the AI Act asks nothing about training code.
+
+The [Ollama article](/articles/running-a-local-ai-inside-obsidian-with-ollama/) runs Gemma 4 on your own machine. Gemma 4 is under Apache-2.0, so a tool built on it has nothing to check but the notice. Gemma 3 had its own terms.
+
+## Do this now
+
+<Checklist id="open-source-ai">
+
+- [ ] Open the license file of the last model you used, not the tag on its page, and note any user, revenue or service threshold.
+- [ ] Check whether your product or company crosses that threshold, and who would notice the day it does.
+- [ ] Before you publish a fine-tune, copy the base model's license and notices, and name the model the way the license asks.
+- [ ] If you publish a model, say which parts you release: weights, inference code, training code, data or data information.
+- [ ] If your project's content shouldn't train models, publish a machine-readable reservation, then read the AI crawlers chapter for the how.
+
+</Checklist>
+
+## Go further
+
+- [The Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition): the full text, with the list of what the code and data information must include.
+- [The OSAID FAQ](https://opensource.org/ai/faq): the four classes of training data and why the OSI asks for data information, not the data.
+- [Licenses for Things That Aren't Code](/guide/licensing/non-code-licenses/): the licenses for datasets, and why use restrictions fail the Open Source Definition.
+- [AI Crawlers and Your Project's Infrastructure](/guide/maintaining/ai-crawlers-and-your-infrastructure/): how to keep crawlers away from your project's servers, from `robots.txt` to proof of work.
+
+<Related />
