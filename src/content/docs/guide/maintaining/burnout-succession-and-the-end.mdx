@@ -2,7 +2,7 @@
 title: 'Burnout, Succession and the End of a Project'
 description: Read your bus factor, recognize burnout, find a co-maintainer, hand a project over without an event-stream moment, and archive it cleanly when it's time.
 date: 2026-09-27
-lastUpdated: 2026-10-03
+lastUpdated: 2026-12-08
 related:
   - guide/maintaining/community
   - guide/maintaining/governance
@@ -81,7 +81,7 @@ Then hand over what only you can do, in stages. **Two people should be able to p
 
 In November 2018, the maintainer of event-stream explained why he had given it away: someone "wanted to maintain the module, so I gave it to him" ([event-stream#116](https://github.com/dominictarr/event-stream/issues/116)). It was still downloaded 7 million times a week in September 2026. The new maintainer added a dependency, flatmap-stream, that carried encrypted code aimed at Copay, a Bitcoin wallet app ([event-stream#115](https://github.com/dominictarr/event-stream/issues/115)). The original maintainer didn't use the package anymore, and got nothing for maintaining it. That's the usual story.
 
-In March 2024, Andres Freund [found a backdoor](https://www.openwall.com/lists/oss-security/2024/03/29/4) in xz, a compression library in most Linux systems. The attacker, "Jia Tan", had been a diligent contributor for more than two years before becoming a co-maintainer, helped by accounts pressuring the tired original maintainer to accept help ([Russ Cox's timeline](https://research.swtch.com/xz-timeline)). Two years of good pull requests weren't enough.
+In March 2024, Andres Freund [found a backdoor](https://www.openwall.com/lists/oss-security/2024/03/29/4) in xz, a compression library in most Linux systems. The attacker, "Jia Tan", had been a diligent contributor for thirteen months before becoming a co-maintainer, helped by accounts pressuring the overstretched original maintainer to accept help ([Russ Cox's timeline](https://research.swtch.com/xz-timeline)). The backdoor came more than two years after the first patch. Thirteen months of good patches weren't enough. [The xz Backdoor, Two Years Later](/articles/xz-backdoor-two-years-later/) has the dates, and what a small project can change.
 
 Neither story says "never hand over". Both say **trust is built in public, over time, and release rights come last.**
 
