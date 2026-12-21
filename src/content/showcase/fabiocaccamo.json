@@ -7,7 +7,7 @@
       "contributors": 3,
       "description": "📱 🆔  iOS UUID / Universally Unique Identifiers library as alternative to UDID and identifierForVendor.",
       "discussions": 0,
-      "forks": 238,
+      "forks": 237,
       "issues": 3,
       "languages": [
         "Objective-C",
@@ -26,7 +26,7 @@
       "contributors": 38,
       "description": "🦸 ⚡ django's default admin interface with superpowers - customizable themes, popup windows replaced by modals and many other features.",
       "discussions": 15,
-      "forks": 204,
+      "forks": 203,
       "issues": 8,
       "languages": [
         "Python",
@@ -36,8 +36,8 @@
       ],
       "name": "django-admin-interface",
       "owner": "fabiocaccamo",
-      "prs": 1,
-      "stars": 2050,
+      "prs": 2,
+      "stars": 2053,
       "url": "https://github.com/fabiocaccamo/django-admin-interface"
     },
     {
@@ -46,7 +46,7 @@
       "contributors": 37,
       "description": "📘 dict subclass with keylist/keypath support, built-in I/O operations (base64, csv, html, ini, json, pickle, plist, query-string, toml, xls, xml, yaml), s3 support and many utilities.",
       "discussions": 3,
-      "forks": 86,
+      "forks": 88,
       "issues": 10,
       "languages": [
         "Python",
@@ -56,7 +56,7 @@
       ],
       "name": "python-benedict",
       "owner": "fabiocaccamo",
-      "prs": 12,
+      "prs": 18,
       "stars": 1606,
       "url": "https://github.com/fabiocaccamo/python-benedict"
     },
@@ -84,7 +84,7 @@
       "contributors": 28,
       "description": "🎨 color field for django models with a nice color-picker in the admin.",
       "discussions": 2,
-      "forks": 94,
+      "forks": 93,
       "issues": 4,
       "languages": [
         "Python",
@@ -93,8 +93,8 @@
       ],
       "name": "django-colorfield",
       "owner": "fabiocaccamo",
-      "prs": 9,
-      "stars": 658,
+      "prs": 10,
+      "stars": 657,
       "url": "https://github.com/fabiocaccamo/django-colorfield"
     },
     {
@@ -113,7 +113,7 @@
       "name": "django-treenode",
       "owner": "fabiocaccamo",
       "prs": 6,
-      "stars": 806,
+      "stars": 807,
       "url": "https://github.com/fabiocaccamo/django-treenode"
     },
     {
@@ -184,7 +184,7 @@
       ],
       "name": "python-fsutil",
       "owner": "fabiocaccamo",
-      "prs": 12,
+      "prs": 13,
       "stars": 269,
       "url": "https://github.com/fabiocaccamo/python-fsutil"
     },
@@ -290,7 +290,7 @@
       "name": "utils.js",
       "owner": "fabiocaccamo",
       "prs": 3,
-      "stars": 24,
+      "stars": 25,
       "url": "https://github.com/fabiocaccamo/utils.js"
     },
     {

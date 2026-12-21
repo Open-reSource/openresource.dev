@@ -8,7 +8,7 @@
       "description": "Offline English and Russian date/time parsing for Kotlin Multiplatform: dates, ranges and recurrence on Android, JVM and iOS.",
       "discussions": 0,
       "forks": 0,
-      "issues": 0,
+      "issues": 1,
       "languages": [
         "Kotlin",
         "Swift",
@@ -16,7 +16,7 @@
       ],
       "name": "dateparser-kotlin",
       "owner": "Alox1d",
-      "prs": 1,
+      "prs": 0,
       "stars": 40,
       "url": "https://github.com/Alox1d/dateparser-kotlin"
     }

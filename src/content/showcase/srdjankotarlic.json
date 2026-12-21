@@ -1,0 +1,26 @@
+{
+  "author": "srdjankotarlic",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/140918238?u=bd3e3d10399e91bbe5b5251e615036c04543bb73&v=4&s=50",
+      "contributors": 2,
+      "description": "A teleprompter for Mac and Windows. Scroll a script for free. Pro adds voice following, PowerPoint notes, OBS and phone control for $19.95 once. By Srdjan Kotarlic, live event director.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "JavaScript",
+        "Python",
+        "HTML",
+        "CSS",
+        "Shell"
+      ],
+      "name": "prompterdeck",
+      "owner": "srdjankotarlic",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/srdjankotarlic/prompterdeck"
+    }
+  ]
+}

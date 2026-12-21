@@ -7,8 +7,8 @@
       "contributors": 55,
       "description": "OpenBitFun combines a high-performance agent runtime written in Rust with a polished desktop application. It pairs the depth of a Code Agent with open, general-purpose capabilities for work beyond software development.",
       "discussions": 16,
-      "forks": 334,
-      "issues": 119,
+      "forks": 342,
+      "issues": 117,
       "languages": [
         "Rust",
         "TypeScript",
@@ -23,8 +23,8 @@
       ],
       "name": "OpenBitFun",
       "owner": "openBitFun",
-      "prs": 16,
-      "stars": 4804,
+      "prs": 14,
+      "stars": 4845,
       "url": "https://github.com/openBitFun/OpenBitFun"
     }
   ]

@@ -30,7 +30,7 @@
       ],
       "name": "hugolify-theme",
       "owner": "Hugolify",
-      "prs": 3,
+      "prs": 2,
       "stars": 27,
       "url": "https://github.com/Hugolify/hugolify-theme"
     },
@@ -40,7 +40,7 @@
       "contributors": 4,
       "description": "Admin for Hugolify allowing the build of the config file for different Headless (CloudCannon, Decap, Netlify, Pages, Static, Sveltia and Tina CMS)",
       "discussions": 0,
-      "forks": 5,
+      "forks": 6,
       "issues": 0,
       "languages": [
         "JavaScript",
@@ -49,7 +49,7 @@
       ],
       "name": "hugolify-admin",
       "owner": "Hugolify",
-      "prs": 1,
+      "prs": 2,
       "stars": 15,
       "url": "https://github.com/Hugolify/hugolify-admin"
     }

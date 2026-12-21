@@ -1,0 +1,22 @@
+{
+  "author": "Anikets29",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/88489435?v=4&s=50",
+      "contributors": 1,
+      "description": "Offline CLI that compares two documentation trees and flags newly broken Markdown links and heading fragments, even on unchanged pages.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "Python"
+      ],
+      "name": "AnchorDelta",
+      "owner": "Anikets29",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/Anikets29/AnchorDelta"
+    }
+  ]
+}

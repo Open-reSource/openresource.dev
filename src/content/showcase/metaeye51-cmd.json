@@ -1,0 +1,23 @@
+{
+  "author": "metaeye51-cmd",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/199361054?u=431c05002065439e9b6f79eb4faa4d3132f1f789&v=4&s=50",
+      "contributors": 19,
+      "description": "Open-source local visual editor for Vite (React, Vue, Svelte, Astro, HTML) & Next.js. Edit live UI and Tailwind CSS visually, write splice-only AST diffs to source, with an 18-tool MCP server for Claude Code & Cursor.",
+      "discussions": 10,
+      "forks": 31,
+      "issues": 9,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "name": "Glide",
+      "owner": "SrivarsanK",
+      "prs": 3,
+      "stars": 255,
+      "url": "https://github.com/SrivarsanK/Glide"
+    }
+  ]
+}

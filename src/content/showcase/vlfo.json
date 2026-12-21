@@ -1,0 +1,22 @@
+{
+  "author": "vlfo",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/170224531?u=20e88f0e52e9cad0ada40aa2081d0110d3060f9c&v=4&s=50",
+      "contributors": 1,
+      "description": "A nostalgic DVD logo screensaver in Rust with customizable colors, speed, fullscreen mode and persistent corner-hit statistics.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "Rust"
+      ],
+      "name": "dvd-screensaver",
+      "owner": "vlfo",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/vlfo/dvd-screensaver"
+    }
+  ]
+}

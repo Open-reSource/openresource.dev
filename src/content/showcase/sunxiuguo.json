@@ -1,0 +1,22 @@
+{
+  "author": "sunxiuguo",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/32354149?u=41be5a5687b7ad24275448f198dc9625c7b0e949&v=4&s=50",
+      "contributors": 1,
+      "description": "Catch duplicate JUnit test identities and conflicting outcomes across shard and retry reports. Offline, read-only Python CLI with no runtime dependencies.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "Python"
+      ],
+      "name": "junit-collision-check",
+      "owner": "sunxiuguo",
+      "prs": 4,
+      "stars": 0,
+      "url": "https://github.com/sunxiuguo/junit-collision-check"
+    }
+  ]
+}
