@@ -145,6 +145,22 @@ test('should skip GitHub repo links when repository is not found', async () => {
 	expect(showcases.at(0)?.links.at(0)).toMatchObject({ type: 'github_repo', url: validRepoLink });
 });
 
+test('should skip blocked GitHub repositories, whatever the case of the link', async () => {
+	const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+	const blockedLink = getTestGitHubLink('User_1', 'Blocked');
+	const otherRepoLink = getTestGitHubLink('user_1', 'allowed');
+
+	const scraper = getTestScrapper([[blockedLink], [blockedLink, otherRepoLink]], ['user_1/blocked']);
+
+	const showcases = await scraper.run();
+
+	// The first author only had a blocked repository so they should not appear in the showcase at all.
+	expect(showcases).toHaveLength(1);
+	expect(showcases.at(0)?.links).toHaveLength(1);
+	expect(showcases.at(0)?.links.at(0)).toMatchObject({ type: 'github_repo', url: otherRepoLink });
+	expect(warn).toHaveBeenCalledWith(`Repository blocked, skipping ${blockedLink}.`);
+});
+
 test('should identify GitLab links', async () => {
 	const link = getTestGitLabLink('user');
 
@@ -425,8 +441,8 @@ describe('GitHub repo link languages', () => {
  *
  * Note that all approaches can be mixed.
  */
-function getTestScrapper(commentsLinks: TestCommentLinks[]) {
-	const scraper = new ShowcaseScraper('test-org', 'test-repo', 0, []);
+function getTestScrapper(commentsLinks: TestCommentLinks[], blockedRepos: string[] = []) {
+	const scraper = new ShowcaseScraper('test-org', 'test-repo', 0, [], blockedRepos);
 
 	let ghRepoLinks: { languages: TestRepoLanguage[]; name: string; notFound?: boolean; owner: string; url: string }[] =
 		[];
