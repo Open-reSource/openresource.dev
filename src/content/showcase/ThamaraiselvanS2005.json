@@ -1,0 +1,25 @@
+{
+  "author": "ThamaraiselvanS2005",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/204438515?u=d647fef3547c0a027b6877ffede9a665d86ed888&v=4&s=50",
+      "contributors": 1,
+      "description": "Local accessibility and localization testing with Playwright and axe-core. Find clipped translations at 200% text size, trace keyboard focus and compare two reports offline.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 2,
+      "languages": [
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Batchfile"
+      ],
+      "name": "prism",
+      "owner": "ThamaraiselvanS2005",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/ThamaraiselvanS2005/prism"
+    }
+  ]
+}

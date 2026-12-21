@@ -1,0 +1,24 @@
+{
+  "author": "Parsa-Emami",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/111167585?u=60bea20f24c673da7657a9df5c92347375da02e1&v=4&s=50",
+      "contributors": 4,
+      "description": "Reproduce backend failures, test the invariant, and take the regression recipe back to your codebase.",
+      "discussions": 2,
+      "forks": 2,
+      "issues": 1,
+      "languages": [
+        "Python",
+        "CSS",
+        "JavaScript"
+      ],
+      "name": "backend-failure-atlas",
+      "owner": "Parsa-Emami",
+      "prs": 9,
+      "stars": 4,
+      "url": "https://github.com/Parsa-Emami/backend-failure-atlas"
+    }
+  ]
+}

@@ -7,8 +7,8 @@
       "contributors": 7,
       "description": "Build agent that uses 80% less token and delivers better results.",
       "discussions": 13,
-      "forks": 39,
-      "issues": 3,
+      "forks": 37,
+      "issues": 4,
       "languages": [
         "Rust",
         "TypeScript",
@@ -22,8 +22,8 @@
       ],
       "name": "tura",
       "owner": "Tura-AI",
-      "prs": 3,
-      "stars": 668,
+      "prs": 2,
+      "stars": 669,
       "url": "https://github.com/Tura-AI/tura"
     }
   ]

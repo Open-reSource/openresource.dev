@@ -1,0 +1,31 @@
+{
+  "author": "hjh006",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/19385311?u=fa1f12c7efcd5eaa02c1f6e16e8ae6317e0b2343&v=4&s=50",
+      "contributors": 1,
+      "description": "赤翎 · AI Security Platform | 开源 AI 安全工具，管理应用和智能体权限，保护敏感数据，审计 AI 活动。不定期更新，欢迎在 Issues 提需求。 | Open-source AI security tool for managing app and agent permissions, protecting sensitive data, and auditing AI activity. Updated as needed. Feature requests welcome in Issues.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 1,
+      "languages": [
+        "Go",
+        "Vue",
+        "TypeScript",
+        "CSS",
+        "JavaScript",
+        "Python",
+        "PowerShell",
+        "Swift",
+        "PLpgSQL",
+        "HTML"
+      ],
+      "name": "AnyAISec",
+      "owner": "hjh006",
+      "prs": 0,
+      "stars": 2,
+      "url": "https://github.com/hjh006/AnyAISec"
+    }
+  ]
+}

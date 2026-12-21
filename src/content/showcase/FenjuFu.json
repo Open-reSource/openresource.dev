@@ -8,7 +8,7 @@
       "description": "Enterprise-grade, commercial-friendly agentic workflow platform for building next-generation SuperAgents.",
       "discussions": 29,
       "forks": 919,
-      "issues": 52,
+      "issues": 53,
       "languages": [
         "Python",
         "TypeScript",
@@ -23,8 +23,8 @@
       ],
       "name": "astron-agent",
       "owner": "iflytek",
-      "prs": 32,
-      "stars": 8953,
+      "prs": 34,
+      "stars": 8954,
       "url": "https://github.com/iflytek/astron-agent"
     },
     {
@@ -33,7 +33,7 @@
       "contributors": 27,
       "description": "Agent-ready RPA suite with out-of-the-box automation tools. Built for individuals and enterprises.",
       "discussions": 5,
-      "forks": 491,
+      "forks": 492,
       "issues": 70,
       "languages": [
         "Python",
@@ -49,8 +49,8 @@
       ],
       "name": "astron-rpa",
       "owner": "iflytek",
-      "prs": 31,
-      "stars": 5253,
+      "prs": 33,
+      "stars": 5247,
       "url": "https://github.com/iflytek/astron-rpa"
     },
     {
@@ -59,24 +59,24 @@
       "contributors": 60,
       "description": "Self-hosted, open-source agent skill registry for enterprises. Publish & version skill packages, govern with RBAC and audit logs, deploy   on-premise with Docker or Kubernetes.",
       "discussions": 10,
-      "forks": 791,
-      "issues": 18,
+      "forks": 785,
+      "issues": 17,
       "languages": [
         "Java",
         "TypeScript",
         "HTML",
         "JavaScript",
         "Shell",
-        "Go",
         "Python",
+        "Go",
         "CSS",
         "PLpgSQL",
         "Makefile"
       ],
       "name": "skillhub",
       "owner": "iflytek",
-      "prs": 3,
-      "stars": 5567,
+      "prs": 5,
+      "stars": 5598,
       "url": "https://github.com/iflytek/skillhub"
     },
     {
@@ -86,7 +86,7 @@
       "description": "Astron Harness Tutorial: illustrated guides to AStudio, Loomy and AstronClaw. Bilingual tutorials, official screenshots and upstream monitoring.",
       "discussions": 0,
       "forks": 44,
-      "issues": 6,
+      "issues": 2,
       "languages": [
         "JavaScript",
         "Shell"
@@ -94,7 +94,7 @@
       "name": "astron-harness-tutorial",
       "owner": "iflytek",
       "prs": 0,
-      "stars": 365,
+      "stars": 364,
       "url": "https://github.com/iflytek/astron-harness-tutorial"
     },
     {
@@ -156,7 +156,7 @@
       "name": "iFly-Skills",
       "owner": "iflytek",
       "prs": 18,
-      "stars": 219,
+      "stars": 218,
       "url": "https://github.com/iflytek/iFly-Skills"
     },
     {

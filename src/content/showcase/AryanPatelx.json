@@ -1,0 +1,44 @@
+{
+  "author": "AryanPatelx",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/106542645?v=4&s=50",
+      "contributors": 6,
+      "description": "Translate chat requests offline, compare model capabilities and route text prompts through Ollama or OpenRouter with explicit fallback.",
+      "discussions": 0,
+      "forks": 9,
+      "issues": 20,
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "name": "free-model-aggregator",
+      "owner": "AryanPatelx",
+      "prs": 10,
+      "stars": 0,
+      "url": "https://github.com/AryanPatelx/free-model-aggregator"
+    },
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/129324099?v=4&s=50",
+      "contributors": 5,
+      "description": "Repository used for openresource.dev",
+      "discussions": 4,
+      "forks": 5,
+      "issues": 7,
+      "languages": [
+        "MDX",
+        "TypeScript",
+        "Astro",
+        "JavaScript",
+        "CSS"
+      ],
+      "name": "openresource.dev",
+      "owner": "Open-reSource",
+      "prs": 0,
+      "stars": 84,
+      "url": "https://github.com/Open-reSource/openresource.dev"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "author": "Yeongphoto",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/129649511?v=4&s=50",
+      "contributors": 1,
+      "description": "Open-source teleprompter for web and Windows. Run your script on a second monitor or pair a tablet via QR on Windows. Available in English, 한국어, 日本語, 简体中文 and Español.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "name": "feelm-prompt",
+      "owner": "Yeongphoto",
+      "prs": 0,
+      "stars": 1,
+      "url": "https://github.com/Yeongphoto/feelm-prompt"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "author": "jarbird-router-ops",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/8967487?v=4&s=50",
+      "contributors": 2,
+      "description": "OpenRouter cost calculator and offline Python CLI for Jarbird receipt audits, CSV and JSONL repricing, and prompt caching estimates. Includes LiteLLM, OpenCode, Inspect AI and Vercel AI SDK examples.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "Python",
+        "HTML",
+        "JavaScript",
+        "Jupyter Notebook"
+      ],
+      "name": "openrouter-vs-jarbird-live",
+      "owner": "elevenyellow",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/elevenyellow/openrouter-vs-jarbird-live"
+    }
+  ]
+}

@@ -8,19 +8,20 @@
       "description": "Mockoon is the easiest and quickest way to run mock APIs locally. No remote deployment, no account required, open source.",
       "discussions": 337,
       "forks": 498,
-      "issues": 25,
+      "issues": 24,
       "languages": [
         "TypeScript",
         "HTML",
         "JavaScript",
         "SCSS",
+        "Shell",
         "Dockerfile",
         "Batchfile"
       ],
       "name": "mockoon",
       "owner": "mockoon",
-      "prs": 5,
-      "stars": 8514,
+      "prs": 3,
+      "stars": 8518,
       "url": "https://github.com/mockoon/mockoon"
     }
   ]

@@ -1,0 +1,24 @@
+{
+  "author": "IvanRichter",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/227717005?v=4&s=50",
+      "contributors": 1,
+      "description": "How we use WebGPU and WGSL to draw the clouds and lightning on anriku.com.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "WGSL",
+        "TypeScript",
+        "Nix"
+      ],
+      "name": "webgpu-storm-clouds",
+      "owner": "anriku-ventures",
+      "prs": 0,
+      "stars": 2,
+      "url": "https://github.com/anriku-ventures/webgpu-storm-clouds"
+    }
+  ]
+}

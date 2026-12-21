@@ -4,10 +4,10 @@
     {
       "type": "github_repo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/57086651?u=7e2ed9ef55b661156d426a24916d5e723ad7231a&v=4&s=50",
-      "contributors": 48,
+      "contributors": 50,
       "description": "Multi-framework streaming Markdown renderers for AI apps: Vue/Nuxt, React/Next.js, Octane, SolidJS, Svelte, Angular, and Vue 2. Mermaid, KaTeX, streaming code blocks, SSR, and virtualized histories.",
       "discussions": 10,
-      "forks": 192,
+      "forks": 194,
       "issues": 0,
       "languages": [
         "Vue",
@@ -19,8 +19,8 @@
       ],
       "name": "markstream-vue",
       "owner": "Simon-He95",
-      "prs": 2,
-      "stars": 3066,
+      "prs": 0,
+      "stars": 3067,
       "url": "https://github.com/Simon-He95/markstream-vue"
     }
   ]

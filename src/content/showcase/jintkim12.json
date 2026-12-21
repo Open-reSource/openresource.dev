@@ -1,0 +1,24 @@
+{
+  "author": "jintkim12",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/66597445?v=4&s=50",
+      "contributors": 1,
+      "description": "Compare two npm tarballs offline. Catch missing entry points and review changes to exports, package size, and shipped files before release.",
+      "discussions": 1,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
+      "name": "tarbloom",
+      "owner": "jintkim12",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/jintkim12/tarbloom"
+    }
+  ]
+}

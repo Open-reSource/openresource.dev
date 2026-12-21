@@ -1,0 +1,26 @@
+{
+  "author": "TaianeR",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/205844848?u=7427be1d6f6c6957cb91b610f3d62a13731b425e&v=4&s=50",
+      "contributors": 1,
+      "description": "AI-powered code review and risk analysis platform for GitHub Pull Requests.",
+      "discussions": 0,
+      "forks": 0,
+      "issues": 0,
+      "languages": [
+        "Python",
+        "TypeScript",
+        "CSS",
+        "JavaScript",
+        "HTML"
+      ],
+      "name": "pr-sentinel-ai",
+      "owner": "TaianeR",
+      "prs": 0,
+      "stars": 3,
+      "url": "https://github.com/TaianeR/pr-sentinel-ai"
+    }
+  ]
+}

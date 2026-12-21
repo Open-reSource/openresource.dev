@@ -1,0 +1,29 @@
+{
+  "author": "Blackcoin-Dev",
+  "links": [
+    {
+      "type": "github_repo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/298119138?u=f11cd25739b6cfd0fe22cbc561b7fe1e32b74a3e&v=4&s=50",
+      "contributors": 3,
+      "description": "Blackcoin Core (BLK) by Blackcoin-Dev. Quantum Quasar (QQ) is a Protocol V4 full node and wallet with proof of stake and ML-DSA-44 signature verification for quantum addresses.",
+      "discussions": 4,
+      "forks": 0,
+      "issues": 10,
+      "languages": [
+        "C++",
+        "Python",
+        "C",
+        "Shell",
+        "Makefile",
+        "CMake",
+        "Assembly",
+        "Scheme"
+      ],
+      "name": "Blackcoin",
+      "owner": "Blackcoin-Dev",
+      "prs": 0,
+      "stars": 0,
+      "url": "https://github.com/Blackcoin-Dev/Blackcoin"
+    }
+  ]
+}

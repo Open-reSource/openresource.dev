@@ -7,8 +7,8 @@
       "contributors": 142,
       "description": "Configuration Management for Python ⚙",
       "discussions": 66,
-      "forks": 364,
-      "issues": 152,
+      "forks": 366,
+      "issues": 153,
       "languages": [
         "Python",
         "Makefile",
@@ -18,7 +18,7 @@
       ],
       "name": "dynaconf",
       "owner": "dynaconf",
-      "prs": 36,
+      "prs": 40,
       "stars": 4341,
       "url": "https://github.com/dynaconf/dynaconf"
     },
