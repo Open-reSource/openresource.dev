@@ -27,8 +27,10 @@ export class ShowcaseScraper {
 	#discussion;
 	/** Array of origins that should never be added to the showcase. */
 	#blocklist;
+	/** Set of lowercase `owner/name` GitHub repositories that should never be added to the showcase. */
+	#blockedRepos;
 
-	constructor(org: string, repo: string, discussion: number, blockedOrigins: string[]) {
+	constructor(org: string, repo: string, discussion: number, blockedOrigins: string[], blockedRepos: string[] = []) {
 		if (!process.env.GITHUB_TOKEN) {
 			throw new Error('GITHUB_TOKEN env variable must be set to run.');
 		}
@@ -43,6 +45,7 @@ export class ShowcaseScraper {
 		this.#repo = repo;
 		this.#discussion = discussion;
 		this.#blocklist = new Set(blockedOrigins.map((url) => new URL(url).origin));
+		this.#blockedRepos = new Set(blockedRepos.map((name) => name.toLowerCase()));
 	}
 
 	/**
@@ -84,6 +87,12 @@ export class ShowcaseScraper {
 
 						if (!repository) {
 							console.warn(`Repository data missing, skipping ${href}.`);
+							continue;
+						}
+
+						// Compare the name GitHub returns, not the link's: a renamed repository still answers to its old address.
+						if (this.#blockedRepos.has(`${repository.owner.login}/${repository.name}`.toLowerCase())) {
+							console.warn(`Repository blocked, skipping ${href}.`);
 							continue;
 						}
 
