@@ -170,12 +170,13 @@ export class ShowcaseScraper {
 	/**
 	 * Execute a GraphQL query to fetch discussion comments from the GitHub API.
 	 */
-	#getDiscussionComments({ first = 100, after = 'null' } = {}) {
-		return this.#query<{ repository: Repository }>(`query {
-    repository(owner: "${this.#org}", name: "${this.#repo}") {
-      discussion(number: ${this.#discussion}) {
+	#getDiscussionComments({ first = 100, after = '' } = {}) {
+		return this.#query<{ repository: Repository }>(
+			`query ShowcaseComments($owner: String!, $name: String!, $number: Int!, $first: Int!, $after: String) {
+    repository(owner: $owner, name: $name) {
+      discussion(number: $number) {
         bodyHTML
-        comments(first: ${first}, after: ${after || 'null'}) {
+        comments(first: $first, after: $after) {
           pageInfo {
             endCursor
             hasNextPage
@@ -186,10 +187,12 @@ export class ShowcaseScraper {
             }
             bodyHTML
           }
-         }
-       }
-     }
-   }`);
+        }
+      }
+    }
+  }`,
+			{ owner: this.#org, name: this.#repo, number: this.#discussion, first, after: after || null }
+		);
 	}
 
 	/**
