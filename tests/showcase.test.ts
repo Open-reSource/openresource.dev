@@ -204,6 +204,34 @@ test('should sanitize URLs', async () => {
 	expect(links?.at(2)?.url).toBe(glLink);
 });
 
+test('should pass the next discussion cursor as a variable and include both pages', async () => {
+	const cursor = 'page-two==';
+	const scraper = new ShowcaseScraper('test-org', 'test-repo', 3, []);
+	const page = (login: string, endCursor: string | null) => ({
+		repository: {
+			discussion: {
+				comments: {
+					pageInfo: { endCursor, hasNextPage: endCursor !== null },
+					nodes: [{ author: { login }, bodyHTML: `<a href="https://github.com/${login}">profile</a>` }],
+				},
+			},
+		},
+	});
+	queryMock
+		.mockClear()
+		.mockResolvedValueOnce(page('first-user', cursor))
+		.mockResolvedValueOnce(page('last-user', null));
+
+	const entries = await scraper.run();
+
+	expect(queryMock).toHaveBeenCalledTimes(2);
+	expect(queryMock.mock.calls[0][1]).toMatchObject({ first: 100, after: null });
+	expect(queryMock.mock.calls[1][1]).toMatchObject({ first: 100, after: cursor });
+	expect(queryMock.mock.calls[1][0]).toContain('after: $after');
+	expect(queryMock.mock.calls[1][0]).not.toContain(cursor);
+	expect(entries.map((entry) => entry.author)).toEqual(['first-user', 'last-user']);
+});
+
 test('should collect links from the same user spread across multiple comments', async () => {
 	const author = faker.internet.username();
 	const author_comment_1_links = [getTestGitHubProfileLink()];
